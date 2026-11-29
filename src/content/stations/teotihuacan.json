@@ -1,0 +1,61 @@
+{
+  "id": "mx-02-teotihuacan",
+  "slug": "teotihuacan",
+  "countryCode": "MX",
+  "destinationId": "mexico",
+  "order": 2,
+  "name": "Teotihuacán",
+  "shortLabel": "Teotihuacán",
+  "optionalExtension": false,
+  "summary": "Zona arqueológica prehispánica emblemática de la ruta cultural por México.",
+  "coordinates": {
+    "status": "PENDIENTE",
+    "lat": null,
+    "lon": null,
+    "sourceNote": "Coordenadas pendientes de verificación documental en Fase 4."
+  },
+  "narration": {
+    "status": "PENDIENTE",
+    "transcript": null,
+    "voiceOrigin": "PENDIENTE"
+  },
+  "mediaPlan": [
+    {
+      "resourceId": "mx-teo-fotos",
+      "kind": "foto",
+      "label": "Fotografías reales de Teotihuacán",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    },
+    {
+      "resourceId": "mx-teo-pano",
+      "kind": "panorama-360",
+      "label": "Panorámica 360° equirectangular auténtica de Teotihuacán",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    },
+    {
+      "resourceId": "mx-teo-modelo",
+      "kind": "modelo-sketchfab",
+      "label": "Modelo 3D patrimonial prioritario de Teotihuacán (sujeto a licencia verificada)",
+      "priority": "DESEABLE",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    }
+  ],
+  "hotspotsStatus": "PENDIENTE",
+  "factsStatus": "PENDIENTE",
+  "triviaStatus": "PENDIENTE",
+  "stamp": {
+    "id": "sello-teotihuacan",
+    "label": "Sello Teotihuacán",
+    "status": "PENDIENTE"
+  },
+  "navigation": {
+    "prevSlug": "ciudad-de-mexico",
+    "nextSlug": "oaxaca"
+  },
+  "contentStatus": "ESTRUCTURA_INICIAL"
+}

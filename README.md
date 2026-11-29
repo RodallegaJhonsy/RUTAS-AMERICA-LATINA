@@ -9,8 +9,18 @@ Plataforma turística web inmersiva y sistema de información turístico (SIT) f
 
 ## Estado actual
 
-- **Fase 0 — Análisis, arquitectura y planificación**: completada (pendiente de revisión y aprobación antes de iniciar la Fase 1).
-- Aún no se han instalado dependencias ni generado código fuente de la aplicación.
+- **Fase 0 — Análisis, arquitectura y planificación**: completada y aprobada (`4c11971`).
+- **Fase 1 — Cimientos técnicos, sistema de diseño y estructura navegable**: completada y validada (ver [docs/fases/fase-1.md](docs/fases/fase-1.md)). Pendiente de revisión y aprobación antes de iniciar la Fase 2.
+
+## Ejecución local
+
+```bash
+npm install
+npm run dev       # Desarrollo en http://localhost:4321
+npm run build     # Compilación de producción (Astro + Node standalone)
+npm run start     # Servidor de producción en http://127.0.0.1:4321
+npm test          # astro check + tsc + vitest + build + playwright (E2E y axe)
+```
 
 ## Experiencia y módulos
 

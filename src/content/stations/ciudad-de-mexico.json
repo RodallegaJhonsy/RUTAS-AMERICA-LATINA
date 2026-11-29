@@ -1,0 +1,61 @@
+{
+  "id": "mx-01-ciudad-de-mexico",
+  "slug": "ciudad-de-mexico",
+  "countryCode": "MX",
+  "destinationId": "mexico",
+  "order": 1,
+  "name": "Ciudad de México",
+  "shortLabel": "CDMX",
+  "optionalExtension": false,
+  "summary": "Centro histórico y punto de partida cultural del paquete México Mágico.",
+  "coordinates": {
+    "status": "PENDIENTE",
+    "lat": null,
+    "lon": null,
+    "sourceNote": "Coordenadas pendientes de verificación documental en Fase 4."
+  },
+  "narration": {
+    "status": "PENDIENTE",
+    "transcript": null,
+    "voiceOrigin": "PENDIENTE"
+  },
+  "mediaPlan": [
+    {
+      "resourceId": "mx-cdmx-fotos",
+      "kind": "foto",
+      "label": "Fotografías reales de Ciudad de México (Centro Histórico / Bellas Artes / Zócalo)",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    },
+    {
+      "resourceId": "mx-cdmx-pano",
+      "kind": "panorama-360",
+      "label": "Panorámica 360° auténtica de Ciudad de México",
+      "priority": "DESEABLE",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    },
+    {
+      "resourceId": "mx-cdmx-ambiente",
+      "kind": "audio-ambiente",
+      "label": "Ambiente sonoro urbano de Ciudad de México",
+      "priority": "DESEABLE",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    }
+  ],
+  "hotspotsStatus": "PENDIENTE",
+  "factsStatus": "PENDIENTE",
+  "triviaStatus": "PENDIENTE",
+  "stamp": {
+    "id": "sello-ciudad-de-mexico",
+    "label": "Sello Ciudad de México",
+    "status": "PENDIENTE"
+  },
+  "navigation": {
+    "prevSlug": null,
+    "nextSlug": "teotihuacan"
+  },
+  "contentStatus": "ESTRUCTURA_INICIAL"
+}

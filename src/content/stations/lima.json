@@ -1,0 +1,61 @@
+{
+  "id": "pe-01-lima",
+  "slug": "lima",
+  "countryCode": "PE",
+  "destinationId": "peru",
+  "order": 1,
+  "name": "Lima",
+  "shortLabel": "Lima",
+  "optionalExtension": false,
+  "summary": "Centro histórico, costa del Pacífico y puerta de entrada al recorrido Perú Ancestral.",
+  "coordinates": {
+    "status": "PENDIENTE",
+    "lat": null,
+    "lon": null,
+    "sourceNote": "Coordenadas pendientes de verificación documental en Fase 4."
+  },
+  "narration": {
+    "status": "PENDIENTE",
+    "transcript": null,
+    "voiceOrigin": "PENDIENTE"
+  },
+  "mediaPlan": [
+    {
+      "resourceId": "pe-lim-fotos",
+      "kind": "foto",
+      "label": "Fotografías reales de Lima (Centro Histórico / Miraflores)",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    },
+    {
+      "resourceId": "pe-lim-pano",
+      "kind": "panorama-360",
+      "label": "Panorámica 360° auténtica de Lima",
+      "priority": "DESEABLE",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    },
+    {
+      "resourceId": "pe-lim-mar",
+      "kind": "audio-ambiente",
+      "label": "Sonido ambiental costero del Pacífico",
+      "priority": "DESEABLE",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    }
+  ],
+  "hotspotsStatus": "PENDIENTE",
+  "factsStatus": "PENDIENTE",
+  "triviaStatus": "PENDIENTE",
+  "stamp": {
+    "id": "sello-lima",
+    "label": "Sello Lima",
+    "status": "PENDIENTE"
+  },
+  "navigation": {
+    "prevSlug": null,
+    "nextSlug": "cusco"
+  },
+  "contentStatus": "ESTRUCTURA_INICIAL"
+}

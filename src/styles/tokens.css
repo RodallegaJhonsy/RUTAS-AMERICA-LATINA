@@ -1,0 +1,78 @@
+/* Design Tokens — Rutas de América Latina
+ * Dirección artística: exploración cinematográfica, patrimonio cultural y naturaleza.
+ */
+
+@theme {
+  /* Paleta principal */
+  --color-space: #081522;
+  --color-space-deep: #050e17;
+  --color-ocean: #142c44;
+  --color-ocean-muted: #1b3854;
+  --color-gold: #d9b77d;
+  --color-gold-bright: #e7cca0;
+  --color-gold-dim: #9c7f4e;
+  --color-ivory: #f5f0e6;
+  --color-ivory-muted: #c8c1b4;
+  --color-nature: #276749;
+  --color-nature-bright: #3b8c66;
+
+  /* Estados semánticos (contraste >= 4.5:1 sobre #081522) */
+  --color-status-ok: #48b882;
+  --color-status-warn: #e2b15b;
+  --color-status-error: #e57373;
+  --color-status-info: #7ab8e8;
+
+  /* Variantes cromáticas por destino */
+  --color-mexico-accent: #d48c54;
+  --color-mexico-surface: #131c26;
+  --color-mexico-jade: #2f7d5b;
+
+  --color-peru-accent: #d9b77d;
+  --color-peru-surface: #0b1c26;
+  --color-peru-terracotta: #b8624d;
+
+  /* Tipografías autoalojadas */
+  --font-display: 'Cinzel Variable', 'Cinzel', Georgia, serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Radios sobrios (estética editorial/cinematográfica, sin exceso) */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Ritmo de movimiento */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-normal: 280ms;
+  --duration-slow: 520ms;
+}
+
+:root {
+  color-scheme: dark;
+  --surface-primary: var(--color-space);
+  --surface-elevated: var(--color-ocean);
+  --surface-panel: rgba(8, 21, 34, 0.88);
+  --text-primary: var(--color-ivory);
+  --text-secondary: var(--color-ivory-muted);
+  --accent-primary: var(--color-gold);
+  --accent-secondary: var(--color-nature-bright);
+  --border-subtle: rgba(217, 183, 125, 0.22);
+  --border-strong: rgba(217, 183, 125, 0.5);
+  --focus-ring: #e7cca0;
+}
+
+[data-destination-theme='mexico'] {
+  --surface-primary: var(--color-mexico-surface);
+  --accent-primary: var(--color-mexico-accent);
+  --accent-secondary: var(--color-mexico-jade);
+  --border-subtle: rgba(212, 140, 84, 0.28);
+  --border-strong: rgba(212, 140, 84, 0.55);
+}
+
+[data-destination-theme='peru'] {
+  --surface-primary: var(--color-peru-surface);
+  --accent-primary: var(--color-peru-accent);
+  --accent-secondary: var(--color-peru-terracotta);
+  --border-subtle: rgba(217, 183, 125, 0.28);
+  --border-strong: rgba(217, 183, 125, 0.55);
+}

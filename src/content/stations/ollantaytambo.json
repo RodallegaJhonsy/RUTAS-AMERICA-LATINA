@@ -1,0 +1,61 @@
+{
+  "id": "pe-04-ollantaytambo",
+  "slug": "ollantaytambo",
+  "countryCode": "PE",
+  "destinationId": "peru",
+  "order": 4,
+  "name": "Ollantaytambo",
+  "shortLabel": "Ollantaytambo",
+  "optionalExtension": false,
+  "summary": "Conjunto arqueológico y pueblo inca viviente, ejemplo de planificación territorial andina.",
+  "coordinates": {
+    "status": "PENDIENTE",
+    "lat": null,
+    "lon": null,
+    "sourceNote": "Coordenadas pendientes de verificación documental en Fase 4."
+  },
+  "narration": {
+    "status": "PENDIENTE",
+    "transcript": null,
+    "voiceOrigin": "PENDIENTE"
+  },
+  "mediaPlan": [
+    {
+      "resourceId": "pe-oll-fotos",
+      "kind": "foto",
+      "label": "Fotografías reales de Ollantaytambo",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    },
+    {
+      "resourceId": "pe-oll-pano",
+      "kind": "panorama-360",
+      "label": "Panorámica 360° auténtica de Ollantaytambo",
+      "priority": "DESEABLE",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    },
+    {
+      "resourceId": "pe-oll-modelo",
+      "kind": "modelo-sketchfab",
+      "label": "Modelo 3D patrimonial prioritario de Ollantaytambo (sujeto a licencia verificada)",
+      "priority": "DESEABLE",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    }
+  ],
+  "hotspotsStatus": "PENDIENTE",
+  "factsStatus": "PENDIENTE",
+  "triviaStatus": "PENDIENTE",
+  "stamp": {
+    "id": "sello-ollantaytambo",
+    "label": "Sello Ollantaytambo",
+    "status": "PENDIENTE"
+  },
+  "navigation": {
+    "prevSlug": "valle-sagrado",
+    "nextSlug": "machu-picchu"
+  },
+  "contentStatus": "ESTRUCTURA_INICIAL"
+}

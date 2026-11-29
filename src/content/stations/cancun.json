@@ -1,0 +1,62 @@
+{
+  "id": "mx-05-cancun",
+  "slug": "cancun",
+  "countryCode": "MX",
+  "destinationId": "mexico",
+  "order": 5,
+  "name": "Cancún",
+  "shortLabel": "Cancún",
+  "optionalExtension": true,
+  "optionalNote": "Extensión recreativa opcional del paquete original México Mágico.",
+  "summary": "Cierre recreativo opcional en el Caribe mexicano como extensión del paquete cultural.",
+  "coordinates": {
+    "status": "PENDIENTE",
+    "lat": null,
+    "lon": null,
+    "sourceNote": "Coordenadas pendientes de verificación documental en Fase 4."
+  },
+  "narration": {
+    "status": "PENDIENTE",
+    "transcript": null,
+    "voiceOrigin": "PENDIENTE"
+  },
+  "mediaPlan": [
+    {
+      "resourceId": "mx-can-fotos",
+      "kind": "foto",
+      "label": "Fotografías reales de Cancún",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    },
+    {
+      "resourceId": "mx-can-pano",
+      "kind": "panorama-360",
+      "label": "Panorámica 360° auténtica de Cancún",
+      "priority": "DESEABLE",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    },
+    {
+      "resourceId": "mx-can-olas",
+      "kind": "audio-ambiente",
+      "label": "Sonido ambiental de olas del mar",
+      "priority": "DESEABLE",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    }
+  ],
+  "hotspotsStatus": "PENDIENTE",
+  "factsStatus": "PENDIENTE",
+  "triviaStatus": "PENDIENTE",
+  "stamp": {
+    "id": "sello-cancun",
+    "label": "Sello Cancún (Opcional)",
+    "status": "PENDIENTE"
+  },
+  "navigation": {
+    "prevSlug": "chichen-itza",
+    "nextSlug": null
+  },
+  "contentStatus": "ESTRUCTURA_INICIAL"
+}

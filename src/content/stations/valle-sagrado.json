@@ -1,0 +1,53 @@
+{
+  "id": "pe-03-valle-sagrado",
+  "slug": "valle-sagrado",
+  "countryCode": "PE",
+  "destinationId": "peru",
+  "order": 3,
+  "name": "Valle Sagrado",
+  "shortLabel": "Valle Sagrado",
+  "optionalExtension": false,
+  "summary": "Paisajes andinos, terrazas agrícolas y patrimonio vivo en el corredor del río Urubamba.",
+  "coordinates": {
+    "status": "PENDIENTE",
+    "lat": null,
+    "lon": null,
+    "sourceNote": "Coordenadas pendientes de verificación documental en Fase 4."
+  },
+  "narration": {
+    "status": "PENDIENTE",
+    "transcript": null,
+    "voiceOrigin": "PENDIENTE"
+  },
+  "mediaPlan": [
+    {
+      "resourceId": "pe-val-fotos",
+      "kind": "foto",
+      "label": "Fotografías reales del Valle Sagrado",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    },
+    {
+      "resourceId": "pe-val-pano",
+      "kind": "panorama-360",
+      "label": "Panorámica 360° auténtica del Valle Sagrado",
+      "priority": "DESEABLE",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    }
+  ],
+  "hotspotsStatus": "PENDIENTE",
+  "factsStatus": "PENDIENTE",
+  "triviaStatus": "PENDIENTE",
+  "stamp": {
+    "id": "sello-valle-sagrado",
+    "label": "Sello Valle Sagrado",
+    "status": "PENDIENTE"
+  },
+  "navigation": {
+    "prevSlug": "cusco",
+    "nextSlug": "ollantaytambo"
+  },
+  "contentStatus": "ESTRUCTURA_INICIAL"
+}

@@ -1,0 +1,117 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { DESTINATIONS, formatCop } from '@/content';
+import { ROOMS } from '@/experience/routes';
+---
+
+<BaseLayout title="Alternativa sin WebGL — Rutas de América Latina">
+  <a href="#contenido-sin-webgl" class="skip-link">
+    Saltar al contenido principal
+  </a>
+
+  <header class="border-b border-[#D9B77D]/20 bg-[#081522]">
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <a href="/">
+        <img
+          src="/brand/logo-compact.svg"
+          alt="Rutas de América Latina"
+          width="150"
+          height="40"
+        />
+      </a>
+      <a
+        href="/"
+        class="rounded-[3px] border border-[#D9B77D]/40 px-3 py-1.5 text-xs uppercase tracking-[0.14em] text-[#F5F0E6] hover:border-[#D9B77D]"
+      >
+        Intentar vista estándar
+      </a>
+    </div>
+  </header>
+
+  <main
+    id="contenido-sin-webgl"
+    class="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6 lg:px-8"
+  >
+    <section class="space-y-3 border-b border-[#D9B77D]/20 pb-6">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#D9B77D]">
+        Modo accesible sin aceleración 3D
+      </p>
+      <h1 class="font-display text-3xl font-semibold text-[#F5F0E6]">
+        Exploración alternativa sin WebGL
+      </h1>
+      <p class="max-w-3xl text-sm leading-relaxed text-[#C8C1B4]">
+        Esta vista garantiza el acceso completo a los destinos, las diez
+        estaciones y el sistema de información turístico en dispositivos donde
+        WebGL no está disponible o se encuentra desactivado. No carga módulos
+        tridimensionales.
+      </p>
+    </section>
+
+    <section aria-labelledby="alt-destinos" class="space-y-4">
+      <h2
+        id="alt-destinos"
+        class="font-display text-lg uppercase tracking-[0.16em] text-[#F5F0E6]"
+      >
+        Destinos principales
+      </h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        {
+          DESTINATIONS.map((dest) => (
+            <article class="flex flex-col justify-between gap-4 rounded-[4px] border border-[#D9B77D]/30 bg-[#142C44]/40 p-5">
+              <div class="space-y-2">
+                <h3 class="font-display text-xl text-[#F5F0E6]">
+                  {dest.title}
+                </h3>
+                <p class="text-xs uppercase tracking-widest text-[#D9B77D]">
+                  {dest.subtitle}
+                </p>
+                <p class="text-sm text-[#C8C1B4]">
+                  {dest.commercialDescription}
+                </p>
+                <p class="text-xs font-medium text-[#F5F0E6]">
+                  Tarifa académica simulada: {formatCop(dest.simulatedPriceCop)}{' '}
+                  / persona ({dest.durationDays} días / {dest.durationNights}{' '}
+                  noches)
+                </p>
+              </div>
+              <a
+                href={`/sala/${dest.id}`}
+                class="inline-flex w-fit items-center rounded-[3px] bg-[#D9B77D] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#081522] hover:bg-[#E7CCA0]"
+              >
+                Abrir {dest.title}
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section aria-labelledby="alt-salas" class="space-y-4">
+      <h2
+        id="alt-salas"
+        class="font-display text-lg uppercase tracking-[0.16em] text-[#F5F0E6]"
+      >
+        Acceso directo a las siete salas
+      </h2>
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          ROOMS.map((room) => (
+            <li>
+              <a
+                href={room.path}
+                class="block rounded-[4px] border border-[#D9B77D]/25 bg-[#081522] p-4 hover:border-[#D9B77D]"
+              >
+                <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D9B77D]">
+                  Sala {room.number}
+                </span>
+                <span class="font-display text-sm text-[#F5F0E6]">
+                  {room.title}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </main>
+</BaseLayout>

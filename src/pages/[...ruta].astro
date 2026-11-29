@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ExperienceApp } from '@/components/experience/ExperienceApp';
+import { getRoomById, parseExperiencePath } from '@/experience/routes';
+
+const currentPath = Astro.url.pathname;
+const parsed = parseExperiencePath(currentPath);
+const room = getRoomById(parsed.roomId);
+
+if (!parsed.isValid) {
+  Astro.response.status = 404;
+}
+---
+
+<BaseLayout title={`${room.title} — Rutas de América Latina`}>
+  <ExperienceApp client:load initialPath={currentPath} />
+</BaseLayout>

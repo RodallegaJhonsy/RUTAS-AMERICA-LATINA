@@ -1,0 +1,61 @@
+{
+  "id": "pe-05-machu-picchu",
+  "slug": "machu-picchu",
+  "countryCode": "PE",
+  "destinationId": "peru",
+  "order": 5,
+  "name": "Machu Picchu",
+  "shortLabel": "Machu Picchu",
+  "optionalExtension": false,
+  "summary": "Santuario histórico inca y cierre emblemático del paquete Perú Ancestral. Requiere planificación anticipada de circuitos, horarios, cupos y transporte autorizados.",
+  "coordinates": {
+    "status": "PENDIENTE",
+    "lat": null,
+    "lon": null,
+    "sourceNote": "Coordenadas pendientes de verificación documental en Fase 4."
+  },
+  "narration": {
+    "status": "PENDIENTE",
+    "transcript": null,
+    "voiceOrigin": "PENDIENTE"
+  },
+  "mediaPlan": [
+    {
+      "resourceId": "pe-mpi-fotos",
+      "kind": "foto",
+      "label": "Fotografías reales de Machu Picchu",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    },
+    {
+      "resourceId": "pe-mpi-pano",
+      "kind": "panorama-360",
+      "label": "Panorámica 360° equirectangular auténtica de Machu Picchu",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    },
+    {
+      "resourceId": "pe-mpi-modelo",
+      "kind": "modelo-sketchfab",
+      "label": "Modelo 3D patrimonial prioritario de Machu Picchu (sujeto a licencia verificada)",
+      "priority": "DESEABLE",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    }
+  ],
+  "hotspotsStatus": "PENDIENTE",
+  "factsStatus": "PENDIENTE",
+  "triviaStatus": "PENDIENTE",
+  "stamp": {
+    "id": "sello-machu-picchu",
+    "label": "Sello Machu Picchu",
+    "status": "PENDIENTE"
+  },
+  "navigation": {
+    "prevSlug": "ollantaytambo",
+    "nextSlug": null
+  },
+  "contentStatus": "ESTRUCTURA_INICIAL"
+}

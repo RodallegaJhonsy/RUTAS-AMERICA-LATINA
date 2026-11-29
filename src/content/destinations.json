@@ -1,0 +1,74 @@
+[
+  {
+    "id": "mexico",
+    "countryCode": "MX",
+    "packageCode": "MX-MAGICO",
+    "name": "México",
+    "title": "México Mágico",
+    "subtitle": "Entre culturas y tradiciones",
+    "durationDays": 5,
+    "durationNights": 4,
+    "simulatedPriceCop": 4800000,
+    "simulatedCostCop": 3650000,
+    "commercialDescription": "Descubre la riqueza de México a través de su historia, sus sabores y sus tradiciones. Pensado para quienes desean conocer lugares emblemáticos, aprender sobre las culturas prehispánicas y disfrutar de la gastronomía local.",
+    "baseRouteNote": "Ciudad de México y recorrido cultural con extensión hacia Oaxaca y la península de Yucatán, sujeto a logística. Cancún se ofrece como cierre recreativo opcional.",
+    "includes": [
+      "4 noches de alojamiento",
+      "Desayunos",
+      "Traslados internos programados",
+      "Guía en actividades señaladas",
+      "Asistencia durante el viaje"
+    ],
+    "excludes": [
+      "Tiquetes internacionales",
+      "Gastos personales",
+      "Alimentación no indicada",
+      "Propinas",
+      "Actividades opcionales"
+    ],
+    "operationalNote": "Valores de práctica académica simulada. No constituyen una oferta comercial vigente.",
+    "stationSlugs": [
+      "ciudad-de-mexico",
+      "teotihuacan",
+      "oaxaca",
+      "chichen-itza",
+      "cancun"
+    ]
+  },
+  {
+    "id": "peru",
+    "countryCode": "PE",
+    "packageCode": "PE-ANCESTRAL",
+    "name": "Perú",
+    "title": "Perú Ancestral",
+    "subtitle": "Un viaje hacia la historia de los Incas",
+    "durationDays": 5,
+    "durationNights": 4,
+    "simulatedPriceCop": 5600000,
+    "simulatedCostCop": 4000000,
+    "commercialDescription": "Vive una experiencia que conecta con la historia del Imperio inca, la cultura viva de Cusco y los paisajes de los Andes.",
+    "baseRouteNote": "Lima y región de Cusco, integrando Valle Sagrado, Ollantaytambo y Machu Picchu.",
+    "includes": [
+      "4 noches de alojamiento",
+      "Desayunos",
+      "Traslados terrestres programados",
+      "Coordinación de visita",
+      "Asistencia"
+    ],
+    "excludes": [
+      "Tiquetes internacionales",
+      "Gastos personales",
+      "Alimentación no indicada",
+      "Propinas",
+      "Servicios opcionales"
+    ],
+    "operationalNote": "La visita a Machu Picchu requiere planificación anticipada según circuitos, horarios, cupos y transporte autorizados. Valores de simulación académica.",
+    "stationSlugs": [
+      "lima",
+      "cusco",
+      "valle-sagrado",
+      "ollantaytambo",
+      "machu-picchu"
+    ]
+  }
+]

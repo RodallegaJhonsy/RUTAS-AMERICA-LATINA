@@ -1,0 +1,61 @@
+{
+  "id": "mx-04-chichen-itza",
+  "slug": "chichen-itza",
+  "countryCode": "MX",
+  "destinationId": "mexico",
+  "order": 4,
+  "name": "Chichén Itzá",
+  "shortLabel": "Chichén Itzá",
+  "optionalExtension": false,
+  "summary": "Sitio arqueológico maya fundamental de la península de Yucatán.",
+  "coordinates": {
+    "status": "PENDIENTE",
+    "lat": null,
+    "lon": null,
+    "sourceNote": "Coordenadas pendientes de verificación documental en Fase 4."
+  },
+  "narration": {
+    "status": "PENDIENTE",
+    "transcript": null,
+    "voiceOrigin": "PENDIENTE"
+  },
+  "mediaPlan": [
+    {
+      "resourceId": "mx-chi-fotos",
+      "kind": "foto",
+      "label": "Fotografías reales de Chichén Itzá",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    },
+    {
+      "resourceId": "mx-chi-pano",
+      "kind": "panorama-360",
+      "label": "Panorámica 360° equirectangular auténtica de Chichén Itzá",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    },
+    {
+      "resourceId": "mx-chi-modelo",
+      "kind": "modelo-sketchfab",
+      "label": "Modelo 3D patrimonial prioritario de Chichén Itzá (sujeto a licencia verificada)",
+      "priority": "DESEABLE",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    }
+  ],
+  "hotspotsStatus": "PENDIENTE",
+  "factsStatus": "PENDIENTE",
+  "triviaStatus": "PENDIENTE",
+  "stamp": {
+    "id": "sello-chichen-itza",
+    "label": "Sello Chichén Itzá",
+    "status": "PENDIENTE"
+  },
+  "navigation": {
+    "prevSlug": "oaxaca",
+    "nextSlug": "cancun"
+  },
+  "contentStatus": "ESTRUCTURA_INICIAL"
+}

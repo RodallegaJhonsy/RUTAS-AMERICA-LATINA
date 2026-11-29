@@ -1,0 +1,61 @@
+{
+  "id": "mx-03-oaxaca",
+  "slug": "oaxaca",
+  "countryCode": "MX",
+  "destinationId": "mexico",
+  "order": 3,
+  "name": "Oaxaca",
+  "shortLabel": "Oaxaca",
+  "optionalExtension": false,
+  "summary": "Patrimonio cultural vivo, artesanías y tradición gastronómica en el recorrido México Mágico.",
+  "coordinates": {
+    "status": "PENDIENTE",
+    "lat": null,
+    "lon": null,
+    "sourceNote": "Coordenadas pendientes de verificación documental en Fase 4."
+  },
+  "narration": {
+    "status": "PENDIENTE",
+    "transcript": null,
+    "voiceOrigin": "PENDIENTE"
+  },
+  "mediaPlan": [
+    {
+      "resourceId": "mx-oax-fotos",
+      "kind": "foto",
+      "label": "Fotografías reales de Oaxaca",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    },
+    {
+      "resourceId": "mx-oax-pano",
+      "kind": "panorama-360",
+      "label": "Panorámica 360° auténtica de Oaxaca",
+      "priority": "DESEABLE",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    },
+    {
+      "resourceId": "mx-oax-musica",
+      "kind": "musica",
+      "label": "Ambiente sonoro o música tradicional con licencia verificada",
+      "priority": "DESEABLE",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    }
+  ],
+  "hotspotsStatus": "PENDIENTE",
+  "factsStatus": "PENDIENTE",
+  "triviaStatus": "PENDIENTE",
+  "stamp": {
+    "id": "sello-oaxaca",
+    "label": "Sello Oaxaca",
+    "status": "PENDIENTE"
+  },
+  "navigation": {
+    "prevSlug": "teotihuacan",
+    "nextSlug": "chichen-itza"
+  },
+  "contentStatus": "ESTRUCTURA_INICIAL"
+}

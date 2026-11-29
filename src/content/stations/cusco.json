@@ -1,0 +1,53 @@
+{
+  "id": "pe-02-cusco",
+  "slug": "cusco",
+  "countryCode": "PE",
+  "destinationId": "peru",
+  "order": 2,
+  "name": "Cusco",
+  "shortLabel": "Cusco",
+  "optionalExtension": false,
+  "summary": "Capital histórica del Tahuantinsuyo, arquitectura inca y cultura viva andina.",
+  "coordinates": {
+    "status": "PENDIENTE",
+    "lat": null,
+    "lon": null,
+    "sourceNote": "Coordenadas pendientes de verificación documental en Fase 4."
+  },
+  "narration": {
+    "status": "PENDIENTE",
+    "transcript": null,
+    "voiceOrigin": "PENDIENTE"
+  },
+  "mediaPlan": [
+    {
+      "resourceId": "pe-cus-fotos",
+      "kind": "foto",
+      "label": "Fotografías reales de Cusco",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    },
+    {
+      "resourceId": "pe-cus-pano",
+      "kind": "panorama-360",
+      "label": "Panorámica 360° equirectangular auténtica de Cusco",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "POR BUSCAR",
+      "published": false
+    }
+  ],
+  "hotspotsStatus": "PENDIENTE",
+  "factsStatus": "PENDIENTE",
+  "triviaStatus": "PENDIENTE",
+  "stamp": {
+    "id": "sello-cusco",
+    "label": "Sello Cusco",
+    "status": "PENDIENTE"
+  },
+  "navigation": {
+    "prevSlug": "lima",
+    "nextSlug": "valle-sagrado"
+  },
+  "contentStatus": "ESTRUCTURA_INICIAL"
+}
