@@ -76,7 +76,16 @@
       "detailText": "Construida por la civilización maya, fue declarada Patrimonio Mundial por la UNESCO en 1988 y elegida en 2007 en la iniciativa internacional New 7 Wonders. Puedes inspeccionar su modelo 3D fotogramétrico en esta estación.",
       "source": "UNESCO / CyArk — El Castillo at Chichén Itzá",
       "xPercent": 52,
-      "yPercent": 46
+      "yPercent": 46,
+      "images": [
+        {
+          "src": "/media/mexico/chichen-itza/hero.jpg",
+          "title": "El Castillo (Kukulkán)",
+          "caption": "Pirámide escalonada maya con 365 peldaños totales que simbolizan el año solar.",
+          "credit": "Daniel Schwen (CC BY-SA 4.0)"
+        }
+      ],
+      "linkedMode": "3d"
     },
     {
       "id": "chi-equinoccio",
@@ -85,7 +94,21 @@
       "detailText": "Al aplaudir frente a la escalinata principal, el eco rebota con una frecuencia aguda que recuerda el canto del quetzal, ave sagrada en la cosmovisión mesoamericana.",
       "source": "Visit Mexico — Chichén Itzá",
       "xPercent": 74,
-      "yPercent": 60
+      "yPercent": 60,
+      "images": [
+        {
+          "src": "/media/mexico/chichen-itza/gallery-1.jpg",
+          "title": "Gran Nivelación y arquitectura maya",
+          "caption": "Escalinata norte donde se proyecta la serpiente de luz durante los equinoccios.",
+          "credit": "Arian Zwegers from Brussels, Belgium (CC BY 2.0)"
+        },
+        {
+          "src": "/media/mexico/chichen-itza/gallery-2.jpg",
+          "title": "Perspectiva panorámica de El Castillo",
+          "caption": "Vista integral de la pirámide y su explanada ceremonial.",
+          "credit": "Fcb981 (CC BY-SA 3.0)"
+        }
+      ]
     }
   ],
   "narration": {

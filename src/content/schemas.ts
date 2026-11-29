@@ -111,13 +111,23 @@ export const VerifiedModel3DSchema = z.object({
 });
 export type VerifiedModel3D = z.infer<typeof VerifiedModel3DSchema>;
 
+export const HotspotImageSchema = z.object({
+  src: z.string().min(1),
+  title: z.string().min(1),
+  caption: z.string().min(1),
+  credit: z.string().min(1),
+});
+export type HotspotImage = z.infer<typeof HotspotImageSchema>;
+
 export const HotspotSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
   shortText: z.string().min(1),
   detailText: z.string().min(1),
   source: z.string().min(1),
-  /** Posición porcentual (0–100) sobre el escenario cinematográfico */
+  images: z.array(HotspotImageSchema).min(1),
+  linkedMode: z.enum(['360', '3d', 'galeria']).optional(),
+  /** Posición porcentual (0–100) sobre el escenario interactivo */
   xPercent: z.number().min(8).max(92),
   yPercent: z.number().min(14).max(82),
   /** Coordenadas esféricas opcionales (radianes) para Photo Sphere Viewer */

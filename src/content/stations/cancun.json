@@ -65,7 +65,21 @@
       "detailText": "El color turquesa se debe a la combinación de arena caliza muy fina y aguas someras transparentes que reflejan la luz solar.",
       "source": "Visit Mexico — Cancún",
       "xPercent": 54,
-      "yPercent": 52
+      "yPercent": 52,
+      "images": [
+        {
+          "src": "/media/mexico/cancun/hero.jpg",
+          "title": "Mar Caribe y playa turquesa",
+          "caption": "Arena coralina y aguas transparentes en la costa caribeña de Cancún.",
+          "credit": "Luka Peternel (CC BY-SA 4.0)"
+        },
+        {
+          "src": "/media/mexico/cancun/gallery-2.jpg",
+          "title": "Playa Delfines",
+          "caption": "Mirador abierto frente al mar Caribe en la Zona Hotelera.",
+          "credit": "Pikilita1024 (CC0)"
+        }
+      ]
     },
     {
       "id": "can-opcional",
@@ -74,7 +88,15 @@
       "detailText": "En el diseño académico de Rutas de América Latina, Cancún figura como cierre recreativo opcional del paquete México Mágico (5 días / 4 noches).",
       "source": "Estudio académico Rutas de América Latina",
       "xPercent": 26,
-      "yPercent": 62
+      "yPercent": 62,
+      "images": [
+        {
+          "src": "/media/mexico/cancun/gallery-1.jpg",
+          "title": "Laguna Nichupté desde Playa Delfines",
+          "caption": "Extensión recreativa opcional que complementa el recorrido cultural por México.",
+          "credit": "ERVIN ESCOBAR (CC BY-SA 3.0)"
+        }
+      ]
     }
   ],
   "narration": {

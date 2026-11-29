@@ -63,6 +63,12 @@ describe('Estructura de destinos y estaciones (Fase 1)', () => {
       expect(station.hero.src.startsWith('/media/')).toBe(true);
       expect(station.gallery.length).toBeGreaterThanOrEqual(2);
       expect(station.hotspots.length).toBeGreaterThanOrEqual(2);
+      for (const h of station.hotspots) {
+        expect(h.images.length).toBeGreaterThanOrEqual(1);
+        expect(h.images.every((img) => img.src.startsWith('/media/'))).toBe(
+          true,
+        );
+      }
       expect(station.narration.transcript.length).toBeGreaterThan(40);
       if (station.panorama) {
         expect(station.panorama.verifiedAs360).toBe(true);

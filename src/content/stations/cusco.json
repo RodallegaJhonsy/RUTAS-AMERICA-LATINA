@@ -87,7 +87,27 @@
       "xPercent": 48,
       "yPercent": 46,
       "yaw": 0.0,
-      "pitch": 0.05
+      "pitch": 0.05,
+      "images": [
+        {
+          "src": "/media/peru/cusco/hero.jpg",
+          "title": "Plaza de Armas del Cusco",
+          "caption": "Antiguo Huacaypata inca rodeado por portales coloniales y templos históricos.",
+          "credit": "Diego Delso (CC BY-SA 4.0)"
+        },
+        {
+          "src": "/media/peru/cusco/gallery-1.jpg",
+          "title": "Iglesia de la Compañía de Jesús",
+          "caption": "Fachada barroca andina erigida sobre antiguos palacios incas.",
+          "credit": "Diego Delso (CC BY-SA 4.0)"
+        },
+        {
+          "src": "/media/peru/cusco/gallery-2.jpg",
+          "title": "Catedral del Cusco",
+          "caption": "Templo monumental en el costado noreste de la Plaza de Armas.",
+          "credit": "Diego Delso (CC BY-SA 4.0)"
+        }
+      ]
     },
     {
       "id": "cus-qorikancha",
@@ -98,7 +118,16 @@
       "xPercent": 72,
       "yPercent": 58,
       "yaw": 1.2,
-      "pitch": 0.0
+      "pitch": 0.0,
+      "images": [
+        {
+          "src": "/media/hotspots/cusco-qorikancha.jpg",
+          "title": "Qorikancha (Templo del Sol)",
+          "caption": "Muros incas de piedra finamente ensamblada que sustentan el actual conjunto de Santo Domingo.",
+          "credit": "Diego Delso (CC BY-SA 4.0)"
+        }
+      ],
+      "linkedMode": "3d"
     }
   ],
   "narration": {

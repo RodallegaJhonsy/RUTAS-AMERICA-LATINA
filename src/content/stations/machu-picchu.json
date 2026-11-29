@@ -76,7 +76,22 @@
       "detailText": "Construida durante el gobierno del inca Pachacútec, Machu Picchu integra arquitectura ceremonial, vivienda, agricultura y drenaje pluvial subterráneo. Explora su modelo 3D oficial del Ministerio de Cultura del Perú.",
       "source": "Perú Travel — Machu Picchu / Ministerio de Cultura Perú",
       "xPercent": 46,
-      "yPercent": 54
+      "yPercent": 54,
+      "images": [
+        {
+          "src": "/media/peru/machu-picchu/hero.jpg",
+          "title": "Ciudadela al amanecer",
+          "caption": "Templo del Sol, Intihuatana y Plaza Sagrada rodeados de bosque nuboso.",
+          "credit": "McKay Savage from London, UK (CC BY 2.0)"
+        },
+        {
+          "src": "/media/peru/machu-picchu/gallery-2.jpg",
+          "title": "Recintos de granito inca",
+          "caption": "Muros de precisión antisísmica adaptados a la cresta andina.",
+          "credit": "Adam Jones from Kelowna, BC, Canada (CC BY-SA 2.0)"
+        }
+      ],
+      "linkedMode": "3d"
     },
     {
       "id": "mpi-huayna",
@@ -85,7 +100,15 @@
       "detailText": "Su acceso requiere boleto específico y cupo regulado con meses de anticipación para preservar el ecosistema y el patrimonio arqueológico.",
       "source": "Perú Travel — Machu Picchu",
       "xPercent": 62,
-      "yPercent": 32
+      "yPercent": 32,
+      "images": [
+        {
+          "src": "/media/hotspots/mpi-huayna.jpg",
+          "title": "Montaña Huayna Picchu",
+          "caption": "Cumbre emblemática que domina el perfil norte del Santuario Histórico.",
+          "credit": "Diego Delso (CC BY-SA 4.0)"
+        }
+      ]
     },
     {
       "id": "mpi-cupos",
@@ -94,7 +117,15 @@
       "detailText": "En la operación turística, los sistemas de información son esenciales para sincronizar boletos de ingreso, horarios ferroviarios y capacidad de carga patrimonial.",
       "source": "Estudio académico Rutas de América Latina / Perú Travel",
       "xPercent": 24,
-      "yPercent": 64
+      "yPercent": 64,
+      "images": [
+        {
+          "src": "/media/peru/machu-picchu/gallery-1.jpg",
+          "title": "Andenes y circuitos regulados",
+          "caption": "La visita real requiere reserva anticipada de boletos, horarios y circuitos oficiales.",
+          "credit": "mark goble from Calgary, Canada (CC BY 2.0)"
+        }
+      ]
     }
   ],
   "narration": {

@@ -87,7 +87,15 @@
       "xPercent": 52,
       "yPercent": 42,
       "yaw": 0.0,
-      "pitch": 0.1
+      "pitch": 0.1,
+      "images": [
+        {
+          "src": "/media/mexico/teotihuacan/hero.jpg",
+          "title": "Pirámide del Sol",
+          "caption": "Basamento piramidal monumental orientado al ciclo solar sobre la Calzada de los Muertos.",
+          "credit": "Daniel Case (CC BY-SA 3.0)"
+        }
+      ]
     },
     {
       "id": "teo-calzada",
@@ -98,7 +106,22 @@
       "xPercent": 28,
       "yPercent": 62,
       "yaw": 1.4,
-      "pitch": -0.05
+      "pitch": -0.05,
+      "images": [
+        {
+          "src": "/media/hotspots/teo-quetzalcoatl.jpg",
+          "title": "Templo de Quetzalcóatl",
+          "caption": "Cabezas esculpidas de la Serpiente Emplumada en la Ciudadela de Teotihuacán.",
+          "credit": "Department of Commerce. Bureau of Public Roads. 8/20/1949-4/1/1967 (Public domain)"
+        },
+        {
+          "src": "/media/mexico/teotihuacan/gallery-2.jpg",
+          "title": "Vista panorámica de la calzada",
+          "caption": "Eje ceremonial que enlaza la Pirámide del Sol con la Ciudadela.",
+          "credit": "Wernervp at English Wikipedia (CC BY 3.0)"
+        }
+      ],
+      "linkedMode": "3d"
     }
   ],
   "narration": {

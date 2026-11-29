@@ -76,7 +76,21 @@
       "xPercent": 46,
       "yPercent": 50,
       "yaw": 0.1,
-      "pitch": 0.0
+      "pitch": 0.0,
+      "images": [
+        {
+          "src": "/media/peru/valle-sagrado/hero.jpg",
+          "title": "Andenerías de Pisac",
+          "caption": "Terrazas agrícolas incas adaptadas al relieve andino para conservar suelo y agua.",
+          "credit": "McKay Savage from London, UK (CC BY 2.0)"
+        },
+        {
+          "src": "/media/peru/valle-sagrado/gallery-1.jpg",
+          "title": "Sector arqueológico de Pisac",
+          "caption": "Conjunto ceremonial y agrícola sobre las laderas del Valle Sagrado.",
+          "credit": "McKay Savage from London, UK (CC BY 2.0)"
+        }
+      ]
     },
     {
       "id": "val-urubamba",
@@ -87,7 +101,15 @@
       "xPercent": 72,
       "yPercent": 62,
       "yaw": -1.0,
-      "pitch": -0.05
+      "pitch": -0.05,
+      "images": [
+        {
+          "src": "/media/peru/valle-sagrado/gallery-2.jpg",
+          "title": "Paisaje del Valle Sagrado y río Urubamba",
+          "caption": "Corredor natural que enlaza las comunidades andinas hacia Ollantaytambo.",
+          "credit": "McKay Savage from London, UK (CC BY 2.0)"
+        }
+      ]
     }
   ],
   "narration": {

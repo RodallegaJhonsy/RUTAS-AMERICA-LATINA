@@ -109,13 +109,7 @@ export function ExperienceApp({
         <main id="contenido-principal" className="h-dvh w-screen overflow-hidden">
           <Suspense fallback={<div className="h-dvh w-screen bg-[#02060D]" />}>
             {parsed.roomId === 'terminal' && (
-              <TerminalRoom
-                onNavigate={navigate}
-                activeRoomId={parsed.roomId}
-                visitedRooms={visitedRooms}
-                menuOpen={menuOpen}
-                onMenuOpenChange={setMenuOpen}
-              />
+              <TerminalRoom onNavigate={navigate} />
             )}
             {parsed.roomId === 'mexico' && (
               <DestinationRoom

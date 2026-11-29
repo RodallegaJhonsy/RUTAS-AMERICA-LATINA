@@ -76,7 +76,21 @@
       "xPercent": 50,
       "yPercent": 40,
       "yaw": 0.0,
-      "pitch": 0.08
+      "pitch": 0.08,
+      "images": [
+        {
+          "src": "/media/mexico/oaxaca/hero.jpg",
+          "title": "Templo de Santo Domingo",
+          "caption": "Arquitectura barroca de cantera verde y antiguo convento en Oaxaca de Juárez.",
+          "credit": "rey perezoso (CC BY-SA 2.0)"
+        },
+        {
+          "src": "/media/mexico/oaxaca/gallery-1.jpg",
+          "title": "Atrio de Santo Domingo",
+          "caption": "Plaza cultural y corazón peatonal del Centro Histórico de Oaxaca.",
+          "credit": "Huauzontle23 (CC0)"
+        }
+      ]
     },
     {
       "id": "oax-gastronomia",
@@ -87,7 +101,21 @@
       "xPercent": 26,
       "yPercent": 62,
       "yaw": -1.3,
-      "pitch": -0.05
+      "pitch": -0.05,
+      "images": [
+        {
+          "src": "/media/hotspots/oaxaca-gastronomia.jpg",
+          "title": "Gastronomía oaxaqueña",
+          "caption": "Mole tradicional, tlayudas y cocina ancestral reconocida internacionalmente.",
+          "credit": "Missvain (CC BY 4.0)"
+        },
+        {
+          "src": "/media/hotspots/oaxaca-artesanias.jpg",
+          "title": "Alebrijes y artesanías",
+          "caption": "Tallas en madera de copal pintadas a mano por maestros artesanos de Oaxaca.",
+          "credit": "Roberto Galland (CC BY-SA 4.0)"
+        }
+      ]
     }
   ],
   "narration": {

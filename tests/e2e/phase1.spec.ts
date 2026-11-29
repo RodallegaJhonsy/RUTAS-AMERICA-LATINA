@@ -53,12 +53,11 @@ test.describe('Planeta Tierra 3D y navegación de salas', () => {
     await expect(page.getByText(/UNIVERSIDAD DEL PACÍFICO/i)).toHaveCount(0);
     await expect(page.getByText(/Sala 1 \/ 7/i)).toHaveCount(0);
 
-    // Seleccionar México inicia vuelo de cámara y navega a /sala/mexico
-    await page
-      .getByRole('button', { name: 'México', exact: true })
-      .first()
-      .click();
-    await expect(page).toHaveURL(/\/sala\/mexico$/, { timeout: 10_000 });
+    // Seleccionar México directamente desde el marcador geográfico del planeta
+    const mxMarker = page.getByTestId('globe-marker-mexico');
+    await expect(mxMarker).toHaveCSS('opacity', '1', { timeout: 15_000 });
+    await mxMarker.click();
+    await expect(page).toHaveURL(/\/sala\/mexico$/, { timeout: 12_000 });
     await expect(
       page.getByRole('heading', { name: 'México Mágico', level: 1 }),
     ).toBeVisible();

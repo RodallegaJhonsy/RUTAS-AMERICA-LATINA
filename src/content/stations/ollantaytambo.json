@@ -76,7 +76,22 @@
       "detailText": "Las piedras fueron transportadas desde canteras ubicadas al otro lado del río Urubamba. Puedes inspeccionar el conjunto en el visor 3D de esta estación.",
       "source": "Perú Travel — Ollantaytambo",
       "xPercent": 50,
-      "yPercent": 42
+      "yPercent": 42,
+      "images": [
+        {
+          "src": "/media/peru/ollantaytambo/hero.jpg",
+          "title": "Terrazas monumentales de Ollantaytambo",
+          "caption": "Escalonamiento defensivo y ceremonial que asciende hacia el Templo del Sol.",
+          "credit": "Dennis G. Jarvis (CC BY-SA 2.0)"
+        },
+        {
+          "src": "/media/peru/ollantaytambo/gallery-2.jpg",
+          "title": "Fortaleza del cerro ceremonial",
+          "caption": "Bloques megalíticos tallados en pórfido rosa en la cumbre de Ollantaytambo.",
+          "credit": "Steve FUNG (CC BY-SA 4.0)"
+        }
+      ],
+      "linkedMode": "3d"
     },
     {
       "id": "oll-ingenieria",
@@ -85,7 +100,15 @@
       "detailText": "Así como los incas diseñaban sistemas de organización urbana y logística, hoy los sistemas de información turísticos coordinan trenes, cupos y horarios hacia Machu Picchu.",
       "source": "Estudio académico Rutas de América Latina / Perú Travel",
       "xPercent": 28,
-      "yPercent": 62
+      "yPercent": 62,
+      "images": [
+        {
+          "src": "/media/peru/ollantaytambo/gallery-1.jpg",
+          "title": "Arquitectura y planificación inca",
+          "caption": "Vestigios urbanos e hidráulicos que muestran la ingeniería territorial andina.",
+          "credit": "Dennis G. Jarvis (CC BY-SA 2.0)"
+        }
+      ]
     }
   ],
   "narration": {

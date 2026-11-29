@@ -3,19 +3,14 @@ import {
   useEffect,
   useMemo,
   useRef,
-  useState,
   type ComponentRef,
   type ReactElement,
 } from 'react';
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
-import { Html, OrbitControls } from '@react-three/drei';
+import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import gsap from 'gsap';
-import {
-  GLOBE_DESTINATIONS,
-  latLonToVector3,
-  type GeoDestinationPoint,
-} from '@/lib/geo';
+import { GLOBE_DESTINATIONS, latLonToVector3 } from '@/lib/geo';
 import type { GraphicsQuality } from '@/stores/experienceStore';
 import {
   ATMOSPHERE_FRAGMENT_SHADER,
@@ -28,14 +23,27 @@ import {
 import { Starfield } from './Starfield';
 
 const EARTH_RADIUS = 2.0;
-// Sol iluminando el oeste/frente para realzar América Latina con luces nocturnas hacia el este
 const SUN_DIRECTION = new THREE.Vector3(-0.56, 0.28, 0.78).normalize();
+/** Velocidad angular natural e independiente de FPS (~74 s por vuelta de 360°) */
+const EARTH_ROTATION_RAD_PER_SEC = 0.085;
+const CLOUDS_DRIFT_RAD_PER_SEC = 0.018;
+
+export interface ProjectedMarkerState {
+  id: 'mexico' | 'peru';
+  x: number;
+  y: number;
+  visible: boolean;
+}
 
 export interface EarthSceneProps {
   quality: GraphicsQuality;
   reducedMotion: boolean;
-  autoRotate: boolean;
   flyingTo: 'mexico' | 'peru' | null;
+  markerRefs: React.RefObject<
+    Record<'mexico' | 'peru', HTMLButtonElement | null>
+  >;
+  markerHoveredRef: React.RefObject<boolean>;
+  onRotationTick?: (angleRad: number) => void;
   onSelectDestination: (id: 'mexico' | 'peru') => void;
   onFlightComplete: (id: 'mexico' | 'peru') => void;
   onContextLost: () => void;
@@ -44,107 +52,31 @@ export interface EarthSceneProps {
 interface GlobeSystemProps {
   quality: GraphicsQuality;
   reducedMotion: boolean;
-  autoRotate: boolean;
   flyingTo: 'mexico' | 'peru' | null;
+  markerRefs: React.RefObject<
+    Record<'mexico' | 'peru', HTMLButtonElement | null>
+  >;
+  markerHoveredRef: React.RefObject<boolean>;
+  onRotationTick?: (angleRad: number) => void;
   onSelectDestination: (id: 'mexico' | 'peru') => void;
   onFlightComplete: (id: 'mexico' | 'peru') => void;
-}
-
-function DestinationBeacon({
-  destination,
-  globeGroupRef,
-  disabled,
-  onHoverChange,
-  onSelect,
-}: {
-  destination: GeoDestinationPoint;
-  globeGroupRef: React.RefObject<THREE.Group | null>;
-  disabled: boolean;
-  onHoverChange: (hovered: boolean) => void;
-  onSelect: (id: 'mexico' | 'peru') => void;
-}): ReactElement {
-  const [visible, setVisible] = useState(true);
-  const worldPos = useMemo(() => new THREE.Vector3(), []);
-  const localPos = useMemo(
-    () => latLonToVector3(destination.lat, destination.lon, EARTH_RADIUS * 1.012),
-    [destination.lat, destination.lon],
-  );
-  const { camera } = useThree();
-
-  useFrame(() => {
-    if (!globeGroupRef.current) return;
-    worldPos.copy(localPos).applyMatrix4(globeGroupRef.current.matrixWorld);
-    const toCamera = camera.position.clone().sub(worldPos).normalize();
-    const surfaceNormal = worldPos.clone().normalize();
-    const facing = surfaceNormal.dot(toCamera) > 0.08;
-    setVisible((prev) => (prev === facing ? prev : facing));
-  });
-
-  return (
-    <group position={localPos}>
-      {/* Punto luminoso 3D sobre la superficie */}
-      <mesh>
-        <sphereGeometry args={[0.032, 16, 16]} />
-        <meshBasicMaterial color={destination.accentColor} />
-      </mesh>
-      <mesh>
-        <sphereGeometry args={[0.056, 16, 16]} />
-        <meshBasicMaterial
-          color={destination.accentColor}
-          transparent
-          opacity={0.32}
-          depthWrite={false}
-        />
-      </mesh>
-
-      {/* Etiqueta interactiva flotante minimalista */}
-      <Html
-        position={[0, 0.11, 0]}
-        center
-        zIndexRange={[20, 0]}
-        style={{
-          transition: 'opacity 220ms ease',
-          opacity: visible ? 1 : 0,
-          pointerEvents: visible && !disabled ? 'auto' : 'none',
-        }}
-      >
-        <button
-          type="button"
-          disabled={disabled || !visible}
-          onMouseEnter={() => onHoverChange(true)}
-          onMouseLeave={() => onHoverChange(false)}
-          onClick={(e) => {
-            e.stopPropagation();
-            onSelect(destination.id);
-          }}
-          aria-label={`Explorar ${destination.subtitle}`}
-          className="group flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#F5F0E6]/35 bg-[#050E17]/75 px-2.5 py-0.5 text-[11px] font-medium tracking-[0.16em] uppercase text-[#F5F0E6] backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-[#D9B77D] hover:bg-[#081522]/90 hover:text-[#D9B77D] cursor-pointer shadow-[0_4px_18px_rgba(0,0,0,0.55)]"
-        >
-          <span
-            className="h-1.5 w-1.5 rounded-full"
-            style={{ backgroundColor: destination.accentColor }}
-            aria-hidden="true"
-          />
-          <span>{destination.name}</span>
-        </button>
-      </Html>
-    </group>
-  );
 }
 
 function GlobeSystem({
   quality,
   reducedMotion,
-  autoRotate,
   flyingTo,
+  markerRefs,
+  markerHoveredRef,
+  onRotationTick,
   onSelectDestination,
   onFlightComplete,
 }: GlobeSystemProps): ReactElement {
   const globeGroupRef = useRef<THREE.Group | null>(null);
   const cloudsRef = useRef<THREE.Mesh | null>(null);
   const controlsRef = useRef<ComponentRef<typeof OrbitControls>>(null);
-  const [markerHovered, setMarkerHovered] = useState(false);
-  const [userInteracting, setUserInteracting] = useState(false);
+  const interactingRef = useRef(false);
+  const resumeTimerRef = useRef<number | null>(null);
   const { camera, size } = useThree();
 
   const [dayTex, nightTex, cloudsTex] = useLoader(THREE.TextureLoader, [
@@ -211,44 +143,94 @@ function GlobeSystem({
 
   useEffect(() => {
     return () => {
+      if (resumeTimerRef.current !== null) {
+        window.clearTimeout(resumeTimerRef.current);
+      }
       earthMaterial.dispose();
       cloudsMaterial.dispose();
       atmosphereMaterial.dispose();
     };
   }, [earthMaterial, cloudsMaterial, atmosphereMaterial]);
 
-  // Escala responsiva: ~76–82 % de altura en escritorio; planeta completo sin recorte en móvil vertical
+  // Vectores pre-alojados para proyección 3D->2D sin crear basura en cada frame
+  const localPositions = useMemo(
+    () =>
+      GLOBE_DESTINATIONS.map((dest) => ({
+        dest,
+        local: latLonToVector3(dest.lat, dest.lon, EARTH_RADIUS * 1.015),
+      })),
+    [],
+  );
+  const scratchWorld = useMemo(() => new THREE.Vector3(), []);
+  const scratchProjected = useMemo(() => new THREE.Vector3(), []);
+  const scratchToCam = useMemo(() => new THREE.Vector3(), []);
+  const scratchNormal = useMemo(() => new THREE.Vector3(), []);
+
+  // Restaurar cámara y OrbitControls al montar o regresar de un destino
   useEffect(() => {
     if (flyingTo) return;
+    const controls = controlsRef.current;
+    if (controls) {
+      controls.enabled = true;
+      controls.target.set(0, 0, 0);
+    }
     const aspect = size.width / Math.max(1, size.height);
     const targetDistance = aspect < 0.7 ? 10.6 : aspect < 1.15 ? 8.0 : 6.75;
-    const currentDir = camera.position.clone().normalize();
-    if (currentDir.lengthSq() < 0.01) {
-      currentDir.set(0.08, 0.06, 0.995).normalize();
-    }
-    camera.position.copy(currentDir.multiplyScalar(targetDistance));
+    camera.position.set(0.35, 0.28, targetDistance);
     camera.lookAt(0, 0, 0);
+    if (controls) {
+      controls.update();
+    }
   }, [size.width, size.height, camera, flyingTo]);
 
-  // Rotación automática suave de la Tierra y desplazamiento independiente de nubes
+  // Rotación automática continua de 360° + proyección exacta de marcadores DOM
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
+    const group = globeGroupRef.current;
+    if (!group) return;
+
     if (
-      globeGroupRef.current &&
-      autoRotate &&
       !reducedMotion &&
-      !markerHovered &&
-      !userInteracting &&
+      !interactingRef.current &&
+      !markerHoveredRef.current &&
       !flyingTo
     ) {
-      globeGroupRef.current.rotation.y += dt * 0.032;
+      group.rotation.y = (group.rotation.y + dt * EARTH_ROTATION_RAD_PER_SEC) % (Math.PI * 2);
+      onRotationTick?.(group.rotation.y);
     }
     if (cloudsRef.current && !reducedMotion) {
-      cloudsRef.current.rotation.y += dt * 0.012;
+      cloudsRef.current.rotation.y =
+        (cloudsRef.current.rotation.y + dt * CLOUDS_DRIFT_RAD_PER_SEC) % (Math.PI * 2);
+    }
+
+    // Actualizar matriz mundial antes de proyectar los marcadores
+    group.updateMatrixWorld(true);
+    const refs = markerRefs.current;
+    if (!refs) return;
+
+    for (const { dest, local } of localPositions) {
+      const btn = refs[dest.id];
+      if (!btn) continue;
+
+      scratchWorld.copy(local).applyMatrix4(group.matrixWorld);
+      scratchToCam.copy(camera.position).sub(scratchWorld).normalize();
+      scratchNormal.copy(scratchWorld).normalize();
+      const facing = scratchNormal.dot(scratchToCam) > 0.06;
+
+      scratchProjected.copy(scratchWorld).project(camera);
+      const x = (scratchProjected.x * 0.5 + 0.5) * size.width;
+      const y = (-scratchProjected.y * 0.5 + 0.5) * size.height;
+
+      btn.style.transform = `translate3d(${x.toFixed(1)}px, ${(y - 22).toFixed(1)}px, 0) translate(-50%, -50%)`;
+      const show = facing && !flyingTo;
+      btn.style.opacity = show ? '1' : '0';
+      btn.style.pointerEvents = show ? 'auto' : 'none';
+      btn.setAttribute('aria-hidden', show ? 'false' : 'true');
+      btn.tabIndex = show ? 0 : -1;
     }
   });
 
-  // Secuencia cinematográfica de vuelo con GSAP al seleccionar México o Perú
+  // Secuencia cinematográfica de cámara con GSAP al seleccionar México o Perú
   useEffect(() => {
     if (!flyingTo || !globeGroupRef.current) return;
     const dest = GLOBE_DESTINATIONS.find((d) => d.id === flyingTo);
@@ -271,7 +253,6 @@ function GlobeSystem({
       .applyMatrix4(globeGroupRef.current.matrixWorld);
     const normalDir = worldPoint.clone().normalize();
 
-    // Fase 1: orientar suavemente hacia el país; Fase 2: acercamiento orbital cinematográfico
     const midCamPos = normalDir.clone().multiplyScalar(5.4);
     const closeCamPos = normalDir.clone().multiplyScalar(3.05);
     const targetVec = controls ? controls.target : new THREE.Vector3(0, 0, 0);
@@ -326,10 +307,12 @@ function GlobeSystem({
 
   return (
     <>
-      <Starfield count={quality === 'bajo' ? 900 : quality === 'medio' ? 1600 : 2400} />
+      <Starfield
+        count={quality === 'bajo' ? 900 : quality === 'medio' ? 1600 : 2400}
+      />
 
       <group ref={globeGroupRef} rotation={[0.04, 0.08, 0]}>
-        {/* Esfera terrestre fotorrealista (día + noche + especular oceánico + limbo azul) */}
+        {/* Esfera terrestre fotorrealista */}
         <mesh material={earthMaterial}>
           <sphereGeometry args={[EARTH_RADIUS, segments, segments]} />
         </mesh>
@@ -341,16 +324,34 @@ function GlobeSystem({
           </mesh>
         )}
 
-        {/* Marcadores interactivos de México y Perú */}
-        {GLOBE_DESTINATIONS.map((dest) => (
-          <DestinationBeacon
-            key={dest.id}
-            destination={dest}
-            globeGroupRef={globeGroupRef}
-            disabled={Boolean(flyingTo)}
-            onHoverChange={setMarkerHovered}
-            onSelect={onSelectDestination}
-          />
+        {/* Balizas 3D interactivas mediante raycasting directo */}
+        {localPositions.map(({ dest, local }) => (
+          <group key={dest.id} position={local}>
+            <mesh
+              onClick={(e) => {
+                e.stopPropagation();
+                if (!flyingTo) onSelectDestination(dest.id);
+              }}
+              onPointerOver={() => {
+                document.body.style.cursor = 'pointer';
+              }}
+              onPointerOut={() => {
+                document.body.style.cursor = 'auto';
+              }}
+            >
+              <sphereGeometry args={[0.055, 16, 16]} />
+              <meshBasicMaterial color={dest.accentColor} />
+            </mesh>
+            <mesh>
+              <sphereGeometry args={[0.09, 16, 16]} />
+              <meshBasicMaterial
+                color={dest.accentColor}
+                transparent
+                opacity={0.3}
+                depthWrite={false}
+              />
+            </mesh>
+          </group>
         ))}
       </group>
 
@@ -364,12 +365,23 @@ function GlobeSystem({
         enablePan={false}
         enableDamping
         dampingFactor={0.055}
-        rotateSpeed={0.52}
+        rotateSpeed={0.55}
         zoomSpeed={0.7}
         minDistance={3.4}
         maxDistance={11.5}
-        onStart={() => setUserInteracting(true)}
-        onEnd={() => setUserInteracting(false)}
+        onStart={() => {
+          if (resumeTimerRef.current !== null) {
+            window.clearTimeout(resumeTimerRef.current);
+            resumeTimerRef.current = null;
+          }
+          interactingRef.current = true;
+        }}
+        onEnd={() => {
+          resumeTimerRef.current = window.setTimeout(() => {
+            interactingRef.current = false;
+            resumeTimerRef.current = null;
+          }, 900);
+        }}
       />
     </>
   );
@@ -378,8 +390,10 @@ function GlobeSystem({
 export default function EarthScene({
   quality,
   reducedMotion,
-  autoRotate,
   flyingTo,
+  markerRefs,
+  markerHoveredRef,
+  onRotationTick,
   onSelectDestination,
   onFlightComplete,
   onContextLost,
@@ -415,8 +429,10 @@ export default function EarthScene({
         <GlobeSystem
           quality={quality}
           reducedMotion={reducedMotion}
-          autoRotate={autoRotate}
           flyingTo={flyingTo}
+          markerRefs={markerRefs}
+          markerHoveredRef={markerHoveredRef}
+          onRotationTick={onRotationTick}
           onSelectDestination={onSelectDestination}
           onFlightComplete={onFlightComplete}
         />

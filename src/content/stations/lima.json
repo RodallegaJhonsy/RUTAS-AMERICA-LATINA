@@ -65,7 +65,27 @@
       "detailText": "Declarado Patrimonio Cultural de la Humanidad por la UNESCO, conserva casonas con balcones tallados, iglesias coloniales y plazas peatonales.",
       "source": "Perú Travel — Portal oficial de turismo del Perú",
       "xPercent": 50,
-      "yPercent": 46
+      "yPercent": 46,
+      "images": [
+        {
+          "src": "/media/hotspots/lima-catedral.jpg",
+          "title": "Plaza Mayor y Catedral de Lima",
+          "caption": "Núcleo fundacional del Centro Histórico, Patrimonio Cultural de la Humanidad.",
+          "credit": "Josefito123 (CC BY-SA 4.0)"
+        },
+        {
+          "src": "/media/hotspots/lima-palacio-gobierno.jpg",
+          "title": "Palacio de Gobierno del Perú",
+          "caption": "Sede del poder ejecutivo frente a la Plaza Mayor de Lima.",
+          "credit": "Diego Delso (CC BY-SA 4.0)"
+        },
+        {
+          "src": "/media/peru/lima/hero.jpg",
+          "title": "Plaza de Armas al anochecer",
+          "caption": "Iluminación arquitectónica de las casonas y balcones virreinales.",
+          "credit": "robertluna3 (CC BY 2.0)"
+        }
+      ]
     },
     {
       "id": "lim-gastronomia",
@@ -74,7 +94,39 @@
       "detailText": "Ceviche, causa limeña, lomo saltado y ají de gallina forman parte del recorrido culinario que distingue a Lima en América Latina.",
       "source": "Perú Travel — Gastronomía del Perú",
       "xPercent": 74,
-      "yPercent": 58
+      "yPercent": 58,
+      "images": [
+        {
+          "src": "/media/hotspots/lima-ceviche.jpg",
+          "title": "Ceviche peruano",
+          "caption": "Pescado fresco marinado en limón, ají limo y cebolla roja; Patrimonio Cultural Inmaterial de la Humanidad.",
+          "credit": "Wikimedia Commons (CC BY-SA 4.0)"
+        },
+        {
+          "src": "/media/hotspots/lima-lomo-saltado.jpg",
+          "title": "Lomo saltado",
+          "caption": "Fusión criollo-cantonesa de carne salteada al wok con cebolla, tomate y papas fritas.",
+          "credit": "PapiPijuan (CC BY-SA 4.0)"
+        },
+        {
+          "src": "/media/hotspots/lima-causa.jpg",
+          "title": "Causa limeña",
+          "caption": "Capas de papa amarilla sazonada con ají amarillo y limón, rellena con pollo o atún y palta.",
+          "credit": "F Delventhal from Outside Washington, D.C., US (CC BY 2.0)"
+        },
+        {
+          "src": "/media/hotspots/lima-aji-gallina.jpg",
+          "title": "Ají de gallina",
+          "caption": "Crema tradicional de ají amarillo, pan, leche y pecanas servida con arroz y aceitunas.",
+          "credit": "F Delventhal (CC BY 2.0)"
+        },
+        {
+          "src": "/media/hotspots/lima-anticuchos.jpg",
+          "title": "Anticuchos peruanos",
+          "caption": "Brochetas asadas a la parrilla marinadas en ají panca, tradición callejera de Lima.",
+          "credit": "Mi Cocina Peruana (CC BY-SA 4.0)"
+        }
+      ]
     }
   ],
   "narration": {

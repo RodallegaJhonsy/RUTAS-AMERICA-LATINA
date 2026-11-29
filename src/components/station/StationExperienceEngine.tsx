@@ -3,7 +3,9 @@ import {
   lazy,
   useCallback,
   useEffect,
+  useRef,
   useState,
+  type PointerEvent as ReactPointerEvent,
   type ReactElement,
 } from 'react';
 import {
@@ -19,9 +21,12 @@ import {
   Headphones,
   Image as ImageIcon,
   Map as MapIcon,
+  Move,
   Sparkles,
   Square,
   X,
+  ZoomIn,
+  ZoomOut,
 } from 'lucide-react';
 import type {
   Destination,
@@ -72,12 +77,24 @@ export function StationExperienceEngine({
   const [mode, setMode] = useState<StationMode>('experiencia');
   const [hudHidden, setHudHidden] = useState(false);
   const [activeHotspot, setActiveHotspot] = useState<StationHotspot | null>(null);
+  const [hotspotImgIdx, setHotspotImgIdx] = useState(0);
   const [hotspotExpanded, setHotspotExpanded] = useState(false);
   const [transcriptOpen, setTranscriptOpen] = useState(false);
   const [triviaOpen, setTriviaOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [speaking, setSpeaking] = useState(false);
   const [completionBanner, setCompletionBanner] = useState(false);
+
+  // Estado de exploración interactiva (arrastre + zoom) para escenarios sin panorámica 360°
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [zoom, setZoom] = useState(1.12);
+  const dragRef = useRef<{
+    active: boolean;
+    startX: number;
+    startY: number;
+    originX: number;
+    originY: number;
+  }>({ active: false, startX: 0, startY: 0, originX: 0, originY: 0 });
 
   const reducedMotion = useExperienceStore((s) => s.reducedMotion);
   const toggleReducedMotion = useExperienceStore((s) => s.toggleReducedMotion);
@@ -91,15 +108,17 @@ export function StationExperienceEngine({
     visitedStations.includes(s.slug),
   ).length;
 
-  // Reiniciar estado contextual al cambiar de estación y registrar visita + ambiente
   useEffect(() => {
     setMode('experiencia');
     setActiveHotspot(null);
+    setHotspotImgIdx(0);
     setHotspotExpanded(false);
     setTranscriptOpen(false);
     setTriviaOpen(false);
     setSelectedOption(null);
     setCompletionBanner(false);
+    setPan({ x: 0, y: 0 });
+    setZoom(1.12);
     markStationVisited(station.slug);
     audioService.stopNarration();
     audioService.setAmbientProfile(station.ambientProfile);
@@ -139,6 +158,7 @@ export function StationExperienceEngine({
 
   const handleSelectHotspot = useCallback((h: StationHotspot) => {
     setActiveHotspot(h);
+    setHotspotImgIdx(0);
     setHotspotExpanded(false);
   }, []);
 
@@ -152,6 +172,39 @@ export function StationExperienceEngine({
     }
   };
 
+  // Arrastre interactivo sobre el lienzo fotográfico de alta resolución
+  const clampPan = (nx: number, ny: number, z: number) => {
+    const maxOffset = Math.max(4, (z - 1) * 42);
+    return {
+      x: Math.max(-maxOffset, Math.min(maxOffset, nx)),
+      y: Math.max(-maxOffset * 0.7, Math.min(maxOffset * 0.7, ny)),
+    };
+  };
+
+  const handlePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest('button, a')) return;
+    dragRef.current = {
+      active: true,
+      startX: e.clientX,
+      startY: e.clientY,
+      originX: pan.x,
+      originY: pan.y,
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!dragRef.current.active) return;
+    const dx = ((e.clientX - dragRef.current.startX) / window.innerWidth) * 100;
+    const dy = ((e.clientY - dragRef.current.startY) / window.innerHeight) * 100;
+    setPan(clampPan(dragRef.current.originX + dx * 0.65, dragRef.current.originY + dy * 0.65, zoom));
+  };
+
+  const handlePointerUp = () => {
+    dragRef.current.active = false;
+  };
+
+  // Orden estandarizado: Experiencia | Vista 360° | Modelo 3D | Galería
   const availableModes: { id: StationMode; label: string; icon: ReactElement }[] = [
     {
       id: 'experiencia',
@@ -184,107 +237,169 @@ export function StationExperienceEngine({
   ];
 
   const isPeru = destination.id === 'peru';
+  const activeHotspotImage = activeHotspot
+    ? activeHotspot.images[hotspotImgIdx] ?? activeHotspot.images[0]
+    : null;
 
   return (
     <div
       data-destination-theme={destination.id}
       className="relative h-dvh w-screen overflow-hidden bg-[#030912] text-[#F5F0E6] select-none"
     >
-      {/* ZONA CENTRAL: Escenario inmersivo a pantalla completa */}
+      {/* ZONA CENTRAL: Escenario inmersivo interactivo */}
       <div className="absolute inset-0 h-full w-full">
-        {mode === 'experiencia' && (
-          <div className="relative h-full w-full overflow-hidden">
-            <img
-              src={station.hero.src}
-              alt={station.hero.alt}
-              className={`h-full w-full object-cover ${
-                reducedMotion ? '' : 'ken-burns-slow'
-              }`}
+        {mode === 'experiencia' && station.panorama ? (
+          /* Experiencia interactiva sobre entorno panorámico 360° auténtico con hotspots y narrativa */
+          <div className="relative h-full w-full">
+            <Suspense
+              fallback={
+                <div className="flex h-full w-full items-center justify-center bg-[#030912] text-xs uppercase tracking-[0.2em] text-[#D9B77D]">
+                  Preparando entorno interactivo…
+                </div>
+              }
+            >
+              <PanoramaViewer
+                panorama={station.panorama}
+                hotspots={station.hotspots}
+                showHotspots={!hudHidden}
+                onSelectHotspot={handleSelectHotspot}
+              />
+            </Suspense>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#030912]/70 to-transparent"
             />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#030912]/88 to-transparent"
+            />
+          </div>
+        ) : mode === 'experiencia' ? (
+          /* Experiencia interactiva arrastrable con zoom sobre escenario fotográfico de alta resolución */
+          <div
+            className="relative h-full w-full overflow-hidden cursor-grab active:cursor-grabbing touch-none"
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+          >
+            <div
+              className="relative h-full w-full transition-transform duration-150 ease-out"
+              style={{
+                transform: `translate3d(${pan.x}%, ${pan.y}%, 0) scale(${zoom})`,
+              }}
+            >
+              <img
+                src={station.hero.src}
+                alt={station.hero.alt}
+                draggable={false}
+                className="h-full w-full object-cover"
+              />
 
-            {/* Capa atmosférica sutil según el lugar (neblina andina, luz dorada o brisa costera) */}
+              {/* Hotspots posicionados sobre el escenario interactivo */}
+              {!hudHidden &&
+                station.hotspots.map((hotspot, idx) => {
+                  const isActive = activeHotspot?.id === hotspot.id;
+                  return (
+                    <button
+                      key={hotspot.id}
+                      type="button"
+                      onClick={() => handleSelectHotspot(hotspot)}
+                      style={{
+                        left: `${hotspot.xPercent}%`,
+                        top: `${hotspot.yPercent}%`,
+                      }}
+                      aria-label={`Punto de interés ${idx + 1}: ${hotspot.title}`}
+                      aria-expanded={isActive}
+                      className={`group absolute z-20 -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium backdrop-blur-md transition-all duration-200 cursor-pointer ${
+                        isActive
+                          ? 'border-[#D9B77D] bg-[#050E17]/92 text-[#D9B77D] scale-105'
+                          : 'border-[#F5F0E6]/45 bg-[#050E17]/65 text-[#F5F0E6] hover:border-[#D9B77D] hover:bg-[#050E17]/88'
+                      }`}
+                    >
+                      <span
+                        className="relative flex h-2.5 w-2.5 shrink-0"
+                        aria-hidden="true"
+                      >
+                        {!reducedMotion && (
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D9B77D] opacity-65" />
+                        )}
+                        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#D9B77D]" />
+                      </span>
+                      <span className="hidden sm:inline whitespace-nowrap">
+                        {hotspot.title}
+                      </span>
+                    </button>
+                  );
+                })}
+            </div>
+
             {station.atmosphere === 'mist' && !reducedMotion && (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 mist-layer opacity-40"
-              />
-            )}
-            {station.atmosphere === 'golden' && (
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgba(217,183,125,0.16),transparent_60%)]"
-              />
-            )}
-            {station.atmosphere === 'coastal' && (
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_15%,rgba(88,184,214,0.12),transparent_60%)]"
+                className="pointer-events-none absolute inset-0 mist-layer opacity-35"
               />
             )}
 
-            {/* Degradados sutiles superior e inferior solo para legibilidad */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#030912]/65 via-transparent via-40% to-[#030912]/88"
             />
 
-            {/* Hotspots interactivos sobre el escenario */}
-            {!hudHidden &&
-              station.hotspots.map((hotspot, idx) => {
-                const isActive = activeHotspot?.id === hotspot.id;
-                return (
-                  <button
-                    key={hotspot.id}
-                    type="button"
-                    onClick={() => handleSelectHotspot(hotspot)}
-                    style={{
-                      left: `${hotspot.xPercent}%`,
-                      top: `${hotspot.yPercent}%`,
-                    }}
-                    aria-label={`Punto de interés ${idx + 1}: ${hotspot.title}`}
-                    aria-expanded={isActive}
-                    className={`group absolute z-20 -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium backdrop-blur-md transition-all duration-200 cursor-pointer ${
-                      isActive
-                        ? 'border-[#D9B77D] bg-[#050E17]/92 text-[#D9B77D] scale-105'
-                        : 'border-[#F5F0E6]/45 bg-[#050E17]/65 text-[#F5F0E6] hover:border-[#D9B77D] hover:bg-[#050E17]/88'
-                    }`}
-                  >
-                    <span
-                      className="relative flex h-2.5 w-2.5 shrink-0"
-                      aria-hidden="true"
-                    >
-                      {!reducedMotion && (
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#D9B77D] opacity-65" />
-                      )}
-                      <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#D9B77D]" />
-                    </span>
-                    <span className="hidden sm:inline whitespace-nowrap">
-                      {hotspot.title}
-                    </span>
-                  </button>
-                );
-              })}
-
-            {/* Crédito discreto de la fotografía principal */}
+            {/* Controles discretos de zoom e indicación de arrastre */}
             {!hudHidden && (
-              <p className="pointer-events-none absolute top-20 right-6 z-10 hidden md:block text-[10px] tracking-wide text-[#F5F0E6]/65 drop-shadow">
-                Foto: {station.hero.credit} ({station.hero.license})
+              <div className="absolute right-5 top-1/2 z-20 -translate-y-1/2 flex flex-col gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = Math.min(1.6, +(zoom + 0.15).toFixed(2));
+                    setZoom(next);
+                    setPan((p) => clampPan(p.x, p.y, next));
+                  }}
+                  aria-label="Acercar escenario"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#F5F0E6]/25 bg-[#050E17]/75 text-[#F5F0E6] backdrop-blur-md hover:border-[#D9B77D] hover:text-[#D9B77D] cursor-pointer"
+                >
+                  <ZoomIn className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = Math.max(1.0, +(zoom - 0.15).toFixed(2));
+                    setZoom(next);
+                    setPan((p) => clampPan(p.x, p.y, next));
+                  }}
+                  aria-label="Alejar escenario"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#F5F0E6]/25 bg-[#050E17]/75 text-[#F5F0E6] backdrop-blur-md hover:border-[#D9B77D] hover:text-[#D9B77D] cursor-pointer"
+                >
+                  <ZoomOut className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            )}
+
+            {!hudHidden && (
+              <p className="pointer-events-none absolute top-20 right-6 z-10 hidden md:flex items-center gap-1.5 text-[10px] tracking-wide text-[#F5F0E6]/75 drop-shadow">
+                <Move className="h-3 w-3 text-[#D9B77D]" aria-hidden="true" />
+                <span>
+                  Arrastra para explorar · Foto: {station.hero.credit} (
+                  {station.hero.license})
+                </span>
               </p>
             )}
           </div>
-        )}
+        ) : null}
 
         {mode === '360' && station.panorama && (
           <Suspense
             fallback={
               <div className="flex h-full w-full items-center justify-center bg-[#030912] text-xs uppercase tracking-[0.2em] text-[#D9B77D]">
-                Preparando visor 360°…
+                Preparando vista 360° libre…
               </div>
             }
           >
             <PanoramaViewer
               panorama={station.panorama}
               hotspots={station.hotspots}
+              showHotspots={false}
               onSelectHotspot={handleSelectHotspot}
             />
           </Suspense>
@@ -299,72 +414,160 @@ export function StationExperienceEngine({
         )}
       </div>
 
-      {/* TARJETA CONTEXTUAL DE HOTSPOT (discreta, sin tapar el escenario) */}
-      {activeHotspot && !hudHidden && (
+      {/* ACCESOS DIRECTOS A HOTSPOTS (también accesibles por teclado cuando el escenario es 360°) */}
+      {mode === 'experiencia' && station.panorama && !hudHidden && (
+        <div
+          aria-label="Puntos de interés de la estación"
+          className="pointer-events-auto fixed left-4 top-22 z-20 flex flex-wrap gap-2 sm:left-8"
+        >
+          {station.hotspots.map((hotspot, idx) => {
+            const isActive = activeHotspot?.id === hotspot.id;
+            return (
+              <button
+                key={hotspot.id}
+                type="button"
+                onClick={() => handleSelectHotspot(hotspot)}
+                aria-label={`Punto de interés ${idx + 1}: ${hotspot.title}`}
+                aria-expanded={isActive}
+                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-medium backdrop-blur-md transition-colors cursor-pointer ${
+                  isActive
+                    ? 'border-[#D9B77D] bg-[#050E17]/92 text-[#D9B77D]'
+                    : 'border-[#F5F0E6]/35 bg-[#050E17]/68 text-[#F5F0E6] hover:border-[#D9B77D]'
+                }`}
+              >
+                <span className="h-2 w-2 rounded-full bg-[#D9B77D]" aria-hidden="true" />
+                <span>{hotspot.title}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {/* PANEL CONTEXTUAL VISUAL DEL HOTSPOT (con fotografía real específica + galería interna + acceso 3D) */}
+      {activeHotspot && activeHotspotImage && !hudHidden && (
         <aside
           role="dialog"
           aria-label={activeHotspot.title}
-          className="fixed right-5 top-24 z-30 w-[calc(100vw-2.5rem)] max-w-sm rounded-[4px] border border-[#D9B77D]/40 bg-[#050E17]/90 p-5 backdrop-blur-md shadow-2xl sm:right-8"
+          className="fixed right-4 top-20 z-30 w-[calc(100vw-2rem)] max-w-md overflow-hidden rounded-[6px] border border-[#D9B77D]/45 bg-[#050E17]/94 backdrop-blur-md shadow-2xl sm:right-8 sm:top-22"
         >
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D9B77D]">
-                Punto de interés
-              </p>
-              <h2 className="mt-0.5 font-display text-lg text-[#F5F0E6]">
-                {activeHotspot.title}
-              </h2>
-            </div>
+          {/* Fotografía real del atractivo / plato */}
+          <div className="relative h-44 w-full overflow-hidden bg-[#081522]">
+            <img
+              src={activeHotspotImage.src}
+              alt={activeHotspotImage.title}
+              className="h-full w-full object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050E17] via-transparent to-[#050E17]/40"
+            />
             <button
               type="button"
               onClick={() => setActiveHotspot(null)}
               aria-label="Cerrar punto de interés"
-              className="rounded p-1 text-[#C8C1B4] hover:bg-[#142C44] hover:text-[#F5F0E6] cursor-pointer"
+              className="absolute right-3 top-3 inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#F5F0E6]/30 bg-[#050E17]/75 text-[#F5F0E6] hover:border-[#D9B77D] cursor-pointer"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
+            <div className="absolute bottom-2 left-4 right-4 flex items-end justify-between gap-2">
+              <span className="text-[11px] font-semibold text-[#F5F0E6] drop-shadow">
+                {activeHotspotImage.title}
+              </span>
+              <span className="text-[9px] text-[#C8C1B4] drop-shadow truncate max-w-[55%]">
+                {activeHotspotImage.credit}
+              </span>
+            </div>
           </div>
 
-          <p className="mt-2.5 text-xs leading-relaxed text-[#F5F0E6]/90">
-            {activeHotspot.shortText}
-          </p>
-
-          {hotspotExpanded && (
-            <p className="mt-2 border-t border-[#D9B77D]/20 pt-2.5 text-xs leading-relaxed text-[#C8C1B4]">
-              {activeHotspot.detailText}
-            </p>
-          )}
-
-          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#D9B77D]/20 pt-3">
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setHotspotExpanded((v) => !v)}
-                className="text-[11px] font-semibold uppercase tracking-wider text-[#D9B77D] hover:underline cursor-pointer"
+          <div className="p-4 space-y-2.5 max-h-[52vh] overflow-y-auto">
+            {/* Selector de imágenes complementarias (p. ej. 5 platos peruanos o monumentos) */}
+            {activeHotspot.images.length > 1 && (
+              <div
+                className="flex flex-wrap gap-1.5"
+                role="group"
+                aria-label="Imágenes del punto de interés"
               >
-                {hotspotExpanded ? 'Ver menos' : 'Leer más'}
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  audioService.speak(
-                    `${activeHotspot.title}. ${activeHotspot.shortText} ${activeHotspot.detailText}`,
-                  )
-                }
-                className="inline-flex items-center gap-1 rounded-full border border-[#F5F0E6]/25 px-2.5 py-1 text-[10px] uppercase tracking-wider text-[#F5F0E6] hover:border-[#D9B77D] cursor-pointer"
-              >
-                <Headphones className="h-3 w-3 text-[#D9B77D]" aria-hidden="true" />
-                <span>Escuchar</span>
-              </button>
+                {activeHotspot.images.map((img, i) => (
+                  <button
+                    key={img.src + img.title}
+                    type="button"
+                    onClick={() => setHotspotImgIdx(i)}
+                    aria-pressed={i === hotspotImgIdx}
+                    className={`rounded-full border px-2.5 py-0.5 text-[10px] font-medium transition-colors cursor-pointer ${
+                      i === hotspotImgIdx
+                        ? 'border-[#D9B77D] bg-[#D9B77D] text-[#081522]'
+                        : 'border-[#F5F0E6]/25 bg-[#081522]/80 text-[#F5F0E6]/85 hover:border-[#D9B77D]'
+                    }`}
+                  >
+                    {img.title}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D9B77D]">
+                Punto de interés
+              </p>
+              <h2 className="font-display text-lg text-[#F5F0E6]">
+                {activeHotspot.title}
+              </h2>
             </div>
-            <span className="text-[10px] text-[#C8C1B4]/80">
-              Fuente: {activeHotspot.source}
-            </span>
+
+            <p className="text-xs leading-relaxed text-[#F5F0E6]/92">
+              {activeHotspotImage.caption || activeHotspot.shortText}
+            </p>
+
+            {hotspotExpanded && (
+              <p className="border-t border-[#D9B77D]/20 pt-2 text-xs leading-relaxed text-[#C8C1B4]">
+                {activeHotspot.detailText}
+              </p>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#D9B77D]/20 pt-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setHotspotExpanded((v) => !v)}
+                  className="text-[11px] font-semibold uppercase tracking-wider text-[#D9B77D] hover:underline cursor-pointer"
+                >
+                  {hotspotExpanded ? 'Ver menos' : 'Leer más'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    audioService.speak(
+                      `${activeHotspot.title}. ${activeHotspot.shortText} ${activeHotspot.detailText}`,
+                    )
+                  }
+                  className="inline-flex items-center gap-1 rounded-full border border-[#F5F0E6]/25 px-2.5 py-1 text-[10px] uppercase tracking-wider text-[#F5F0E6] hover:border-[#D9B77D] cursor-pointer"
+                >
+                  <Headphones className="h-3 w-3 text-[#D9B77D]" aria-hidden="true" />
+                  <span>Escuchar</span>
+                </button>
+                {activeHotspot.linkedMode === '3d' && station.model3d && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveHotspot(null);
+                      setMode('3d');
+                    }}
+                    className="inline-flex items-center gap-1 rounded-full bg-[#D9B77D] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#081522] hover:bg-[#E7CCA0] cursor-pointer"
+                  >
+                    <Box className="h-3 w-3" aria-hidden="true" />
+                    <span>Ver en 3D</span>
+                  </button>
+                )}
+              </div>
+              <span className="text-[10px] text-[#C8C1B4]/80">
+                Fuente: {activeHotspot.source}
+              </span>
+            </div>
           </div>
         </aside>
       )}
 
-      {/* TRANSCRIPCIÓN DE AUDIOGUÍA (bajo demanda) */}
+      {/* TRANSCRIPCIÓN DE AUDIOGUÍA */}
       {transcriptOpen && !hudHidden && (
         <aside
           aria-label="Transcripción de la narración"
@@ -389,7 +592,7 @@ export function StationExperienceEngine({
         </aside>
       )}
 
-      {/* BOTÓN FLOTANTE PARA RESTAURAR HUD EN MODO CONTEMPLACIÓN */}
+      {/* BOTÓN FLOTANTE EN MODO CONTEMPLACIÓN */}
       {hudHidden && (
         <button
           type="button"
@@ -401,7 +604,7 @@ export function StationExperienceEngine({
         </button>
       )}
 
-      {/* HUD SUPERIOR (Izquierda: logo + país + estación | Derecha: sonido, pantalla completa, accesibilidad, menú) */}
+      {/* HUD SUPERIOR */}
       {!hudHidden && (
         <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-3 px-4 py-4 sm:px-8 sm:py-5">
           <div className="pointer-events-auto flex items-center gap-3">
@@ -475,10 +678,9 @@ export function StationExperienceEngine({
         </header>
       )}
 
-      {/* HUD INFERIOR (Izquierda: atractivo + frase + audioguía | Centro: selector de modalidades | Derecha: prev/next + mapa + progreso) */}
+      {/* HUD INFERIOR */}
       {!hudHidden && (
         <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex flex-col gap-3 px-4 pb-4 sm:px-8 sm:pb-6 lg:flex-row lg:items-end lg:justify-between">
-          {/* Zona inferior izquierda */}
           <div className="pointer-events-auto max-w-md space-y-2">
             <div>
               <h1 className="font-display text-xl font-semibold text-[#F5F0E6] sm:text-2xl drop-shadow">
@@ -538,7 +740,6 @@ export function StationExperienceEngine({
             </div>
           </div>
 
-          {/* Zona inferior central: Selector de modalidades disponibles */}
           <div
             role="tablist"
             aria-label="Modalidades visuales de la estación"
@@ -569,7 +770,6 @@ export function StationExperienceEngine({
             })}
           </div>
 
-          {/* Zona inferior derecha: Anterior / Siguiente / Mapa / Progreso */}
           <div className="pointer-events-auto flex items-center justify-between gap-2 lg:justify-end">
             <span className="hidden xl:inline text-[11px] tracking-wider text-[#C8C1B4]">
               {visitedInDest}/{allDestinationStations.length} exploradas
@@ -627,7 +827,7 @@ export function StationExperienceEngine({
         </div>
       )}
 
-      {/* MODAL DE TRIVIA Y SELLO DIGITAL */}
+      {/* MODAL DE TRIVIA Y SELLO */}
       {triviaOpen && (
         <div
           role="dialog"
@@ -700,7 +900,7 @@ export function StationExperienceEngine({
         </div>
       )}
 
-      {/* PANTALLA DE FINALIZACIÓN CULMINANTE EN MACHU PICCHU */}
+      {/* PANTALLA DE FINALIZACIÓN EN MACHU PICCHU */}
       {completionBanner && station.slug === 'machu-picchu' && (
         <div
           role="dialog"
@@ -717,9 +917,8 @@ export function StationExperienceEngine({
               Has recorrido el legado ancestral de los Andes
             </h2>
             <p className="text-sm leading-relaxed text-[#C8C1B4]">
-              Continúa hacia el Centro de Sistemas de Información Turísticos,
-              consulta los detalles del paquete o regresa al planeta Tierra para
-              explorar México Mágico.
+              Continúa hacia el pasaporte turístico, consulta los detalles del
+              paquete o regresa al planeta Tierra para explorar México Mágico.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <button

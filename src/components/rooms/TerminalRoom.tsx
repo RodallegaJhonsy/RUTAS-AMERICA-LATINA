@@ -3,83 +3,115 @@ import {
   lazy,
   useCallback,
   useEffect,
+  useRef,
   useState,
   type ReactElement,
 } from 'react';
-import { Pause, Play } from 'lucide-react';
-import { detectWebGLSupport } from '@/lib/geo';
+import { Sparkles } from 'lucide-react';
+import { GLOBE_DESTINATIONS, detectWebGLSupport } from '@/lib/geo';
 import { useExperienceStore } from '@/stores/experienceStore';
 import {
   AudioControls,
   BrandLogo,
-  ExplorationMenu,
   FullscreenControl,
 } from '@/components/ui';
-import type { RoomId } from '@/content/schemas';
 
 const EarthScene = lazy(() => import('@/components/globe/EarthScene'));
 
 export interface TerminalRoomProps {
   onNavigate: (path: string) => void;
-  activeRoomId: RoomId;
-  visitedRooms: string[];
-  menuOpen: boolean;
-  onMenuOpenChange: (open: boolean) => void;
 }
 
 export default function TerminalRoom({
   onNavigate,
-  activeRoomId,
-  visitedRooms,
-  menuOpen,
-  onMenuOpenChange,
 }: TerminalRoomProps): ReactElement {
   const quality = useExperienceStore((s) => s.quality);
   const reducedMotion = useExperienceStore((s) => s.reducedMotion);
+  const toggleReducedMotion = useExperienceStore((s) => s.toggleReducedMotion);
 
   const [mounted, setMounted] = useState(false);
   const [webglAvailable, setWebglAvailable] = useState(true);
-  const [autoRotate, setAutoRotate] = useState(true);
   const [flyingTo, setFlyingTo] = useState<'mexico' | 'peru' | null>(null);
   const [fadingOut, setFadingOut] = useState(false);
+
+  const fadeTimerRef = useRef<number | null>(null);
+  const rotationAngleRef = useRef<number>(0);
+  const markerHoveredRef = useRef<boolean>(false);
+  const markerRefs = useRef<Record<'mexico' | 'peru', HTMLButtonElement | null>>({
+    mexico: null,
+    peru: null,
+  });
 
   useEffect(() => {
     setMounted(true);
     setWebglAvailable(detectWebGLSupport());
+    setFlyingTo(null);
+    setFadingOut(false);
+
+    return () => {
+      if (fadeTimerRef.current !== null) {
+        window.clearTimeout(fadeTimerRef.current);
+        fadeTimerRef.current = null;
+      }
+      document.body.style.cursor = 'auto';
+    };
   }, []);
 
   const handleSelectDestination = useCallback(
     (id: 'mexico' | 'peru') => {
       if (flyingTo) return;
-      setAutoRotate(false);
       setFlyingTo(id);
       const fadeDelay = reducedMotion ? 80 : 1050;
-      window.setTimeout(() => {
+      if (fadeTimerRef.current !== null) {
+        window.clearTimeout(fadeTimerRef.current);
+      }
+      fadeTimerRef.current = window.setTimeout(() => {
         setFadingOut(true);
+        fadeTimerRef.current = null;
       }, fadeDelay);
     },
     [flyingTo, reducedMotion],
   );
 
-  const handleSkipTransition = useCallback(() => {
-    if (!flyingTo) return;
-    onNavigate(`/sala/${flyingTo}`);
-  }, [flyingTo, onNavigate]);
-
   const handleFlightComplete = useCallback(
     (id: 'mexico' | 'peru') => {
+      if (fadeTimerRef.current !== null) {
+        window.clearTimeout(fadeTimerRef.current);
+        fadeTimerRef.current = null;
+      }
       onNavigate(`/sala/${id}`);
     },
     [onNavigate],
   );
 
+  const handleSkipTransition = useCallback(() => {
+    if (!flyingTo) return;
+    if (fadeTimerRef.current !== null) {
+      window.clearTimeout(fadeTimerRef.current);
+      fadeTimerRef.current = null;
+    }
+    onNavigate(`/sala/${flyingTo}`);
+  }, [flyingTo, onNavigate]);
+
   const handleContextLost = useCallback(() => {
     setWebglAvailable(false);
   }, []);
 
+  const handleRotationTick = useCallback((angleRad: number) => {
+    rotationAngleRef.current = angleRad;
+    const container = document.getElementById('earth-stage-root');
+    if (container) {
+      container.dataset.earthRotation = angleRad.toFixed(4);
+    }
+  }, []);
+
   return (
-    <div className="relative h-dvh w-screen overflow-hidden bg-[#02060D] select-none">
-      {/* Escenario WebGL a pantalla completa: el planeta Tierra ES la página principal */}
+    <div
+      id="earth-stage-root"
+      data-earth-rotation="0"
+      className="relative h-dvh w-screen overflow-hidden bg-[#02060D] select-none"
+    >
+      {/* Escenario WebGL a pantalla completa */}
       <div
         role="region"
         className="absolute inset-0 h-full w-full"
@@ -90,8 +122,10 @@ export default function TerminalRoom({
             <EarthScene
               quality={quality}
               reducedMotion={reducedMotion}
-              autoRotate={autoRotate}
               flyingTo={flyingTo}
+              markerRefs={markerRefs}
+              markerHoveredRef={markerHoveredRef}
+              onRotationTick={handleRotationTick}
               onSelectDestination={handleSelectDestination}
               onFlightComplete={handleFlightComplete}
               onContextLost={handleContextLost}
@@ -118,7 +152,59 @@ export default function TerminalRoom({
         )}
       </div>
 
-      {/* HUD superior flotante minimalista */}
+      {/* Marcadores geográficos proyectados directamente sobre el planeta (mecanismo principal de navegación) */}
+      {mounted && webglAvailable && (
+        <div
+          className="pointer-events-none fixed inset-0 z-20 overflow-hidden"
+          aria-label="Marcadores geográficos sobre el planeta Tierra"
+        >
+          {GLOBE_DESTINATIONS.map((dest) => (
+            <button
+              key={dest.id}
+              ref={(el) => {
+                markerRefs.current[dest.id] = el;
+              }}
+              type="button"
+              data-testid={`globe-marker-${dest.id}`}
+              disabled={Boolean(flyingTo)}
+              onMouseEnter={() => {
+                markerHoveredRef.current = true;
+              }}
+              onMouseLeave={() => {
+                markerHoveredRef.current = false;
+              }}
+              onFocus={() => {
+                markerHoveredRef.current = true;
+              }}
+              onBlur={() => {
+                markerHoveredRef.current = false;
+              }}
+              onClick={() => {
+                markerHoveredRef.current = false;
+                handleSelectDestination(dest.id);
+              }}
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                opacity: 0,
+                pointerEvents: 'none',
+                transition: 'opacity 180ms ease',
+              }}
+              className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#F5F0E6]/40 bg-[#050E17]/78 px-3 py-1 text-[11px] font-medium tracking-[0.16em] uppercase text-[#F5F0E6] backdrop-blur-md hover:border-[#D9B77D] hover:bg-[#081522]/92 hover:text-[#D9B77D] cursor-pointer shadow-[0_4px_18px_rgba(0,0,0,0.6)]"
+            >
+              <span
+                className="h-2 w-2 rounded-full"
+                style={{ backgroundColor: dest.accentColor }}
+                aria-hidden="true"
+              />
+              <span>{dest.name}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* HUD superior flotante minimalista: solo logotipo compacto + sonido, pantalla completa y accesibilidad */}
       <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between px-5 py-4 sm:px-8 sm:py-6">
         <a
           href="/"
@@ -134,18 +220,29 @@ export default function TerminalRoom({
         <div className="pointer-events-auto flex items-center gap-2">
           <AudioControls compact />
           <FullscreenControl />
-          <ExplorationMenu
-            open={menuOpen}
-            onOpenChange={onMenuOpenChange}
-            activeRoomId={activeRoomId}
-            visitedRooms={visitedRooms}
-            onNavigate={onNavigate}
-          />
+          <button
+            type="button"
+            onClick={toggleReducedMotion}
+            aria-pressed={reducedMotion}
+            aria-label={
+              reducedMotion
+                ? 'Desactivar movimiento reducido'
+                : 'Activar movimiento reducido'
+            }
+            title="Reducir movimiento"
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-[3px] border bg-[#081522]/85 transition-colors cursor-pointer ${
+              reducedMotion
+                ? 'border-[#D9B77D] text-[#D9B77D]'
+                : 'border-[#D9B77D]/25 text-[#C8C1B4] hover:border-[#D9B77D] hover:text-[#F5F0E6]'
+            }`}
+          >
+            <Sparkles className="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
       </header>
 
-      {/* Overlay inferior minimalista: texto introductorio breve + controles discretos */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex flex-col items-start justify-between gap-4 px-5 pb-5 sm:flex-row sm:items-end sm:px-8 sm:pb-7">
+      {/* Texto introductorio breve (sin botones redundantes) */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex items-end justify-between px-5 pb-5 sm:px-8 sm:pb-7">
         <div className="max-w-sm space-y-1">
           <h1 className="font-display text-sm tracking-[0.22em] uppercase text-[#F5F0E6]/95 sm:text-base">
             Experiencias que inspiran
@@ -153,56 +250,18 @@ export default function TerminalRoom({
           <p className="text-xs tracking-wide text-[#C8C1B4]/85">
             {flyingTo
               ? `Iniciando travesía hacia ${flyingTo === 'mexico' ? 'México' : 'Perú'}…`
-              : 'Explora el planeta y selecciona México o Perú para iniciar el viaje.'}
+              : 'Explora el planeta y selecciona México o Perú directamente sobre el mapa.'}
           </p>
-        </div>
-
-        <div className="pointer-events-auto flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            disabled={Boolean(flyingTo)}
-            onClick={() => handleSelectDestination('mexico')}
-            className="rounded-full border border-[#F5F0E6]/25 bg-[#050E17]/65 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#F5F0E6] backdrop-blur-md transition-colors hover:border-[#E59A5C] hover:text-[#E59A5C] disabled:opacity-40 cursor-pointer"
-          >
-            México
-          </button>
-          <button
-            type="button"
-            disabled={Boolean(flyingTo)}
-            onClick={() => handleSelectDestination('peru')}
-            className="rounded-full border border-[#F5F0E6]/25 bg-[#050E17]/65 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#F5F0E6] backdrop-blur-md transition-colors hover:border-[#D9B77D] hover:text-[#D9B77D] disabled:opacity-40 cursor-pointer"
-          >
-            Perú
-          </button>
-          <button
-            type="button"
-            onClick={() => setAutoRotate((r) => !r)}
-            aria-pressed={!autoRotate}
-            aria-label={
-              autoRotate
-                ? 'Pausar rotación del planeta'
-                : 'Reanudar rotación del planeta'
-            }
-            title={autoRotate ? 'Pausar rotación' : 'Reanudar rotación'}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#F5F0E6]/20 bg-[#050E17]/65 text-[#C8C1B4] backdrop-blur-md transition-colors hover:border-[#D9B77D] hover:text-[#F5F0E6] cursor-pointer"
-          >
-            {autoRotate ? (
-              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-            ) : (
-              <Play className="h-3.5 w-3.5" aria-hidden="true" />
-            )}
-          </button>
         </div>
       </div>
 
       {/* Velo cinematográfico aéreo de transición con nombre del destino y opción de omitir */}
       <div
         aria-live="polite"
-        className={`fixed inset-0 z-40 flex flex-col items-center justify-center gap-4 bg-[radial-gradient(ellipse_at_center,rgba(20,44,68,0.88)_0%,rgba(2,6,13,0.98)_70%)] transition-opacity duration-500 ${
-          fadingOut
-            ? 'pointer-events-auto opacity-100'
-            : 'pointer-events-none opacity-0'
-        }`}
+        className={`fixed inset-0 z-40 flex flex-col items-center justify-center gap-4 bg-[radial-gradient(ellipse_at_center,rgba(20,44,68,0.88)_0%,rgba(2,6,13,0.98)_70%)] transition-opacity duration-500 ${fadingOut
+          ? 'pointer-events-auto opacity-100'
+          : 'pointer-events-none opacity-0'
+          }`}
       >
         {flyingTo && (
           <>

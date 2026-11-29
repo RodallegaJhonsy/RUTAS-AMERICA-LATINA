@@ -68,7 +68,15 @@
       "xPercent": 48,
       "yPercent": 46,
       "yaw": 0.2,
-      "pitch": 0.05
+      "pitch": 0.05,
+      "images": [
+        {
+          "src": "/media/mexico/ciudad-de-mexico/hero.jpg",
+          "title": "Palacio de Bellas Artes",
+          "caption": "Fachada de mármol blanco y cúpula policroma en el corazón cultural de la Ciudad de México.",
+          "credit": "Diego Delso (CC BY-SA 4.0)"
+        }
+      ]
     },
     {
       "id": "cdmx-zocalo",
@@ -79,7 +87,15 @@
       "xPercent": 74,
       "yPercent": 58,
       "yaw": -1.1,
-      "pitch": 0.0
+      "pitch": 0.0,
+      "images": [
+        {
+          "src": "/media/mexico/ciudad-de-mexico/gallery-2.jpg",
+          "title": "Centro Histórico al atardecer",
+          "caption": "Entorno monumental del Centro Histórico y la Plaza de la Constitución (Zócalo).",
+          "credit": "Daniel Case (CC BY-SA 3.0)"
+        }
+      ]
     }
   ],
   "narration": {
