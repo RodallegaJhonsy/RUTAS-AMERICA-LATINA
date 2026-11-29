@@ -8,10 +8,7 @@ import {
   type ReactElement,
 } from 'react';
 import { HelpCircle } from 'lucide-react';
-import {
-  getRoomById,
-  parseExperiencePath,
-} from '@/experience/routes';
+import { getRoomById, parseExperiencePath } from '@/experience/routes';
 import { useExperienceStore } from '@/stores/experienceStore';
 import {
   AudioControls,
@@ -59,6 +56,7 @@ export function ExperienceApp({
     () => getRoomById(parsed.roomId),
     [parsed.roomId],
   );
+  const isFullscreenTerminal = parsed.isValid && parsed.roomId === 'terminal';
 
   useEffect(() => {
     hydrateFromEnvironment();
@@ -67,7 +65,10 @@ export function ExperienceApp({
   useEffect(() => {
     markRoomVisited(parsed.roomId);
     if (typeof document !== 'undefined') {
-      document.title = `${activeRoom.title} — Rutas de América Latina`;
+      document.title =
+        parsed.roomId === 'terminal'
+          ? 'Rutas de América Latina — Experiencias que inspiran'
+          : `${activeRoom.title} — Rutas de América Latina`;
     }
   }, [parsed.roomId, activeRoom.title, markRoomVisited]);
 
@@ -95,13 +96,33 @@ export function ExperienceApp({
     setResetConfirmOpen(false);
   };
 
+  if (isFullscreenTerminal) {
+    return (
+      <div className="min-h-dvh w-screen overflow-hidden bg-[#02060D] text-[#F5F0E6]">
+        <a href="#contenido-principal" className="skip-link">
+          Saltar al contenido principal
+        </a>
+        <main id="contenido-principal" className="h-dvh w-screen overflow-hidden">
+          <Suspense fallback={<div className="h-dvh w-screen bg-[#02060D]" />}>
+            <TerminalRoom
+              onNavigate={navigate}
+              activeRoomId={parsed.roomId}
+              visitedRooms={visitedRooms}
+              menuOpen={menuOpen}
+              onMenuOpenChange={setMenuOpen}
+            />
+          </Suspense>
+        </main>
+      </div>
+    );
+  }
+
   return (
     <div className="flex min-h-dvh flex-col bg-[#081522] text-[#F5F0E6]">
       <a href="#contenido-principal" className="skip-link">
         Saltar al contenido principal
       </a>
 
-      {/* Barra superior persistente (HUD cinematográfico sobrio) */}
       <header className="sticky top-0 z-40 border-b border-[#D9B77D]/20 bg-[#081522]/95 backdrop-blur-xs">
         <div className="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <a
@@ -148,7 +169,6 @@ export function ExperienceApp({
         </div>
       </header>
 
-      {/* Contenido de la sala activa (carga diferida con React.lazy) */}
       <main id="contenido-principal" className="flex-1">
         {!parsed.isValid ? (
           <div className="mx-auto max-w-2xl px-4 py-16">
@@ -167,9 +187,6 @@ export function ExperienceApp({
               />
             }
           >
-            {parsed.roomId === 'terminal' && (
-              <TerminalRoom onNavigate={navigate} />
-            )}
             {parsed.roomId === 'mexico' && (
               <DestinationRoom
                 destinationId="mexico"
@@ -200,7 +217,6 @@ export function ExperienceApp({
         )}
       </main>
 
-      {/* Pie discreto con accesos utilitarios */}
       <footer className="border-t border-[#D9B77D]/20 bg-[#050E17] py-5 text-xs text-[#C8C1B4]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <p>

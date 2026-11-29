@@ -34,6 +34,15 @@ Antes de dar por finalizada cualquier fase (a partir de la Fase 1) se ejecutará
   - Navegación por teclado funcional entre las 7 salas con URLs directas y sin errores en consola.
   - Revisión visual de tipografía, contraste (≥ 4.5:1) y adaptación en 390 / 768 / 1440 px.
 
+### Fase 1B — Corrección de dirección visual y Planeta Tierra 3D a pantalla completa *(adelantada desde Fase 3)*
+- **Objetivo**: sustituir la pantalla inicial provisional por el planeta Tierra tridimensional en WebGL + React Three Fiber como experiencia principal a pantalla completa (70–85 % de la altura en escritorio, sin encabezado institucional, sin cuadrícula, sin scroll vertical y sin referencias visibles a fases), con texturas reales verificadas (día NASA Blue Marble, luces nocturnas NASA Black Marble y capa de nubes), atmósfera azul Fresnel, iluminación solar, rotación automática/manual, zoom controlado, marcadores geográficos interactivos de México y Perú y transición cinematográfica de cámara con GSAP.
+- **Entregables**: `src/lib/geo.ts`, `src/components/globe/{EarthShaders.ts,Starfield.tsx,EarthScene.tsx}`, `public/media/tierra/{earth-day.jpg,earth-night.jpg,earth-clouds.jpg}`, registro de licencias actualizado en `docs/recursos/registro-recursos.csv`, rediseño completo de `TerminalRoom.tsx` y soporte full-viewport en `ExperienceApp.tsx`.
+- **Criterios de aceptación**:
+  - El planeta Tierra WebGL ocupa toda la ventana sin scroll vertical ni elementos institucionales.
+  - Texturas equirectangulares verificadas y registradas como `VERIFICADO` en `registro-recursos.csv`.
+  - Marcadores de México y Perú ubicados geográficamente con precisión y vuelo cinematográfico GSAP hacia `/sala/mexico` y `/sala/peru`.
+  - Inspección visual aprobada en 390 px, 768 px, 1440 px y 1920 px, cero errores de consola/red y cero violaciones críticas/serias en `axe-core`.
+
 ### Fase 2 — Base de datos, semilla académica y API del SIT
 - **Objetivo**: implementar Prisma 7 + SQLite (`@prisma/adapter-better-sqlite3`), migraciones, semilla con los datos originales del estudio y servicios de dominio + endpoints REST validados con Zod.
 - **Entregables**: `prisma.config.ts`, `prisma/schema.prisma`, `prisma/seed.ts`, servicios (`indicators`, `quotes`, `availability`, `reservations`, `surveys`, `votes`, `visitors`), endpoints `/api/*`, comando `npm run db:reset`.
@@ -43,8 +52,8 @@ Antes de dar por finalizada cualquier fase (a partir de la Fase 1) se ejecutará
   - Todas las respuestas comerciales incluyen `"simulation": true`.
   - Ninguna tabla ni endpoint solicita o guarda datos personales reales.
 
-### Fase 3 — Sala 1: Escenario espacial y planeta Tierra 3D interactivo
-- **Objetivo**: anticipar la búsqueda y verificación legal de texturas terrestres (diurna, nocturna, nubes) y construir la experiencia inicial en WebGL con React Three Fiber, atmósfera Fresnel, rotación configurable/manual, marcadores accesibles de México y Perú, vuelo cinematográfico con GSAP y alternativa sin WebGL.
+### Fase 3 — Pulido de rendimiento WebGL, perfiles adaptativos y experiencia orbital *(ajustada tras Fase 1B)*
+- **Objetivo**: dado que el planeta Tierra 3D base y las texturas verificadas se adelantaron e implementaron en la Fase 1B, la Fase 3 se enfocará en la optimización fina de rendimiento (medición real de ≥ 30 FPS en hardware con GPU integrada identificada, `PerformanceMonitor` adaptativo, variantes de textura por perfil Bajo/Medio/Alto, opción «Omitir introducción» persistente y pruebas de memoria al entrar y salir repetidamente de la Sala 1).
 - **Entregables**: texturas terrestres verificadas en `registro-recursos.csv`, componentes `GlobeScene`, `Earth`, `Atmosphere`, `Starfield`, `CountryMarker`, `webgl-detect`, perfiles de calidad (Bajo/Medio/Alto), opción «Omitir introducción» desde el primer segundo.
 - **Criterios de aceptación**:
   - El planeta es un objeto 3D WebGL real (verificado en DOM y consola), con rotación automática configurable y control manual con ratón, táctil y teclado.

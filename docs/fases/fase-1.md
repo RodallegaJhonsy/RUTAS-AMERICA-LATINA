@@ -149,3 +149,19 @@ npm test
 | Cero funcionalidades falsamente declaradas como terminadas | ✅ Cumplido |
 | Pruebas unitarias, E2E y accesibilidad aprobadas | ✅ Cumplido |
 | Evidencias visuales generadas en `docs/fases/evidencias/fase-1/` | ✅ Cumplido |
+
+---
+
+## 11. Actualización posterior a la revisión visual (Rediseño principal — Planeta Tierra 3D a pantalla completa)
+
+Tras la revisión visual de la Fase 1 se ejecutó una corrección integral de la dirección visual de la ruta principal (`/`), adelantando el planeta Tierra tridimensional en WebGL antes de iniciar la base de datos:
+
+- **Principio aplicado**: el planeta Tierra **es** la página principal (`h-dvh w-screen overflow-hidden`), ocupando ~78–82 % de la altura del viewport en escritorio, sin cuadrícula, sin encabezado institucional, sin pie de página, sin scroll vertical y sin referencias visibles a fases de desarrollo.
+- **Dependencias 3D incorporadas (compatibles sin `--force`, 0 vulnerabilidades)**: `three@0.185.1` (fijado `~0.185.1`), `@react-three/fiber@9.8.2`, `@react-three/drei@10.7.9`, `gsap@3.15.1` y `@types/three@0.185.4`.
+- **Texturas verificadas descargadas localmente en `public/media/tierra/` y registradas como `VERIFICADO` en `docs/recursos/registro-recursos.csv`**:
+  - `earth-day.jpg` (3600×1800, NASA Earth Observatory — Blue Marble Next Generation + topografía y batimetría, Dominio público).
+  - `earth-night.jpg` (3840×1920, NASA Earth Observatory — Black Marble 2016 / Suomi NPP VIIRS, Dominio público).
+  - `earth-clouds.jpg` (2048×1024, Solar System Scope basada en NASA Visible Earth, CC BY 4.0).
+- **Motor visual (`src/components/globe/`)**: shaders GLSL personalizados para mezcla día/noche con terminador solar, brillo especular oceánico, luces urbanas cálidas en el hemisferio nocturno, capa de nubes independiente, halo atmosférico azul Rayleigh (Fresnel), campo estelar procedimental, marcadores interactivos en coordenadas geográficas exactas de México y Perú, rotación automática pausable, rotación manual y zoom controlado (`OrbitControls`), y secuencia cinematográfica de cámara con GSAP al seleccionar un país.
+- **Iteración visual**: tras inspeccionar las primeras capturas se ajustó la luminosidad solar del lado diurno, la nitidez del halo atmosférico, el encuadre en 390 px y la proporción de las etiquetas flotantes sobre el globo.
+- **Evidencias actualizadas**: `terminal-390px.png`, `terminal-768px.png`, `terminal-1440px.png` y `terminal-1920px.png` en `docs/fases/evidencias/fase-1/`.
