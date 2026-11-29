@@ -1,0 +1,36 @@
+id,nombre,tipo,estacion,autor,url_original,licencia,metodo_integracion,condiciones_atribucion,estado_verificacion,disponible_offline,notas
+doc-trabajo-final,"Trabajo Final - Sistemas de Información Turísticos (Rutas de América Latina)",documento,global,"Lauri Yiceth Garcés Angulo; Rita Michel Sabanero Mina; Anyi Lusero Díaz; Nicol Fernanda Montaño Huertado",docs/fuentes-originales/Trabajo_Final_Sistemas_Informacion_Turisticos_lauri.docx,"Obra académica del equipo (uso interno del proyecto)",LOCAL,"Citar autoras, asignatura y Universidad del Pacífico (2026)",VERIFICADO,SI,"Fuente de datos de la semilla. No modificar el original."
+doc-guion-copilot,"Capturas de guion conceptual del museo digital (conversación con Microsoft Copilot)",documento,global,"Texto generado por Microsoft Copilot; capturas aportadas por el equipo",docs/fuentes-originales/IMAGENES-LAURIS-AYUDA.docx,"Referencia conceptual; no es recurso publicable",LOCAL,"No se publica; solo inspiración de guion. Indicar asistencia de IA si se reutilizan frases.",VERIFICADO,SI,"Texto de Machu Picchu incompleto (imagen 15)."
+doc-mapa-mx,"Mapa esquemático - Ruta turística México",ilustracion,global,"Equipo académico (por confirmar)",docs/fuentes-originales/Trabajo_Final_Sistemas_Informacion_Turisticos_lauri.docx,"Por confirmar",LOCAL,"Por confirmar",CANDIDATO,SI,"Imagen embebida en el documento (media/image1.png). No está a escala."
+doc-mapa-pe,"Mapa esquemático - Ruta turística Perú",ilustracion,global,"Equipo académico (por confirmar)",docs/fuentes-originales/Trabajo_Final_Sistemas_Informacion_Turisticos_lauri.docx,"Por confirmar",LOCAL,"Por confirmar",CANDIDATO,SI,"Imagen embebida en el documento (media/image2.png). No está a escala."
+ref-perutravel,"Perú Travel - Portal oficial de turismo del Perú",documento,global,PROMPERÚ,https://www.peru.travel/es/,"Derechos reservados (solo referencia textual)",REFERENCIA,"Citar como fuente; no reutilizar imágenes",VERIFICADO,NO,"URL citada en el documento original."
+ref-perutravel-machupicchu,"Perú Travel - Machu Picchu",documento,machu-picchu,PROMPERÚ,https://www.peru.travel/es/atractivos/machu-picchu,"Derechos reservados (solo referencia textual)",REFERENCIA,"Citar como fuente; no reutilizar imágenes",VERIFICADO,NO,"URL citada en el documento original."
+ref-perutravel-cusco,"Perú Travel - Cusco",documento,cusco,PROMPERÚ,https://www.peru.travel/es/destinos/cusco,"Derechos reservados (solo referencia textual)",REFERENCIA,"Citar como fuente; no reutilizar imágenes",VERIFICADO,NO,"URL citada en el documento original."
+ref-visitmexico,"Visit Mexico - Portal oficial de turismo de México",documento,global,"Visit Mexico",https://visitmexico.com/es/,"Derechos reservados (solo referencia textual)",REFERENCIA,"Citar como fuente; no reutilizar imágenes",VERIFICADO,NO,"URL citada en el documento original."
+glb-tierra-dia,"Textura terrestre diurna (1K/2K/4K)",textura,global,,,,LOCAL,,POR BUSCAR,SI,"Candidata: NASA Blue Marble. Verificar condiciones de NASA."
+glb-tierra-noche,"Textura de luces nocturnas",textura,global,,,,LOCAL,,POR BUSCAR,SI,"Deseable. Candidata: NASA Black Marble."
+glb-tierra-nubes,"Textura de nubes",textura,global,,,,LOCAL,,POR BUSCAR,SI,Deseable.
+glb-musica-bienvenida,"Música de bienvenida",musica,global,,,,LOCAL,,POR BUSCAR,SI,"Evitar grabaciones de música tradicional con derechos."
+mx-cdmx-fotos,"Fotografías Ciudad de México (x4)",foto,ciudad-de-mexico,,,,LOCAL,,POR BUSCAR,SI,"Bellas Artes, Zócalo, centro histórico."
+mx-cdmx-ambiente,"Ambiente urbano CDMX",audio-ambiente,ciudad-de-mexico,,,,LOCAL,,POR BUSCAR,SI,
+mx-teo-fotos,"Fotografías Teotihuacán (x4)",foto,teotihuacan,,,,LOCAL,,POR BUSCAR,SI,
+mx-teo-pano,"Panorámica 360° Teotihuacán",panorama-360,teotihuacan,,,,LOCAL,,POR BUSCAR,SI,"Debe ser equirectangular auténtica."
+mx-teo-modelo,"Modelo 3D Pirámide del Sol",modelo-sketchfab,teotihuacan,,,,EMBED,,POR BUSCAR,NO,"Deseable. Solo inserción permitida o descarga CC autorizada."
+mx-oax-fotos,"Fotografías Oaxaca (x4)",foto,oaxaca,,,,LOCAL,,POR BUSCAR,SI,
+mx-oax-musica,"Música tradicional Oaxaca",musica,oaxaca,,,,LOCAL,,POR BUSCAR,SI,"Verificar derechos de interpretación y grabación."
+mx-chi-fotos,"Fotografías Chichén Itzá (x4)",foto,chichen-itza,,,,LOCAL,,POR BUSCAR,SI,
+mx-chi-pano,"Panorámica 360° Chichén Itzá",panorama-360,chichen-itza,,,,LOCAL,,POR BUSCAR,SI,"Debe ser equirectangular auténtica."
+mx-chi-video360,"Video 360° Chichén Itzá",video-360,chichen-itza,,,,EMBED,,POR BUSCAR,NO,"Deseable. Solo si es auténtico e insertable."
+mx-can-fotos,"Fotografías Cancún (x3)",foto,cancun,,,,LOCAL,,POR BUSCAR,SI,
+mx-can-olas,"Sonido de olas",audio-ambiente,cancun,,,,LOCAL,,POR BUSCAR,SI,
+pe-lim-fotos,"Fotografías Lima (x4)",foto,lima,,,,LOCAL,,POR BUSCAR,SI,"Centro histórico, Miraflores, acantilados."
+pe-lim-mar,"Sonido de mar (Lima)",audio-ambiente,lima,,,,LOCAL,,POR BUSCAR,SI,
+pe-cus-fotos,"Fotografías Cusco (x4)",foto,cusco,,,,LOCAL,,POR BUSCAR,SI,
+pe-cus-pano,"Panorámica 360° Cusco",panorama-360,cusco,,,,LOCAL,,POR BUSCAR,SI,"Debe ser equirectangular auténtica."
+pe-val-fotos,"Fotografías Valle Sagrado (x4)",foto,valle-sagrado,,,,LOCAL,,POR BUSCAR,SI,
+pe-oll-fotos,"Fotografías Ollantaytambo (x4)",foto,ollantaytambo,,,,LOCAL,,POR BUSCAR,SI,
+pe-mpi-fotos,"Fotografías Machu Picchu (x5)",foto,machu-picchu,,,,LOCAL,,POR BUSCAR,SI,
+pe-mpi-pano,"Panorámica 360° Machu Picchu",panorama-360,machu-picchu,,,,LOCAL,,POR BUSCAR,SI,"Debe ser equirectangular auténtica."
+pe-mpi-modelo,"Modelo 3D Machu Picchu",modelo-sketchfab,machu-picchu,,,,EMBED,,POR BUSCAR,NO,"Deseable. Solo inserción permitida o descarga CC autorizada."
+global-narraciones,"Narraciones de las 10 estaciones y la bienvenida",audio-narracion,global,"Equipo académico (propuesto)",,"Titularidad del equipo (propuesto)",LOCAL,,POR BUSCAR,SI,"Alternativa: Web Speech API, rotulada como voz sintética."
+global-sellos,"Sellos del pasaporte (x10)",ilustracion,global,"Producción propia",,"Titularidad del equipo",LOCAL,,POR BUSCAR,SI,"Diseño vectorial propio en la Fase 8."

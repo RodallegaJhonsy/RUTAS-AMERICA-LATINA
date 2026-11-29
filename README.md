@@ -1,0 +1,53 @@
+# Rutas de América Latina — Immersive Experience
+
+> *«Experiencias que inspiran»*
+
+Plataforma turística web inmersiva y sistema de información turístico (SIT) funcional desarrollado como simulación académica de una agencia operadora turística para la asignatura **Sistemas de Información Turísticos** del programa **Gestión Hotelera y Turística** de la **Universidad del Pacífico** (Buenaventura, 2026).
+
+> [!NOTE]
+> **Aviso académico**: todos los precios, paquetes, cupos, reservas, proveedores, clientes y encuestas incluidos en este proyecto son ficticios y corresponden exclusivamente a una práctica académica. La plataforma no procesa pagos reales ni emite reservas turísticas reales.
+
+## Estado actual
+
+- **Fase 0 — Análisis, arquitectura y planificación**: completada (pendiente de revisión y aprobación antes de iniciar la Fase 1).
+- Aún no se han instalado dependencias ni generado código fuente de la aplicación.
+
+## Experiencia y módulos
+
+La plataforma se organiza en **7 salas** y **10 estaciones**:
+
+1. **Sala 1 — Terminal turística virtual y planeta interactivo**: escenario espacial y Tierra 3D en WebGL con marcadores de México y Perú, vuelos de cámara y alternativa sin WebGL.
+2. **Sala 2 — México Mágico: Entre culturas y tradiciones**: Ciudad de México, Teotihuacán, Oaxaca, Chichén Itzá y Cancún (extensión opcional).
+3. **Sala 3 — Perú Ancestral: Un viaje hacia la historia de los Incas**: Lima, Cusco, Valle Sagrado, Ollantaytambo y Machu Picchu.
+4. **Sala 4 — Centro de sistemas de información turísticos**: flujo interactivo del SIT, proceso de reserva, protección de datos y estrategia promocional.
+5. **Sala 5 — Dashboard inteligente**: indicadores calculados dinámicamente desde la base de datos (ingresos, costos, margen bruto, ocupación, satisfacción y recomendación).
+6. **Sala 6 — Simulador de cotizaciones y reservas**: cálculo automático de habitaciones y tarifas simuladas, control de cupos y cotización imprimible.
+7. **Sala 7 — Pasaporte turístico, encuesta, votación y cierre**: sellos digitales por estación, formulario de satisfacción, votación México vs. Perú y cierre institucional.
+
+## Stack tecnológico propuesto
+
+- **Frontend y servidor**: Astro 7 (`@astrojs/node` standalone), React 19, TypeScript 6, Tailwind CSS 4, Zustand, Lucide.
+- **3D, panoramas y multimedia**: Three.js (`~0.185.1`), React Three Fiber, `@react-three/drei`, Photo Sphere Viewer 5, Sketchfab Viewer API (embebido bajo demanda), GSAP, Howler.js (encapsulado).
+- **Datos y visualización**: Prisma 7 + SQLite (`@prisma/adapter-better-sqlite3`), Recharts.
+- **Calidad y pruebas**: Vitest, Playwright, `@axe-core/playwright`.
+
+## Documentación
+
+Toda la especificación de la Fase 0 se encuentra en [`docs/`](docs/README.md):
+
+- [Análisis de fuentes originales](docs/fase-0/01-analisis-fuentes.md)
+- [Alcance funcional y requisitos](docs/fase-0/02-alcance-y-requisitos.md)
+- [Arquitectura técnica y evaluación del stack](docs/fase-0/03-arquitectura.md)
+- [Modelo preliminar de datos](docs/fase-0/04-modelo-datos.md)
+- [Salas, estaciones y motor de experiencias](docs/fase-0/05-salas-y-estaciones.md)
+- [Inventario preliminar de recursos multimedia](docs/fase-0/06-inventario-recursos.md) y [registro CSV](docs/recursos/registro-recursos.csv)
+- [Estrategia de integración 3D, panoramas y rendimiento](docs/fase-0/07-estrategia-3d-y-panoramas.md)
+- [Dependencias, riesgos y limitaciones](docs/fase-0/08-riesgos-y-dependencias.md)
+- [Plan de implementación y criterios de aceptación](docs/fase-0/09-plan-implementacion.md)
+- [Reglas persistentes del proyecto (`AGENTS.md`)](AGENTS.md)
+
+## Crédito académico
+
+- **Autoras del estudio base**: Lauri Yiceth Garcés Angulo, Rita Michel Sabanero Mina, Anyi Lusero Díaz y Nicol Fernanda Montaño Huertado.
+- **Docente**: Engelberto Solís Caicedo.
+- **Institución**: Universidad del Pacífico — Buenaventura, 2026.
