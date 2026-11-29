@@ -6,57 +6,138 @@
   "order": 5,
   "name": "Cancún",
   "shortLabel": "Cancún",
+  "tagline": "Aguas turquesa y brisa del Caribe como cierre recreativo opcional del recorrido.",
   "optionalExtension": true,
-  "optionalNote": "Extensión recreativa opcional del paquete original México Mágico.",
-  "summary": "Cierre recreativo opcional en el Caribe mexicano como extensión del paquete cultural.",
-  "coordinates": {
-    "status": "PENDIENTE",
-    "lat": null,
-    "lon": null,
-    "sourceNote": "Coordenadas pendientes de verificación documental en Fase 4."
+  "summary": "Playas de arena blanca y mar Caribe turquesa que complementan opcionalmente la experiencia cultural mexicana.",
+  "atmosphere": "coastal",
+  "ambientProfile": "waves",
+  "mapPos": {
+    "x": 86,
+    "y": 40
   },
+  "coordinates": {
+    "status": "VERIFICADO",
+    "lat": 21.1619,
+    "lon": -86.8515,
+    "sourceNote": "Cancún, Quintana Roo (Visit Mexico)."
+  },
+  "hero": {
+    "resourceId": "me-can-foto-01",
+    "src": "/media/mexico/cancun/hero.jpg",
+    "alt": "Fotografía real de Cancún",
+    "caption": "Cancun-beach-Mexico-2016-Luka-Peternel",
+    "credit": "Luka Peternel",
+    "license": "CC BY-SA 4.0"
+  },
+  "gallery": [
+    {
+      "resourceId": "me-can-foto-01",
+      "src": "/media/mexico/cancun/hero.jpg",
+      "alt": "Fotografía real de Cancún — vista 1",
+      "caption": "Cancun-beach-Mexico-2016-Luka-Peternel",
+      "credit": "Luka Peternel",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "resourceId": "me-can-foto-02",
+      "src": "/media/mexico/cancun/gallery-1.jpg",
+      "alt": "Fotografía real de Cancún — vista 2",
+      "caption": "LAGUNA NICHUPTE DESDE PLAYA DELFINES - panoramio",
+      "credit": "ERVIN ESCOBAR",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "resourceId": "me-can-foto-03",
+      "src": "/media/mexico/cancun/gallery-2.jpg",
+      "alt": "Fotografía real de Cancún — vista 3",
+      "caption": "Playa Delfines",
+      "credit": "Pikilita1024",
+      "license": "CC0"
+    }
+  ],
+  "panorama": null,
+  "model3d": null,
+  "hotspots": [
+    {
+      "id": "can-caribe",
+      "title": "Mar Caribe y Playa Delfines",
+      "shortText": "Uno de los miradores costeros más amplios de la Zona Hotelera de Cancún.",
+      "detailText": "El color turquesa se debe a la combinación de arena caliza muy fina y aguas someras transparentes que reflejan la luz solar.",
+      "source": "Visit Mexico — Cancún",
+      "xPercent": 54,
+      "yPercent": 52
+    },
+    {
+      "id": "can-opcional",
+      "title": "Extensión Opcional del Paquete",
+      "shortText": "Cierre recreativo adaptable según logística y duración solicitada.",
+      "detailText": "En el diseño académico de Rutas de América Latina, Cancún figura como cierre recreativo opcional del paquete México Mágico (5 días / 4 noches).",
+      "source": "Estudio académico Rutas de América Latina",
+      "xPercent": 26,
+      "yPercent": 62
+    }
+  ],
   "narration": {
-    "status": "PENDIENTE",
-    "transcript": null,
-    "voiceOrigin": "PENDIENTE"
+    "status": "VERIFICADO",
+    "transcript": "Tras sumergirte en siglos de historia y cultura, Cancún ofrece un cierre recreativo opcional frente a las aguas turquesa del mar Caribe. Sus playas de arena coralina y el contraste con la laguna Nichupté coronan el viaje con descanso y paisaje costero.",
+    "voiceOrigin": "SINTETICA"
+  },
+  "trivia": {
+    "id": "trivia-cancun",
+    "question": "¿Qué papel cumple Cancún dentro del diseño original del paquete México Mágico?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cierre recreativo opcional del recorrido cultural"
+      },
+      {
+        "id": "b",
+        "text": "Único destino incluido en el paquete"
+      },
+      {
+        "id": "c",
+        "text": "Escala obligatoria en la cordillera andina"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "El estudio original define a Cancún como cierre recreativo opcional del paquete México Mágico.",
+    "source": "Estudio académico Rutas de América Latina"
   },
   "mediaPlan": [
     {
-      "resourceId": "mx-can-fotos",
+      "resourceId": "me-can-foto-01",
       "kind": "foto",
-      "label": "Fotografías reales de Cancún",
+      "label": "Cancun-beach-Mexico-2016-Luka-Peternel",
       "priority": "OBLIGATORIO",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "verificationStatus": "VERIFICADO",
+      "published": true
     },
     {
-      "resourceId": "mx-can-pano",
-      "kind": "panorama-360",
-      "label": "Panorámica 360° auténtica de Cancún",
-      "priority": "DESEABLE",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "resourceId": "me-can-foto-02",
+      "kind": "foto",
+      "label": "LAGUNA NICHUPTE DESDE PLAYA DELFINES - panoramio",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "VERIFICADO",
+      "published": true
     },
     {
-      "resourceId": "mx-can-olas",
-      "kind": "audio-ambiente",
-      "label": "Sonido ambiental de olas del mar",
-      "priority": "DESEABLE",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "resourceId": "me-can-foto-03",
+      "kind": "foto",
+      "label": "Playa Delfines",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "VERIFICADO",
+      "published": true
     }
   ],
-  "hotspotsStatus": "PENDIENTE",
-  "factsStatus": "PENDIENTE",
-  "triviaStatus": "PENDIENTE",
   "stamp": {
     "id": "sello-cancun",
     "label": "Sello Cancún (Opcional)",
-    "status": "PENDIENTE"
+    "status": "DISPONIBLE"
   },
   "navigation": {
     "prevSlug": "chichen-itza",
     "nextSlug": null
   },
-  "contentStatus": "ESTRUCTURA_INICIAL"
+  "contentStatus": "VERIFICADO",
+  "optionalNote": "Extensión recreativa opcional del paquete original México Mágico."
 }

@@ -56,13 +56,25 @@ describe('Estructura de destinos y estaciones (Fase 1)', () => {
     expect(peStations.every((s) => !s.optionalExtension)).toBe(true);
   });
 
-  it('no inventa coordenadas ni publica recursos sin verificación', () => {
+  it('incluye fotografías reales verificadas en las 10 estaciones, >=4 panorámicas 360° auténticas y >=4 modelos 3D', () => {
+    let panoCount = 0;
+    let modelCount = 0;
     for (const station of STATIONS) {
-      expect(station.coordinates.status).toBe('PENDIENTE');
-      expect(station.coordinates.lat).toBeNull();
-      expect(station.coordinates.lon).toBeNull();
-      expect(station.mediaPlan.every((m) => m.published === false)).toBe(true);
+      expect(station.hero.src.startsWith('/media/')).toBe(true);
+      expect(station.gallery.length).toBeGreaterThanOrEqual(2);
+      expect(station.hotspots.length).toBeGreaterThanOrEqual(2);
+      expect(station.narration.transcript.length).toBeGreaterThan(40);
+      if (station.panorama) {
+        expect(station.panorama.verifiedAs360).toBe(true);
+        panoCount++;
+      }
+      if (station.model3d) {
+        expect(station.model3d.uid.length).toBeGreaterThan(10);
+        modelCount++;
+      }
     }
+    expect(panoCount).toBeGreaterThanOrEqual(4);
+    expect(modelCount).toBeGreaterThanOrEqual(4);
   });
 
   it('rechaza publicar recursos no verificados o panorámicas sin verifiedAs360', () => {

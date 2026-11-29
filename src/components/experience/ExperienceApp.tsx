@@ -56,7 +56,11 @@ export function ExperienceApp({
     () => getRoomById(parsed.roomId),
     [parsed.roomId],
   );
-  const isFullscreenTerminal = parsed.isValid && parsed.roomId === 'terminal';
+  const isImmersiveFullscreen =
+    parsed.isValid &&
+    (parsed.roomId === 'terminal' ||
+      parsed.roomId === 'mexico' ||
+      parsed.roomId === 'peru');
 
   useEffect(() => {
     hydrateFromEnvironment();
@@ -96,7 +100,7 @@ export function ExperienceApp({
     setResetConfirmOpen(false);
   };
 
-  if (isFullscreenTerminal) {
+  if (isImmersiveFullscreen) {
     return (
       <div className="min-h-dvh w-screen overflow-hidden bg-[#02060D] text-[#F5F0E6]">
         <a href="#contenido-principal" className="skip-link">
@@ -104,13 +108,37 @@ export function ExperienceApp({
         </a>
         <main id="contenido-principal" className="h-dvh w-screen overflow-hidden">
           <Suspense fallback={<div className="h-dvh w-screen bg-[#02060D]" />}>
-            <TerminalRoom
-              onNavigate={navigate}
-              activeRoomId={parsed.roomId}
-              visitedRooms={visitedRooms}
-              menuOpen={menuOpen}
-              onMenuOpenChange={setMenuOpen}
-            />
+            {parsed.roomId === 'terminal' && (
+              <TerminalRoom
+                onNavigate={navigate}
+                activeRoomId={parsed.roomId}
+                visitedRooms={visitedRooms}
+                menuOpen={menuOpen}
+                onMenuOpenChange={setMenuOpen}
+              />
+            )}
+            {parsed.roomId === 'mexico' && (
+              <DestinationRoom
+                destinationId="mexico"
+                stationSlug={parsed.stationSlug}
+                activeRoomId={parsed.roomId}
+                visitedRooms={visitedRooms}
+                menuOpen={menuOpen}
+                onMenuOpenChange={setMenuOpen}
+                onNavigate={navigate}
+              />
+            )}
+            {parsed.roomId === 'peru' && (
+              <DestinationRoom
+                destinationId="peru"
+                stationSlug={parsed.stationSlug}
+                activeRoomId={parsed.roomId}
+                visitedRooms={visitedRooms}
+                menuOpen={menuOpen}
+                onMenuOpenChange={setMenuOpen}
+                onNavigate={navigate}
+              />
+            )}
           </Suspense>
         </main>
       </div>
@@ -187,20 +215,6 @@ export function ExperienceApp({
               />
             }
           >
-            {parsed.roomId === 'mexico' && (
-              <DestinationRoom
-                destinationId="mexico"
-                stationSlug={parsed.stationSlug}
-                onNavigate={navigate}
-              />
-            )}
-            {parsed.roomId === 'peru' && (
-              <DestinationRoom
-                destinationId="peru"
-                stationSlug={parsed.stationSlug}
-                onNavigate={navigate}
-              />
-            )}
             {parsed.roomId === 'centro-sit' && (
               <SitCenterRoom onNavigate={navigate} />
             )}

@@ -30,7 +30,12 @@ Este documento define las reglas obligatorias para cualquier agente o desarrolla
 
 ## 4. Diseño, accesibilidad y rendimiento
 
+- **Principio visual obligatorio (experiencias públicas vs. administrativas)**:
+  - Las experiencias públicas (planeta Tierra, México Mágico, Perú Ancestral, sus diez estaciones y el recorrido del visitante) deben priorizar inmersión, interacción, narrativa visual, exploración, animaciones con propósito, información progresiva, escenarios a pantalla completa y calidad artística (orientación 80 % experiencia visual / 20 % interfaz contextual).
+  - Las interfaces administrativas pueden emplear tablas, formularios, tarjetas, gráficos e indicadores. **Nunca aplicar estética administrativa a las experiencias turísticas.**
+  - Mantener esta coherencia en el futuro Centro SIT, dashboard, simulador y sala de cierre, adaptándola a la naturaleza de cada módulo.
 - **Estándar cinematográfico y sobrio**: priorizar escenarios a pantalla completa, tipografía legible autoalojada, interfaces discretas durante la exploración e iconografía vectorial profesional (`lucide-react`). **Nunca usar emojis como sustitutos de iconos de interfaz.**
+- **Información comercial bajo demanda**: los costos internos de operación son exclusivos de los módulos administrativos; los detalles del paquete turístico se presentan en paneles secundarios bajo demanda sin contaminar el escenario.
 - **Accesibilidad**: navegación completa por teclado, foco visible, contraste ≥ 4.5:1, control global de volumen/silencio sin reproducción automática, transcripciones para narraciones y soporte a `prefers-reduced-motion`.
 - **Rendimiento y memoria**:
   - Nunca cargar simultáneamente los recursos multimedia de las 10 estaciones.

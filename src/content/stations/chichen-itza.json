@@ -6,56 +6,156 @@
   "order": 4,
   "name": "Chichén Itzá",
   "shortLabel": "Chichén Itzá",
+  "tagline": "Precisión astronómica maya tallada en piedra caliza en el corazón de Yucatán.",
   "optionalExtension": false,
-  "summary": "Sitio arqueológico maya fundamental de la península de Yucatán.",
-  "coordinates": {
-    "status": "PENDIENTE",
-    "lat": null,
-    "lon": null,
-    "sourceNote": "Coordenadas pendientes de verificación documental en Fase 4."
+  "summary": "Emblemática ciudad maya cuyo Templo de Kukulkán refleja el conocimiento calendárico y arquitectónico de Mesoamérica.",
+  "atmosphere": "golden",
+  "ambientProfile": "nature",
+  "mapPos": {
+    "x": 74,
+    "y": 42
   },
+  "coordinates": {
+    "status": "VERIFICADO",
+    "lat": 20.6829,
+    "lon": -88.5686,
+    "sourceNote": "Ciudad Prehispánica de Chichén Itzá (UNESCO)."
+  },
+  "hero": {
+    "resourceId": "me-chi-foto-01",
+    "src": "/media/mexico/chichen-itza/hero.jpg",
+    "alt": "Fotografía real de Chichén Itzá",
+    "caption": "Chichen Itza 3",
+    "credit": "Daniel Schwen",
+    "license": "CC BY-SA 4.0"
+  },
+  "gallery": [
+    {
+      "resourceId": "me-chi-foto-01",
+      "src": "/media/mexico/chichen-itza/hero.jpg",
+      "alt": "Fotografía real de Chichén Itzá — vista 1",
+      "caption": "Chichen Itza 3",
+      "credit": "Daniel Schwen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "resourceId": "me-chi-foto-02",
+      "src": "/media/mexico/chichen-itza/gallery-1.jpg",
+      "alt": "Fotografía real de Chichén Itzá — vista 2",
+      "caption": "Chichen Itza, El Castillo (14180679857)",
+      "credit": "Arian Zwegers from Brussels, Belgium",
+      "license": "CC BY 2.0"
+    },
+    {
+      "resourceId": "me-chi-foto-03",
+      "src": "/media/mexico/chichen-itza/gallery-2.jpg",
+      "alt": "Fotografía real de Chichén Itzá — vista 3",
+      "caption": "El Castillo Stitch 2008 Edit 1",
+      "credit": "Fcb981",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "panorama": null,
+  "model3d": {
+    "resourceId": "skf-chichen-el-castillo",
+    "kind": "sketchfab",
+    "uid": "1624b224a7514762baf9025e6fe7dc4f",
+    "title": "El Castillo (Templo de Kukulkán) — Chichén Itzá",
+    "author": "CyArk",
+    "license": "Sketchfab Embed autorizado",
+    "viewerUrl": "https://sketchfab.com/3d-models/el-castillo-at-chichen-itza-1624b224a7514762baf9025e6fe7dc4f",
+    "posterSrc": "/media/mexico/chichen-itza/hero.jpg",
+    "isScaleModel": false,
+    "note": "Registro tridimensional fotogramétrico y láser de CyArk."
+  },
+  "hotspots": [
+    {
+      "id": "chi-kukulkan",
+      "title": "Templo de Kukulkán (El Castillo)",
+      "shortText": "Pirámide escalonada de cuatro fachadas y 365 peldaños totales que simbolizan el año solar.",
+      "detailText": "Construida por la civilización maya, fue declarada Patrimonio Mundial por la UNESCO en 1988 y elegida en 2007 en la iniciativa internacional New 7 Wonders. Puedes inspeccionar su modelo 3D fotogramétrico en esta estación.",
+      "source": "UNESCO / CyArk — El Castillo at Chichén Itzá",
+      "xPercent": 52,
+      "yPercent": 46
+    },
+    {
+      "id": "chi-equinoccio",
+      "title": "Fenómeno Solar y Acústica Maya",
+      "shortText": "Alineación astronómica y diseño acústico único frente a la Gran Nivelación.",
+      "detailText": "Al aplaudir frente a la escalinata principal, el eco rebota con una frecuencia aguda que recuerda el canto del quetzal, ave sagrada en la cosmovisión mesoamericana.",
+      "source": "Visit Mexico — Chichén Itzá",
+      "xPercent": 74,
+      "yPercent": 60
+    }
+  ],
   "narration": {
-    "status": "PENDIENTE",
-    "transcript": null,
-    "voiceOrigin": "PENDIENTE"
+    "status": "VERIFICADO",
+    "transcript": "En la península de Yucatán se alza Chichén Itzá. Su pirámide principal, El Castillo o Templo de Kukulkán, funciona como un calendario solar tridimensional: durante los equinoccios, la luz proyecta sobre su alfarda el descenso simbólico de la serpiente emplumada.",
+    "voiceOrigin": "SINTETICA"
+  },
+  "trivia": {
+    "id": "trivia-chichen",
+    "question": "¿Qué fenómeno caracteriza al Templo de Kukulkán durante los equinoccios?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Un juego de luz y sombra que dibuja el descenso de la serpiente emplumada"
+      },
+      {
+        "id": "b",
+        "text": "Un eclipse lunar mensual"
+      },
+      {
+        "id": "c",
+        "text": "La marea alta del océano Pacífico"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "La orientación solar del Templo de Kukulkán proyecta siete triángulos de luz sobre la alfarda norte en los equinoccios.",
+    "source": "UNESCO / Visit Mexico"
   },
   "mediaPlan": [
     {
-      "resourceId": "mx-chi-fotos",
+      "resourceId": "me-chi-foto-01",
       "kind": "foto",
-      "label": "Fotografías reales de Chichén Itzá",
+      "label": "Chichen Itza 3",
       "priority": "OBLIGATORIO",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "verificationStatus": "VERIFICADO",
+      "published": true
     },
     {
-      "resourceId": "mx-chi-pano",
-      "kind": "panorama-360",
-      "label": "Panorámica 360° equirectangular auténtica de Chichén Itzá",
+      "resourceId": "me-chi-foto-02",
+      "kind": "foto",
+      "label": "Chichen Itza, El Castillo (14180679857)",
       "priority": "OBLIGATORIO",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "verificationStatus": "VERIFICADO",
+      "published": true
     },
     {
-      "resourceId": "mx-chi-modelo",
+      "resourceId": "me-chi-foto-03",
+      "kind": "foto",
+      "label": "El Castillo Stitch 2008 Edit 1",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "VERIFICADO",
+      "published": true
+    },
+    {
+      "resourceId": "skf-chichen-el-castillo",
       "kind": "modelo-sketchfab",
-      "label": "Modelo 3D patrimonial prioritario de Chichén Itzá (sujeto a licencia verificada)",
+      "label": "El Castillo (Templo de Kukulkán) — Chichén Itzá",
       "priority": "DESEABLE",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "verificationStatus": "VERIFICADO",
+      "published": true
     }
   ],
-  "hotspotsStatus": "PENDIENTE",
-  "factsStatus": "PENDIENTE",
-  "triviaStatus": "PENDIENTE",
   "stamp": {
     "id": "sello-chichen-itza",
     "label": "Sello Chichén Itzá",
-    "status": "PENDIENTE"
+    "status": "DISPONIBLE"
   },
   "navigation": {
     "prevSlug": "oaxaca",
     "nextSlug": "cancun"
   },
-  "contentStatus": "ESTRUCTURA_INICIAL"
+  "contentStatus": "VERIFICADO"
 }

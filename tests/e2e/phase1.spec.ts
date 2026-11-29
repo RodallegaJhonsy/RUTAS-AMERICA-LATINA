@@ -68,7 +68,7 @@ test.describe('Planeta Tierra 3D y navegación de salas', () => {
     await expect(page).toHaveURL(/\/sala\/mexico\/cancun$/);
     await page.reload();
     await expect(
-      page.getByRole('heading', { name: 'Cancún', level: 2 }),
+      page.getByRole('heading', { name: 'Cancún', level: 1 }),
     ).toBeVisible();
 
     await page.goBack();

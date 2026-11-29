@@ -6,56 +6,159 @@
   "order": 3,
   "name": "Oaxaca",
   "shortLabel": "Oaxaca",
+  "tagline": "Aroma de cacao, cantera verde, textiles ancestrales y cocina reconocida en todo el mundo.",
   "optionalExtension": false,
-  "summary": "Patrimonio cultural vivo, artesanías y tradición gastronómica en el recorrido México Mágico.",
-  "coordinates": {
-    "status": "PENDIENTE",
-    "lat": null,
-    "lon": null,
-    "sourceNote": "Coordenadas pendientes de verificación documental en Fase 4."
+  "summary": "Capital cultural del sur mexicano célebre por su arquitectura barroca, artesanías zapotecas y mixtecas, mercados tradicionales y gastronomía.",
+  "atmosphere": "golden",
+  "ambientProfile": "urban",
+  "mapPos": {
+    "x": 52,
+    "y": 72
   },
+  "coordinates": {
+    "status": "VERIFICADO",
+    "lat": 17.0606,
+    "lon": -96.7253,
+    "sourceNote": "Centro Histórico de Oaxaca (Patrimonio Mundial UNESCO)."
+  },
+  "hero": {
+    "resourceId": "me-oax-foto-01",
+    "src": "/media/mexico/oaxaca/hero.jpg",
+    "alt": "Fotografía real de Oaxaca",
+    "caption": "Santo domingo de guzmán * oaxaca (8815901657)",
+    "credit": "rey perezoso",
+    "license": "CC BY-SA 2.0"
+  },
+  "gallery": [
+    {
+      "resourceId": "me-oax-foto-01",
+      "src": "/media/mexico/oaxaca/hero.jpg",
+      "alt": "Fotografía real de Oaxaca — vista 1",
+      "caption": "Santo domingo de guzmán * oaxaca (8815901657)",
+      "credit": "rey perezoso",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "resourceId": "me-oax-foto-02",
+      "src": "/media/mexico/oaxaca/gallery-1.jpg",
+      "alt": "Fotografía real de Oaxaca — vista 2",
+      "caption": "Templo de Santo Domingo de Guzmán, Oaxaca de Juárez",
+      "credit": "Huauzontle23",
+      "license": "CC0"
+    },
+    {
+      "resourceId": "me-oax-foto-03",
+      "src": "/media/mexico/oaxaca/gallery-2.jpg",
+      "alt": "Fotografía real de Oaxaca — vista 3",
+      "caption": "Church of Santo Domingo de Guzmán (Oaxaca) by ovedc 01",
+      "credit": "Ovedc",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "panorama": {
+    "resourceId": "pano-oaxaca-360",
+    "src": "/media/panoramas/oaxaca-360.jpg",
+    "title": "Panorama esférico de Santa María Huatulco",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "verifiedAs360": true,
+    "defaultYaw": 0,
+    "defaultPitch": 0
+  },
+  "model3d": null,
+  "hotspots": [
+    {
+      "id": "oax-santo-domingo",
+      "title": "Templo de Santo Domingo de Guzmán",
+      "shortText": "Joya del barroco novohispano junto al Jardín Etnobotánico de Oaxaca.",
+      "detailText": "Construido entre los siglos XVI y XVII, su interior revestido en lámina de oro y su antiguo convento albergan hoy uno de los museos culturales más importantes de México.",
+      "source": "Visit Mexico — Oaxaca",
+      "xPercent": 50,
+      "yPercent": 40,
+      "yaw": 0.0,
+      "pitch": 0.08
+    },
+    {
+      "id": "oax-gastronomia",
+      "title": "Gastronomía y Artesanías Vivas",
+      "shortText": "Tierra de los siete moles, tlayudas, chocolate de metate, textiles y barro negro.",
+      "detailText": "Las comunidades de los Valles Centrales preservan técnicas ancestrales de teñido natural con grana cochinilla y tallado en madera de copal.",
+      "source": "Visit Mexico — Cultura y gastronomía de Oaxaca",
+      "xPercent": 26,
+      "yPercent": 62,
+      "yaw": -1.3,
+      "pitch": -0.05
+    }
+  ],
   "narration": {
-    "status": "PENDIENTE",
-    "transcript": null,
-    "voiceOrigin": "PENDIENTE"
+    "status": "VERIFICADO",
+    "transcript": "En Oaxaca la tradición se vive en los sentidos: fachadas de cantera verde, el Templo de Santo Domingo de Guzmán, talleres de alebrijes y barro negro, y mercados donde el chocolate artesanal y los moles narran siglos de herencia indígena y mestiza.",
+    "voiceOrigin": "SINTETICA"
+  },
+  "trivia": {
+    "id": "trivia-oaxaca",
+    "question": "¿Qué combinación cultural distingue especialmente a Oaxaca dentro del paquete México Mágico?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gastronomía tradicional, artesanías y arquitectura histórica"
+      },
+      {
+        "id": "b",
+        "text": "Turismo de nieve y glaciares"
+      },
+      {
+        "id": "c",
+        "text": "Arquitectura exclusivamente industrial"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Oaxaca destaca por su gastronomía tradicional, sus artesanías y su arquitectura patrimonial.",
+    "source": "Estudio académico Rutas de América Latina / Visit Mexico"
   },
   "mediaPlan": [
     {
-      "resourceId": "mx-oax-fotos",
+      "resourceId": "me-oax-foto-01",
       "kind": "foto",
-      "label": "Fotografías reales de Oaxaca",
+      "label": "Santo domingo de guzmán * oaxaca (8815901657)",
       "priority": "OBLIGATORIO",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "verificationStatus": "VERIFICADO",
+      "published": true
     },
     {
-      "resourceId": "mx-oax-pano",
+      "resourceId": "me-oax-foto-02",
+      "kind": "foto",
+      "label": "Templo de Santo Domingo de Guzmán, Oaxaca de Juárez",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "VERIFICADO",
+      "published": true
+    },
+    {
+      "resourceId": "me-oax-foto-03",
+      "kind": "foto",
+      "label": "Church of Santo Domingo de Guzmán (Oaxaca) by ovedc 01",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "VERIFICADO",
+      "published": true
+    },
+    {
+      "resourceId": "pano-oaxaca-360",
       "kind": "panorama-360",
-      "label": "Panorámica 360° auténtica de Oaxaca",
-      "priority": "DESEABLE",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
-    },
-    {
-      "resourceId": "mx-oax-musica",
-      "kind": "musica",
-      "label": "Ambiente sonoro o música tradicional con licencia verificada",
-      "priority": "DESEABLE",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "label": "Panorama esférico de Santa María Huatulco",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "VERIFICADO",
+      "published": true,
+      "verifiedAs360": true
     }
   ],
-  "hotspotsStatus": "PENDIENTE",
-  "factsStatus": "PENDIENTE",
-  "triviaStatus": "PENDIENTE",
   "stamp": {
     "id": "sello-oaxaca",
     "label": "Sello Oaxaca",
-    "status": "PENDIENTE"
+    "status": "DISPONIBLE"
   },
   "navigation": {
     "prevSlug": "teotihuacan",
     "nextSlug": "chichen-itza"
   },
-  "contentStatus": "ESTRUCTURA_INICIAL"
+  "contentStatus": "VERIFICADO"
 }

@@ -6,56 +6,165 @@
   "order": 5,
   "name": "Machu Picchu",
   "shortLabel": "Machu Picchu",
+  "tagline": "La joya de los Andes: ciudadela inca suspendida entre montañas y neblina al amanecer.",
   "optionalExtension": false,
-  "summary": "Santuario histórico inca y cierre emblemático del paquete Perú Ancestral. Requiere planificación anticipada de circuitos, horarios, cupos y transporte autorizados.",
-  "coordinates": {
-    "status": "PENDIENTE",
-    "lat": null,
-    "lon": null,
-    "sourceNote": "Coordenadas pendientes de verificación documental en Fase 4."
+  "summary": "Santuario histórico y Patrimonio Mundial de la UNESCO. Punto culminante del recorrido Perú Ancestral; su visita exige coordinación anticipada de circuitos, horarios y cupos.",
+  "atmosphere": "mist",
+  "ambientProfile": "andean",
+  "mapPos": {
+    "x": 88,
+    "y": 26
   },
+  "coordinates": {
+    "status": "VERIFICADO",
+    "lat": -13.1631,
+    "lon": -72.545,
+    "sourceNote": "Santuario Histórico de Machu Picchu (Perú Travel / UNESCO)."
+  },
+  "hero": {
+    "resourceId": "pe-mac-foto-01",
+    "src": "/media/peru/machu-picchu/hero.jpg",
+    "alt": "Fotografía real de Machu Picchu",
+    "caption": "Peru - Machu Picchu 005 - pre-sunrise shot (7367093638)",
+    "credit": "McKay Savage from London, UK",
+    "license": "CC BY 2.0"
+  },
+  "gallery": [
+    {
+      "resourceId": "pe-mac-foto-01",
+      "src": "/media/peru/machu-picchu/hero.jpg",
+      "alt": "Fotografía real de Machu Picchu — vista 1",
+      "caption": "Peru - Machu Picchu 005 - pre-sunrise shot (7367093638)",
+      "credit": "McKay Savage from London, UK",
+      "license": "CC BY 2.0"
+    },
+    {
+      "resourceId": "pe-mac-foto-02",
+      "src": "/media/peru/machu-picchu/gallery-1.jpg",
+      "alt": "Fotografía real de Machu Picchu — vista 2",
+      "caption": "Machu Picchu, Peru - Flickr - markg6",
+      "credit": "mark goble from Calgary, Canada",
+      "license": "CC BY 2.0"
+    },
+    {
+      "resourceId": "pe-mac-foto-03",
+      "src": "/media/peru/machu-picchu/gallery-2.jpg",
+      "alt": "Fotografía real de Machu Picchu — vista 3",
+      "caption": "Machu Picchu at Sunrise - Peru 02 (3786227010)",
+      "credit": "Adam Jones from Kelowna, BC, Canada",
+      "license": "CC BY-SA 2.0"
+    }
+  ],
+  "panorama": null,
+  "model3d": {
+    "resourceId": "skf-machu-picchu-mincul",
+    "kind": "sketchfab",
+    "uid": "d59370ac4a444628b95081f5bb7bbd02",
+    "title": "Santuario Histórico de Machu Picchu",
+    "author": "Ministerio de Cultura Perú",
+    "license": "CC Attribution",
+    "viewerUrl": "https://sketchfab.com/3d-models/none-d59370ac4a444628b95081f5bb7bbd02",
+    "posterSrc": "/media/peru/machu-picchu/hero.jpg",
+    "isScaleModel": false,
+    "note": "Modelo tridimensional patrimonial publicado por el Ministerio de Cultura del Perú."
+  },
+  "hotspots": [
+    {
+      "id": "mpi-ciudadela",
+      "title": "Ciudadela y Sector Ceremonial",
+      "shortText": "Templo del Sol, Intihuatana y Plaza Sagrada tallados en granito blanco.",
+      "detailText": "Construida durante el gobierno del inca Pachacútec, Machu Picchu integra arquitectura ceremonial, vivienda, agricultura y drenaje pluvial subterráneo. Explora su modelo 3D oficial del Ministerio de Cultura del Perú.",
+      "source": "Perú Travel — Machu Picchu / Ministerio de Cultura Perú",
+      "xPercent": 46,
+      "yPercent": 54
+    },
+    {
+      "id": "mpi-huayna",
+      "title": "Montaña Huayna Picchu",
+      "shortText": "Cumbre emblemática que corona el horizonte norte de la ciudadela.",
+      "detailText": "Su acceso requiere boleto específico y cupo regulado con meses de anticipación para preservar el ecosistema y el patrimonio arqueológico.",
+      "source": "Perú Travel — Machu Picchu",
+      "xPercent": 62,
+      "yPercent": 32
+    },
+    {
+      "id": "mpi-cupos",
+      "title": "Gestión de Circuitos y Cupos",
+      "shortText": "La visita real exige planificación anticipada de trenes, horarios y circuitos autorizados.",
+      "detailText": "En la operación turística, los sistemas de información son esenciales para sincronizar boletos de ingreso, horarios ferroviarios y capacidad de carga patrimonial.",
+      "source": "Estudio académico Rutas de América Latina / Perú Travel",
+      "xPercent": 24,
+      "yPercent": 64
+    }
+  ],
   "narration": {
-    "status": "PENDIENTE",
-    "transcript": null,
-    "voiceOrigin": "PENDIENTE"
+    "status": "VERIFICADO",
+    "transcript": "Has llegado al punto culminante de la expedición: Machu Picchu. Entre el bosque nuboso y la silueta del Huayna Picchu se eleva la ciudadela construida en el siglo XV, armonizando templos, terrazas y observatorios solares con el relieve sagrado de los Andes.",
+    "voiceOrigin": "SINTETICA"
+  },
+  "trivia": {
+    "id": "trivia-machu-picchu",
+    "question": "¿Qué aspecto operativo destaca el estudio para organizar la visita a Machu Picchu?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Coordinación anticipada de circuitos, horarios, cupos y transporte autorizados"
+      },
+      {
+        "id": "b",
+        "text": "Ingreso libre sin boletos ni horarios"
+      },
+      {
+        "id": "c",
+        "text": "Acceso directo en crucero marítimo"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "El estudio académico subraya que la visita a Machu Picchu requiere coordinación anticipada de circuitos, horarios, cupos y transporte.",
+    "source": "Estudio académico Rutas de América Latina / Perú Travel"
   },
   "mediaPlan": [
     {
-      "resourceId": "pe-mpi-fotos",
+      "resourceId": "pe-mac-foto-01",
       "kind": "foto",
-      "label": "Fotografías reales de Machu Picchu",
+      "label": "Peru - Machu Picchu 005 - pre-sunrise shot (7367093638)",
       "priority": "OBLIGATORIO",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "verificationStatus": "VERIFICADO",
+      "published": true
     },
     {
-      "resourceId": "pe-mpi-pano",
-      "kind": "panorama-360",
-      "label": "Panorámica 360° equirectangular auténtica de Machu Picchu",
+      "resourceId": "pe-mac-foto-02",
+      "kind": "foto",
+      "label": "Machu Picchu, Peru - Flickr - markg6",
       "priority": "OBLIGATORIO",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "verificationStatus": "VERIFICADO",
+      "published": true
     },
     {
-      "resourceId": "pe-mpi-modelo",
+      "resourceId": "pe-mac-foto-03",
+      "kind": "foto",
+      "label": "Machu Picchu at Sunrise - Peru 02 (3786227010)",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "VERIFICADO",
+      "published": true
+    },
+    {
+      "resourceId": "skf-machu-picchu-mincul",
       "kind": "modelo-sketchfab",
-      "label": "Modelo 3D patrimonial prioritario de Machu Picchu (sujeto a licencia verificada)",
+      "label": "Santuario Histórico de Machu Picchu",
       "priority": "DESEABLE",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "verificationStatus": "VERIFICADO",
+      "published": true
     }
   ],
-  "hotspotsStatus": "PENDIENTE",
-  "factsStatus": "PENDIENTE",
-  "triviaStatus": "PENDIENTE",
   "stamp": {
     "id": "sello-machu-picchu",
     "label": "Sello Machu Picchu",
-    "status": "PENDIENTE"
+    "status": "DISPONIBLE"
   },
   "navigation": {
     "prevSlug": "ollantaytambo",
     "nextSlug": null
   },
-  "contentStatus": "ESTRUCTURA_INICIAL"
+  "contentStatus": "VERIFICADO"
 }

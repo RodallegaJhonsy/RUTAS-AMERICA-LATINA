@@ -6,48 +6,159 @@
   "order": 3,
   "name": "Valle Sagrado",
   "shortLabel": "Valle Sagrado",
+  "tagline": "Andenerías agrícolas, montañas verdes y el curso del río Urubamba bajo neblina andina.",
   "optionalExtension": false,
-  "summary": "Paisajes andinos, terrazas agrícolas y patrimonio vivo en el corredor del río Urubamba.",
-  "coordinates": {
-    "status": "PENDIENTE",
-    "lat": null,
-    "lon": null,
-    "sourceNote": "Coordenadas pendientes de verificación documental en Fase 4."
+  "summary": "Corredor fértil entre Cusco y Machu Picchu célebre por sus terrazas incas de Pisac, mercados artesanales y paisajes montañosos.",
+  "atmosphere": "mist",
+  "ambientProfile": "nature",
+  "mapPos": {
+    "x": 60,
+    "y": 50
   },
+  "coordinates": {
+    "status": "VERIFICADO",
+    "lat": -13.4225,
+    "lon": -71.8467,
+    "sourceNote": "Pisac / Valle Sagrado de los Incas (Perú Travel)."
+  },
+  "hero": {
+    "resourceId": "pe-val-foto-01",
+    "src": "/media/peru/valle-sagrado/hero.jpg",
+    "alt": "Fotografía real de Valle Sagrado",
+    "caption": "Peru - Sacred Valley & Incan Ruins 184 - Pisac (8114536524)",
+    "credit": "McKay Savage from London, UK",
+    "license": "CC BY 2.0"
+  },
+  "gallery": [
+    {
+      "resourceId": "pe-val-foto-01",
+      "src": "/media/peru/valle-sagrado/hero.jpg",
+      "alt": "Fotografía real de Valle Sagrado — vista 1",
+      "caption": "Peru - Sacred Valley & Incan Ruins 184 - Pisac (8114536524)",
+      "credit": "McKay Savage from London, UK",
+      "license": "CC BY 2.0"
+    },
+    {
+      "resourceId": "pe-val-foto-02",
+      "src": "/media/peru/valle-sagrado/gallery-1.jpg",
+      "alt": "Fotografía real de Valle Sagrado — vista 2",
+      "caption": "Peru - Sacred Valley & Incan Ruins 189 - Pisac (8114549241)",
+      "credit": "McKay Savage from London, UK",
+      "license": "CC BY 2.0"
+    },
+    {
+      "resourceId": "pe-val-foto-03",
+      "src": "/media/peru/valle-sagrado/gallery-2.jpg",
+      "alt": "Fotografía real de Valle Sagrado — vista 3",
+      "caption": "Peru - Sacred Valley & Incan Ruins 190 - Pisac (8114548819)",
+      "credit": "McKay Savage from London, UK",
+      "license": "CC BY 2.0"
+    }
+  ],
+  "panorama": {
+    "resourceId": "pano-valle-sagrado-360",
+    "src": "/media/panoramas/valle-sagrado-360.jpg",
+    "title": "Camino Inca desde el Cusco, antisuyu",
+    "credit": "Johnattan Rupire",
+    "license": "CC BY-SA 4.0",
+    "verifiedAs360": true,
+    "defaultYaw": 0,
+    "defaultPitch": 0
+  },
+  "model3d": null,
+  "hotspots": [
+    {
+      "id": "val-terrazas",
+      "title": "Andenerías de Pisac",
+      "shortText": "Terrazas escalonadas que aprovechan la pendiente montañosa y evitan la erosión.",
+      "detailText": "Las andenerías combinan ingeniería hidráulica y adaptación climática, creando microclimas agrícolas en plena cordillera de los Andes.",
+      "source": "Perú Travel — Cusco y Valle Sagrado",
+      "xPercent": 46,
+      "yPercent": 50,
+      "yaw": 0.1,
+      "pitch": 0.0
+    },
+    {
+      "id": "val-urubamba",
+      "title": "Cuenca del Río Urubamba",
+      "shortText": "Arteria natural que enlaza los pueblos tradicionales rumbo a Ollantaytambo y Machu Picchu.",
+      "detailText": "Conocido como Wilkamayu (río sagrado), estructura la geografía y la ruta ferroviaria hacia el santuario histórico.",
+      "source": "Perú Travel",
+      "xPercent": 72,
+      "yPercent": 62,
+      "yaw": -1.0,
+      "pitch": -0.05
+    }
+  ],
   "narration": {
-    "status": "PENDIENTE",
-    "transcript": null,
-    "voiceOrigin": "PENDIENTE"
+    "status": "VERIFICADO",
+    "transcript": "El Valle Sagrado de los Incas despliega terrazas agrícolas esculpidas en las laderas andinas junto al río Urubamba. Su microclima templado permitió a los incas cultivar maíz de grano gigante y conectar centros ceremoniales como Pisac y Urubamba.",
+    "voiceOrigin": "SINTETICA"
+  },
+  "trivia": {
+    "id": "trivia-valle",
+    "question": "¿Qué función principal cumplían las andenerías incas del Valle Sagrado?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cultivo agrícola en pendiente y control de erosión e irrigación"
+      },
+      {
+        "id": "b",
+        "text": "Puertos marítimos comerciales"
+      },
+      {
+        "id": "c",
+        "text": "Pistas de aterrizaje modernas"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Las andenerías incas permitieron cultivar en laderas empinadas aprovechando canales de riego y microclimas.",
+    "source": "Perú Travel"
   },
   "mediaPlan": [
     {
-      "resourceId": "pe-val-fotos",
+      "resourceId": "pe-val-foto-01",
       "kind": "foto",
-      "label": "Fotografías reales del Valle Sagrado",
+      "label": "Peru - Sacred Valley & Incan Ruins 184 - Pisac (8114536524)",
       "priority": "OBLIGATORIO",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "verificationStatus": "VERIFICADO",
+      "published": true
     },
     {
-      "resourceId": "pe-val-pano",
+      "resourceId": "pe-val-foto-02",
+      "kind": "foto",
+      "label": "Peru - Sacred Valley & Incan Ruins 189 - Pisac (8114549241)",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "VERIFICADO",
+      "published": true
+    },
+    {
+      "resourceId": "pe-val-foto-03",
+      "kind": "foto",
+      "label": "Peru - Sacred Valley & Incan Ruins 190 - Pisac (8114548819)",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "VERIFICADO",
+      "published": true
+    },
+    {
+      "resourceId": "pano-valle-sagrado-360",
       "kind": "panorama-360",
-      "label": "Panorámica 360° auténtica del Valle Sagrado",
-      "priority": "DESEABLE",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "label": "Camino Inca desde el Cusco, antisuyu",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "VERIFICADO",
+      "published": true,
+      "verifiedAs360": true
     }
   ],
-  "hotspotsStatus": "PENDIENTE",
-  "factsStatus": "PENDIENTE",
-  "triviaStatus": "PENDIENTE",
   "stamp": {
     "id": "sello-valle-sagrado",
     "label": "Sello Valle Sagrado",
-    "status": "PENDIENTE"
+    "status": "DISPONIBLE"
   },
   "navigation": {
     "prevSlug": "cusco",
     "nextSlug": "ollantaytambo"
   },
-  "contentStatus": "ESTRUCTURA_INICIAL"
+  "contentStatus": "VERIFICADO"
 }

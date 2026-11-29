@@ -6,56 +6,143 @@
   "order": 1,
   "name": "Ciudad de México",
   "shortLabel": "CDMX",
+  "tagline": "Donde el corazón mexica y la arquitectura contemporánea dialogan en cada plaza.",
   "optionalExtension": false,
-  "summary": "Centro histórico y punto de partida cultural del paquete México Mágico.",
-  "coordinates": {
-    "status": "PENDIENTE",
-    "lat": null,
-    "lon": null,
-    "sourceNote": "Coordenadas pendientes de verificación documental en Fase 4."
+  "summary": "Centro histórico monumental, Palacio de Bellas Artes, Zócalo y vibrante vida cultural que abren el recorrido México Mágico.",
+  "atmosphere": "golden",
+  "ambientProfile": "urban",
+  "mapPos": {
+    "x": 34,
+    "y": 56
   },
+  "coordinates": {
+    "status": "VERIFICADO",
+    "lat": 19.4326,
+    "lon": -99.1332,
+    "sourceNote": "Centro Histórico de la Ciudad de México (UNESCO / Visit Mexico)."
+  },
+  "hero": {
+    "resourceId": "me-ciu-foto-02",
+    "src": "/media/mexico/ciudad-de-mexico/hero.jpg",
+    "alt": "Palacio de Bellas Artes en la Ciudad de México",
+    "caption": "Palacio de Bellas Artes, Ciudad de México, México, 2015-07-18, DD 10",
+    "credit": "Diego Delso",
+    "license": "CC BY-SA 4.0"
+  },
+  "gallery": [
+    {
+      "resourceId": "me-ciu-foto-02",
+      "src": "/media/mexico/ciudad-de-mexico/hero.jpg",
+      "alt": "Palacio de Bellas Artes en la Ciudad de México",
+      "caption": "Palacio de Bellas Artes, Ciudad de México, México, 2015-07-18, DD 10",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "resourceId": "me-ciu-foto-03",
+      "src": "/media/mexico/ciudad-de-mexico/gallery-2.jpg",
+      "alt": "Fotografía real de Ciudad de México — vista 3",
+      "caption": "Palaco de Bellas Artes, Mexico City, from across Eje Central Lazaro Cardenas in evening",
+      "credit": "Daniel Case",
+      "license": "CC BY-SA 3.0"
+    }
+  ],
+  "panorama": {
+    "resourceId": "pano-ciudad-de-mexico-360",
+    "src": "/media/panoramas/ciudad-de-mexico-360.jpg",
+    "title": "Panorama esférico de la Plaza de la Constitución de la Ciudad de México",
+    "credit": "ProtoplasmaKid",
+    "license": "CC BY-SA 4.0",
+    "verifiedAs360": true,
+    "defaultYaw": 0,
+    "defaultPitch": 0
+  },
+  "model3d": null,
+  "hotspots": [
+    {
+      "id": "cdmx-bellas-artes",
+      "title": "Palacio de Bellas Artes",
+      "shortText": "Máximo recinto cultural de México, célebre por su fachada de mármol y su cúpula policroma.",
+      "detailText": "Inaugurado en 1934, combina líneas Art Nouveau en su exterior con interiores Art Déco y alberga murales de Diego Rivera, José Clemente Orozco y David Alfaro Siqueiros.",
+      "source": "Visit Mexico — Portal oficial de turismo de México",
+      "xPercent": 48,
+      "yPercent": 46,
+      "yaw": 0.2,
+      "pitch": 0.05
+    },
+    {
+      "id": "cdmx-zocalo",
+      "title": "Plaza de la Constitución (Zócalo)",
+      "shortText": "Corazón cívico e histórico rodeado por la Catedral Metropolitana y el Palacio Nacional.",
+      "detailText": "Situado a pocos metros de los vestigios del Templo Mayor mexica, el Zócalo ha sido durante siglos el centro ceremonial, político y festivo de la capital.",
+      "source": "Visit Mexico — Centro Histórico de la Ciudad de México",
+      "xPercent": 74,
+      "yPercent": 58,
+      "yaw": -1.1,
+      "pitch": 0.0
+    }
+  ],
   "narration": {
-    "status": "PENDIENTE",
-    "transcript": null,
-    "voiceOrigin": "PENDIENTE"
+    "status": "VERIFICADO",
+    "transcript": "Bienvenido a la Ciudad de México. Fundada sobre la antigua México-Tenochtitlán, esta metrópoli reúne capas de historia prehispánica, arquitectura virreinal y expresión artística moderna. Desde el Palacio de Bellas Artes hasta la Plaza de la Constitución, cada calle revela el pulso cultural del país.",
+    "voiceOrigin": "SINTETICA"
+  },
+  "trivia": {
+    "id": "trivia-cdmx",
+    "question": "¿Sobre qué antigua capital prehispánica se asienta el Centro Histórico de la Ciudad de México?",
+    "options": [
+      {
+        "id": "a",
+        "text": "México-Tenochtitlán"
+      },
+      {
+        "id": "b",
+        "text": "Palenque"
+      },
+      {
+        "id": "c",
+        "text": "Monte Albán"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "El Centro Histórico se edificó directamente sobre el núcleo ceremonial de México-Tenochtitlán, antigua capital mexica.",
+    "source": "Visit Mexico / UNESCO"
   },
   "mediaPlan": [
     {
-      "resourceId": "mx-cdmx-fotos",
+      "resourceId": "me-ciu-foto-02",
       "kind": "foto",
-      "label": "Fotografías reales de Ciudad de México (Centro Histórico / Bellas Artes / Zócalo)",
+      "label": "Palacio de Bellas Artes, Ciudad de México, México, 2015-07-18, DD 10",
       "priority": "OBLIGATORIO",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "verificationStatus": "VERIFICADO",
+      "published": true
     },
     {
-      "resourceId": "mx-cdmx-pano",
+      "resourceId": "me-ciu-foto-03",
+      "kind": "foto",
+      "label": "Palaco de Bellas Artes, Mexico City, from across Eje Central Lazaro Cardenas in evening",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "VERIFICADO",
+      "published": true
+    },
+    {
+      "resourceId": "pano-ciudad-de-mexico-360",
       "kind": "panorama-360",
-      "label": "Panorámica 360° auténtica de Ciudad de México",
-      "priority": "DESEABLE",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
-    },
-    {
-      "resourceId": "mx-cdmx-ambiente",
-      "kind": "audio-ambiente",
-      "label": "Ambiente sonoro urbano de Ciudad de México",
-      "priority": "DESEABLE",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "label": "Panorama esférico de la Plaza de la Constitución de la Ciudad de México",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "VERIFICADO",
+      "published": true,
+      "verifiedAs360": true
     }
   ],
-  "hotspotsStatus": "PENDIENTE",
-  "factsStatus": "PENDIENTE",
-  "triviaStatus": "PENDIENTE",
   "stamp": {
     "id": "sello-ciudad-de-mexico",
     "label": "Sello Ciudad de México",
-    "status": "PENDIENTE"
+    "status": "DISPONIBLE"
   },
   "navigation": {
     "prevSlug": null,
     "nextSlug": "teotihuacan"
   },
-  "contentStatus": "ESTRUCTURA_INICIAL"
+  "contentStatus": "VERIFICADO"
 }

@@ -6,56 +6,156 @@
   "order": 4,
   "name": "Ollantaytambo",
   "shortLabel": "Ollantaytambo",
+  "tagline": "Fortaleza megalítica y pueblo inca viviente: una obra maestra de ingeniería territorial.",
   "optionalExtension": false,
-  "summary": "Conjunto arqueológico y pueblo inca viviente, ejemplo de planificación territorial andina.",
-  "coordinates": {
-    "status": "PENDIENTE",
-    "lat": null,
-    "lon": null,
-    "sourceNote": "Coordenadas pendientes de verificación documental en Fase 4."
+  "summary": "Conjunto arqueológico con monumentales terrazas, canales de agua en funcionamiento y estación clave hacia Machu Picchu.",
+  "atmosphere": "mist",
+  "ambientProfile": "wind",
+  "mapPos": {
+    "x": 74,
+    "y": 40
   },
+  "coordinates": {
+    "status": "VERIFICADO",
+    "lat": -13.258,
+    "lon": -72.263,
+    "sourceNote": "Ollantaytambo, Cusco (Perú Travel)."
+  },
+  "hero": {
+    "resourceId": "pe-oll-foto-01",
+    "src": "/media/peru/ollantaytambo/hero.jpg",
+    "alt": "Fotografía real de Ollantaytambo",
+    "caption": "Peru-104 - Ollantaytambo (2218173724)",
+    "credit": "Dennis G. Jarvis",
+    "license": "CC BY-SA 2.0"
+  },
+  "gallery": [
+    {
+      "resourceId": "pe-oll-foto-01",
+      "src": "/media/peru/ollantaytambo/hero.jpg",
+      "alt": "Fotografía real de Ollantaytambo — vista 1",
+      "caption": "Peru-104 - Ollantaytambo (2218173724)",
+      "credit": "Dennis G. Jarvis",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "resourceId": "pe-oll-foto-02",
+      "src": "/media/peru/ollantaytambo/gallery-1.jpg",
+      "alt": "Fotografía real de Ollantaytambo — vista 2",
+      "caption": "Peru-114 - Ruins Everywhere (2217381037)",
+      "credit": "Dennis G. Jarvis",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "resourceId": "pe-oll-foto-03",
+      "src": "/media/peru/ollantaytambo/gallery-2.jpg",
+      "alt": "Fotografía real de Ollantaytambo — vista 3",
+      "caption": "Ollantaytambo, Temple Hill (Fortress)",
+      "credit": "Steve FUNG",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "panorama": null,
+  "model3d": {
+    "resourceId": "skf-ollantaytambo-site",
+    "kind": "sketchfab",
+    "uid": "4ee80525dda842e88a8315c660bee1f3",
+    "title": "Conjunto Arqueológico de Ollantaytambo",
+    "author": "Dr Carlos Bartesaghi Koc",
+    "license": "CC BY-NC-SA",
+    "viewerUrl": "https://sketchfab.com/3d-models/none-4ee80525dda842e88a8315c660bee1f3",
+    "posterSrc": "/media/peru/ollantaytambo/hero.jpg",
+    "isScaleModel": false,
+    "note": "Modelo fotogramétrico del conjunto de terrazas y sector ceremonial."
+  },
+  "hotspots": [
+    {
+      "id": "oll-terrazas",
+      "title": "Terrazas y Templo del Sol",
+      "shortText": "Seis monolitos gigantescos ensamblados en la cumbre del cerro ceremonial.",
+      "detailText": "Las piedras fueron transportadas desde canteras ubicadas al otro lado del río Urubamba. Puedes inspeccionar el conjunto en el visor 3D de esta estación.",
+      "source": "Perú Travel — Ollantaytambo",
+      "xPercent": 50,
+      "yPercent": 42
+    },
+    {
+      "id": "oll-ingenieria",
+      "title": "Planificación Urbana e Hidráulica",
+      "shortText": "Calles estrechas, kanchas residenciales y canales de agua aún activos.",
+      "detailText": "Así como los incas diseñaban sistemas de organización urbana y logística, hoy los sistemas de información turísticos coordinan trenes, cupos y horarios hacia Machu Picchu.",
+      "source": "Estudio académico Rutas de América Latina / Perú Travel",
+      "xPercent": 28,
+      "yPercent": 62
+    }
+  ],
   "narration": {
-    "status": "PENDIENTE",
-    "transcript": null,
-    "voiceOrigin": "PENDIENTE"
+    "status": "VERIFICADO",
+    "transcript": "Ollantaytambo conserva el trazado urbano inca original habitado de forma continua. Sus terrazas monumentales, bloques megalíticos tallados en pórfido rosa y canales de agua demuestran cómo los incas diseñaban sistemas precisos para organizar sus ciudades.",
+    "voiceOrigin": "SINTETICA"
+  },
+  "trivia": {
+    "id": "trivia-ollantaytambo",
+    "question": "¿Por qué es reconocido el trazado urbano de Ollantaytambo?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Por conservar su planificación inca original con canales y terrazas"
+      },
+      {
+        "id": "b",
+        "text": "Por estar ubicado en la costa del Caribe"
+      },
+      {
+        "id": "c",
+        "text": "Por ser una ciudad construida en el siglo XXI"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Ollantaytambo es considerado uno de los ejemplos mejor preservados de planificación urbana inca habitada.",
+    "source": "Perú Travel"
   },
   "mediaPlan": [
     {
-      "resourceId": "pe-oll-fotos",
+      "resourceId": "pe-oll-foto-01",
       "kind": "foto",
-      "label": "Fotografías reales de Ollantaytambo",
+      "label": "Peru-104 - Ollantaytambo (2218173724)",
       "priority": "OBLIGATORIO",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "verificationStatus": "VERIFICADO",
+      "published": true
     },
     {
-      "resourceId": "pe-oll-pano",
-      "kind": "panorama-360",
-      "label": "Panorámica 360° auténtica de Ollantaytambo",
-      "priority": "DESEABLE",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "resourceId": "pe-oll-foto-02",
+      "kind": "foto",
+      "label": "Peru-114 - Ruins Everywhere (2217381037)",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "VERIFICADO",
+      "published": true
     },
     {
-      "resourceId": "pe-oll-modelo",
+      "resourceId": "pe-oll-foto-03",
+      "kind": "foto",
+      "label": "Ollantaytambo, Temple Hill (Fortress)",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "VERIFICADO",
+      "published": true
+    },
+    {
+      "resourceId": "skf-ollantaytambo-site",
       "kind": "modelo-sketchfab",
-      "label": "Modelo 3D patrimonial prioritario de Ollantaytambo (sujeto a licencia verificada)",
+      "label": "Conjunto Arqueológico de Ollantaytambo",
       "priority": "DESEABLE",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "verificationStatus": "VERIFICADO",
+      "published": true
     }
   ],
-  "hotspotsStatus": "PENDIENTE",
-  "factsStatus": "PENDIENTE",
-  "triviaStatus": "PENDIENTE",
   "stamp": {
     "id": "sello-ollantaytambo",
     "label": "Sello Ollantaytambo",
-    "status": "PENDIENTE"
+    "status": "DISPONIBLE"
   },
   "navigation": {
     "prevSlug": "valle-sagrado",
     "nextSlug": "machu-picchu"
   },
-  "contentStatus": "ESTRUCTURA_INICIAL"
+  "contentStatus": "VERIFICADO"
 }

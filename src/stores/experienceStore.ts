@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { audioService } from '@/experience/audioService';
 
 export type GraphicsQuality = 'bajo' | 'medio' | 'alto';
 
@@ -9,6 +10,9 @@ export interface ExperiencePreferencesState {
   quality: GraphicsQuality;
   introSkipped: boolean;
   visitedRooms: string[];
+  visitedStations: string[];
+  completedStations: string[];
+  awardedStamps: string[];
   setReducedMotion: (value: boolean) => void;
   toggleReducedMotion: () => void;
   setMuted: (value: boolean) => void;
@@ -17,10 +21,12 @@ export interface ExperiencePreferencesState {
   setQuality: (quality: GraphicsQuality) => void;
   setIntroSkipped: (value: boolean) => void;
   markRoomVisited: (roomId: string) => void;
+  markStationVisited: (slug: string) => void;
+  markStationCompleted: (slug: string, stampId: string) => void;
   hydrateFromEnvironment: () => void;
 }
 
-const STORAGE_KEY = 'rutas_latam_prefs_v1';
+const STORAGE_KEY = 'rutas_latam_prefs_v2';
 
 interface PersistedPrefs {
   reducedMotion?: boolean;
@@ -28,12 +34,25 @@ interface PersistedPrefs {
   volume?: number;
   quality?: GraphicsQuality;
   introSkipped?: boolean;
+  visitedStations?: string[];
+  completedStations?: string[];
+  awardedStamps?: string[];
 }
 
-function savePrefs(prefs: PersistedPrefs): void {
+function savePrefs(state: ExperiencePreferencesState): void {
   if (typeof window === 'undefined') return;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+    const payload: PersistedPrefs = {
+      reducedMotion: state.reducedMotion,
+      muted: state.muted,
+      volume: state.volume,
+      quality: state.quality,
+      introSkipped: state.introSkipped,
+      visitedStations: state.visitedStations,
+      completedStations: state.completedStations,
+      awardedStamps: state.awardedStamps,
+    };
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
   } catch {
     // Almacenamiento local no disponible en modo privado estricto
   }
@@ -52,18 +71,14 @@ export const useExperienceStore = create<ExperiencePreferencesState>(
     quality: 'medio',
     introSkipped: false,
     visitedRooms: ['terminal'],
+    visitedStations: [],
+    completedStations: [],
+    awardedStamps: [],
 
     setReducedMotion: (value) => {
       applyReducedMotionAttr(value);
       set({ reducedMotion: value });
-      const s = get();
-      savePrefs({
-        reducedMotion: value,
-        muted: s.muted,
-        volume: s.volume,
-        quality: s.quality,
-        introSkipped: s.introSkipped,
-      });
+      savePrefs(get());
     },
 
     toggleReducedMotion: () => {
@@ -72,14 +87,8 @@ export const useExperienceStore = create<ExperiencePreferencesState>(
 
     setMuted: (value) => {
       set({ muted: value });
-      const s = get();
-      savePrefs({
-        reducedMotion: s.reducedMotion,
-        muted: value,
-        volume: s.volume,
-        quality: s.quality,
-        introSkipped: s.introSkipped,
-      });
+      audioService.setMutedAndVolume(value, get().volume);
+      savePrefs(get());
     },
 
     toggleMuted: () => {
@@ -88,39 +97,20 @@ export const useExperienceStore = create<ExperiencePreferencesState>(
 
     setVolume: (value) => {
       const clamped = Math.max(0, Math.min(1, value));
-      set({ volume: clamped, muted: clamped === 0 ? true : get().muted });
-      const s = get();
-      savePrefs({
-        reducedMotion: s.reducedMotion,
-        muted: s.muted,
-        volume: clamped,
-        quality: s.quality,
-        introSkipped: s.introSkipped,
-      });
+      const nextMuted = clamped === 0 ? true : get().muted;
+      set({ volume: clamped, muted: nextMuted });
+      audioService.setMutedAndVolume(nextMuted, clamped);
+      savePrefs(get());
     },
 
     setQuality: (quality) => {
       set({ quality });
-      const s = get();
-      savePrefs({
-        reducedMotion: s.reducedMotion,
-        muted: s.muted,
-        volume: s.volume,
-        quality,
-        introSkipped: s.introSkipped,
-      });
+      savePrefs(get());
     },
 
     setIntroSkipped: (value) => {
       set({ introSkipped: value });
-      const s = get();
-      savePrefs({
-        reducedMotion: s.reducedMotion,
-        muted: s.muted,
-        volume: s.volume,
-        quality: s.quality,
-        introSkipped: value,
-      });
+      savePrefs(get());
     },
 
     markRoomVisited: (roomId) => {
@@ -128,6 +118,33 @@ export const useExperienceStore = create<ExperiencePreferencesState>(
       if (!current.includes(roomId)) {
         set({ visitedRooms: [...current, roomId] });
       }
+    },
+
+    markStationVisited: (slug) => {
+      const current = get().visitedStations;
+      if (!current.includes(slug)) {
+        set({ visitedStations: [...current, slug] });
+        savePrefs(get());
+      }
+    },
+
+    markStationCompleted: (slug, stampId) => {
+      const s = get();
+      const nextVisited = s.visitedStations.includes(slug)
+        ? s.visitedStations
+        : [...s.visitedStations, slug];
+      const nextCompleted = s.completedStations.includes(slug)
+        ? s.completedStations
+        : [...s.completedStations, slug];
+      const nextStamps = s.awardedStamps.includes(stampId)
+        ? s.awardedStamps
+        : [...s.awardedStamps, stampId];
+      set({
+        visitedStations: nextVisited,
+        completedStations: nextCompleted,
+        awardedStamps: nextStamps,
+      });
+      savePrefs(get());
     },
 
     hydrateFromEnvironment: () => {
@@ -147,13 +164,19 @@ export const useExperienceStore = create<ExperiencePreferencesState>(
       }
 
       const reducedMotion = parsed.reducedMotion ?? osReduced;
+      const muted = parsed.muted ?? true;
+      const volume = typeof parsed.volume === 'number' ? parsed.volume : 0.7;
       applyReducedMotionAttr(reducedMotion);
+      audioService.setMutedAndVolume(muted, volume);
       set({
         reducedMotion,
-        muted: parsed.muted ?? true,
-        volume: typeof parsed.volume === 'number' ? parsed.volume : 0.7,
+        muted,
+        volume,
         quality: parsed.quality ?? 'medio',
         introSkipped: parsed.introSkipped ?? false,
+        visitedStations: parsed.visitedStations ?? [],
+        completedStations: parsed.completedStations ?? [],
+        awardedStamps: parsed.awardedStamps ?? [],
       });
     },
   }),

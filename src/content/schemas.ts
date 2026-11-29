@@ -22,6 +22,15 @@ export const VerificationStatusSchema = z.enum([
 ]);
 export type VerificationStatus = z.infer<typeof VerificationStatusSchema>;
 
+export const AmbientProfileSchema = z.enum([
+  'urban',
+  'wind',
+  'waves',
+  'nature',
+  'andean',
+]);
+export type AmbientProfile = z.infer<typeof AmbientProfileSchema>;
+
 export const ResourceSlotSchema = z
   .object({
     resourceId: z.string().min(1),
@@ -64,8 +73,75 @@ export const ResourceSlotSchema = z
       });
     }
   });
-
 export type ResourceSlot = z.infer<typeof ResourceSlotSchema>;
+
+export const VerifiedPhotoSchema = z.object({
+  resourceId: z.string().min(1),
+  src: z.string().min(1),
+  alt: z.string().min(1),
+  caption: z.string().min(1),
+  credit: z.string().min(1),
+  license: z.string().min(1),
+});
+export type VerifiedPhoto = z.infer<typeof VerifiedPhotoSchema>;
+
+export const VerifiedPanoramaSchema = z.object({
+  resourceId: z.string().min(1),
+  src: z.string().min(1),
+  title: z.string().min(1),
+  credit: z.string().min(1),
+  license: z.string().min(1),
+  verifiedAs360: z.literal(true),
+  defaultYaw: z.number().default(0),
+  defaultPitch: z.number().default(0),
+});
+export type VerifiedPanorama = z.infer<typeof VerifiedPanoramaSchema>;
+
+export const VerifiedModel3DSchema = z.object({
+  resourceId: z.string().min(1),
+  kind: z.enum(['sketchfab', 'glb']),
+  uid: z.string().min(1),
+  title: z.string().min(1),
+  author: z.string().min(1),
+  license: z.string().min(1),
+  viewerUrl: z.url(),
+  posterSrc: z.string().min(1),
+  isScaleModel: z.boolean().default(false),
+  note: z.string().optional(),
+});
+export type VerifiedModel3D = z.infer<typeof VerifiedModel3DSchema>;
+
+export const HotspotSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  shortText: z.string().min(1),
+  detailText: z.string().min(1),
+  source: z.string().min(1),
+  /** Posición porcentual (0–100) sobre el escenario cinematográfico */
+  xPercent: z.number().min(8).max(92),
+  yPercent: z.number().min(14).max(82),
+  /** Coordenadas esféricas opcionales (radianes) para Photo Sphere Viewer */
+  yaw: z.number().optional(),
+  pitch: z.number().optional(),
+});
+export type StationHotspot = z.infer<typeof HotspotSchema>;
+
+export const TriviaSchema = z.object({
+  id: z.string().min(1),
+  question: z.string().min(1),
+  options: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        text: z.string().min(1),
+      }),
+    )
+    .min(2),
+  correctOptionId: z.string().min(1),
+  explanation: z.string().min(1),
+  source: z.string().min(1),
+});
+export type StationTrivia = z.infer<typeof TriviaSchema>;
 
 export const CoordinatesSchema = z.object({
   status: z.enum(['PENDIENTE', 'VERIFICADO']),
@@ -102,19 +178,29 @@ export const StationSchema = z.object({
   order: z.number().int().min(1).max(5),
   name: z.string().min(1),
   shortLabel: z.string().min(1),
+  tagline: z.string().min(1),
   optionalExtension: z.boolean(),
   optionalNote: z.string().optional(),
   summary: z.string().min(1),
+  atmosphere: z.enum(['none', 'mist', 'golden', 'coastal']).default('none'),
+  ambientProfile: AmbientProfileSchema,
+  mapPos: z.object({
+    x: z.number().min(5).max(95),
+    y: z.number().min(10).max(90),
+  }),
   coordinates: CoordinatesSchema,
+  hero: VerifiedPhotoSchema,
+  gallery: z.array(VerifiedPhotoSchema).min(1),
+  panorama: VerifiedPanoramaSchema.nullable().default(null),
+  model3d: VerifiedModel3DSchema.nullable().default(null),
+  hotspots: z.array(HotspotSchema).min(1),
   narration: z.object({
     status: z.enum(['PENDIENTE', 'BORRADOR', 'VERIFICADO']),
-    transcript: z.string().nullable(),
+    transcript: z.string().min(1),
     voiceOrigin: z.enum(['PENDIENTE', 'EQUIPO', 'SINTETICA']),
   }),
+  trivia: TriviaSchema,
   mediaPlan: z.array(ResourceSlotSchema).min(1),
-  hotspotsStatus: z.enum(['PENDIENTE', 'VERIFICADO']),
-  factsStatus: z.enum(['PENDIENTE', 'VERIFICADO']),
-  triviaStatus: z.enum(['PENDIENTE', 'VERIFICADO']),
   stamp: z.object({
     id: z.string().min(1),
     label: z.string().min(1),

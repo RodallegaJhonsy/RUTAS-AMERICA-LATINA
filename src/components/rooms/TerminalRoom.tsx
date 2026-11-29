@@ -53,13 +53,18 @@ export default function TerminalRoom({
       if (flyingTo) return;
       setAutoRotate(false);
       setFlyingTo(id);
-      const fadeDelay = reducedMotion ? 80 : 1250;
+      const fadeDelay = reducedMotion ? 80 : 1050;
       window.setTimeout(() => {
         setFadingOut(true);
       }, fadeDelay);
     },
     [flyingTo, reducedMotion],
   );
+
+  const handleSkipTransition = useCallback(() => {
+    if (!flyingTo) return;
+    onNavigate(`/sala/${flyingTo}`);
+  }, [flyingTo, onNavigate]);
 
   const handleFlightComplete = useCallback(
     (id: 'mexico' | 'peru') => {
@@ -190,13 +195,38 @@ export default function TerminalRoom({
         </div>
       </div>
 
-      {/* Velo cinematográfico de transición al completar el acercamiento */}
+      {/* Velo cinematográfico aéreo de transición con nombre del destino y opción de omitir */}
       <div
-        aria-hidden="true"
-        className={`pointer-events-none fixed inset-0 z-40 bg-[#02060D] transition-opacity duration-500 ${
-          fadingOut ? 'opacity-100' : 'opacity-0'
+        aria-live="polite"
+        className={`fixed inset-0 z-40 flex flex-col items-center justify-center gap-4 bg-[radial-gradient(ellipse_at_center,rgba(20,44,68,0.88)_0%,rgba(2,6,13,0.98)_70%)] transition-opacity duration-500 ${
+          fadingOut
+            ? 'pointer-events-auto opacity-100'
+            : 'pointer-events-none opacity-0'
         }`}
-      />
+      >
+        {flyingTo && (
+          <>
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#D9B77D]">
+              {flyingTo === 'mexico'
+                ? 'Entre culturas y tradiciones'
+                : 'Un viaje hacia la historia de los Incas'}
+            </p>
+            <p className="font-display text-3xl tracking-[0.12em] uppercase text-[#F5F0E6] sm:text-5xl">
+              {flyingTo === 'mexico' ? 'México Mágico' : 'Perú Ancestral'}
+            </p>
+          </>
+        )}
+      </div>
+
+      {flyingTo && (
+        <button
+          type="button"
+          onClick={handleSkipTransition}
+          className="fixed bottom-6 right-6 z-50 rounded-full border border-[#F5F0E6]/35 bg-[#050E17]/80 px-4 py-1.5 text-[11px] uppercase tracking-[0.16em] text-[#F5F0E6] backdrop-blur-md hover:border-[#D9B77D] hover:text-[#D9B77D] cursor-pointer"
+        >
+          Omitir transición
+        </button>
+      )}
     </div>
   );
 }

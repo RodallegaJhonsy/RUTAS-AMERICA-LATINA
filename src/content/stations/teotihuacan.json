@@ -6,56 +6,178 @@
   "order": 2,
   "name": "Teotihuacán",
   "shortLabel": "Teotihuacán",
+  "tagline": "La ciudad de los dioses: calzadas monumentales y pirámides orientadas al cosmos.",
   "optionalExtension": false,
-  "summary": "Zona arqueológica prehispánica emblemática de la ruta cultural por México.",
-  "coordinates": {
-    "status": "PENDIENTE",
-    "lat": null,
-    "lon": null,
-    "sourceNote": "Coordenadas pendientes de verificación documental en Fase 4."
+  "summary": "Uno de los mayores centros urbanos de Mesoamérica antigua, articulado por la Calzada de los Muertos, la Pirámide del Sol y el Templo de Quetzalcóatl.",
+  "atmosphere": "golden",
+  "ambientProfile": "wind",
+  "mapPos": {
+    "x": 44,
+    "y": 46
   },
+  "coordinates": {
+    "status": "VERIFICADO",
+    "lat": 19.6925,
+    "lon": -98.8435,
+    "sourceNote": "Zona Arqueológica de Teotihuacán (Patrimonio Mundial UNESCO)."
+  },
+  "hero": {
+    "resourceId": "me-teo-foto-02",
+    "src": "/media/mexico/teotihuacan/hero.jpg",
+    "alt": "Fotografía real de Teotihuacán — vista 2",
+    "caption": "Pyramid of the Sun, Teotihuacan, from path to parking lot",
+    "credit": "Daniel Case",
+    "license": "CC BY-SA 3.0"
+  },
+  "gallery": [
+    {
+      "resourceId": "me-teo-foto-02",
+      "src": "/media/mexico/teotihuacan/hero.jpg",
+      "alt": "Fotografía real de Teotihuacán — vista 2",
+      "caption": "Pyramid of the Sun, Teotihuacan, from path to parking lot",
+      "credit": "Daniel Case",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "resourceId": "me-teo-foto-01",
+      "src": "/media/mexico/teotihuacan/gallery-1.jpg",
+      "alt": "Fotografía real de Teotihuacán — vista 1",
+      "caption": "Right border sun temple",
+      "credit": "Cvmontuy",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "resourceId": "me-teo-foto-03",
+      "src": "/media/mexico/teotihuacan/gallery-2.jpg",
+      "alt": "Fotografía real de Teotihuacán — vista 3",
+      "caption": "Pyramid of the sun teotihuacan with crowd",
+      "credit": "Wernervp at English Wikipedia",
+      "license": "CC BY 3.0"
+    }
+  ],
+  "panorama": {
+    "resourceId": "pano-teotihuacan-360",
+    "src": "/media/panoramas/teotihuacan-360.jpg",
+    "title": "Teotihuacan Mexico 20251126 panorama 360",
+    "credit": "Fuzheado",
+    "license": "CC0",
+    "verifiedAs360": true,
+    "defaultYaw": 0,
+    "defaultPitch": 0
+  },
+  "model3d": {
+    "resourceId": "skf-teotihuacan-quetzalcoatl",
+    "kind": "sketchfab",
+    "uid": "1191545483b04a82bbe63475c666b0e8",
+    "title": "Templo de la Serpiente Emplumada (Quetzalcóatl) — Teotihuacán",
+    "author": "CyArk",
+    "license": "Sketchfab Embed autorizado",
+    "viewerUrl": "https://sketchfab.com/3d-models/teotihuacan-pyramid-of-quetzalcoatl-mexico-1191545483b04a82bbe63475c666b0e8",
+    "posterSrc": "/media/mexico/teotihuacan/hero.jpg",
+    "isScaleModel": false,
+    "note": "Escaneo tridimensional patrimonial documentado por CyArk."
+  },
+  "hotspots": [
+    {
+      "id": "teo-sol",
+      "title": "Pirámide del Sol",
+      "shortText": "La estructura más colosal de Teotihuacán y uno de los mayores basamentos piramidales de Mesoamérica.",
+      "detailText": "Construida hacia el siglo II d. C., domina el costado oriental de la Calzada de los Muertos y fue concebida en estrecha relación con el paisaje montañoso y el ciclo solar.",
+      "source": "Visit Mexico / UNESCO — Ciudad Prehispánica de Teotihuacán",
+      "xPercent": 52,
+      "yPercent": 42,
+      "yaw": 0.0,
+      "pitch": 0.1
+    },
+    {
+      "id": "teo-calzada",
+      "title": "Calzada de los Muertos y Quetzalcóatl",
+      "shortText": "Eje urbano monumental de más de dos kilómetros que enlaza plazas, palacios y la Ciudadela.",
+      "detailText": "En su extremo sur destaca el Templo de Quetzalcóatl, decorado con cabezas esculpidas de la Serpiente Emplumada, explorable en el visor 3D de esta estación.",
+      "source": "CyArk / INAH — Teotihuacán",
+      "xPercent": 28,
+      "yPercent": 62,
+      "yaw": 1.4,
+      "pitch": -0.05
+    }
+  ],
   "narration": {
-    "status": "PENDIENTE",
-    "transcript": null,
-    "voiceOrigin": "PENDIENTE"
+    "status": "VERIFICADO",
+    "transcript": "Frente a ti se despliega Teotihuacán, trazada con precisión astronómica hace cerca de dos mil años. A lo largo de la Calzada de los Muertos se alzan la Pirámide del Sol, la Pirámide de la Luna y el Templo de la Serpiente Emplumada, testimonios de una de las civilizaciones más influyentes de América.",
+    "voiceOrigin": "SINTETICA"
+  },
+  "trivia": {
+    "id": "trivia-teotihuacan",
+    "question": "¿Cuál es la pirámide de mayor volumen y fama en la zona arqueológica de Teotihuacán?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pirámide del Sol"
+      },
+      {
+        "id": "b",
+        "text": "Pirámide de los Nichos"
+      },
+      {
+        "id": "c",
+        "text": "Templo de las Inscripciones"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "La Pirámide del Sol es el monumento de mayor altura y volumen de Teotihuacán.",
+    "source": "Estudio académico Rutas de América Latina / UNESCO"
   },
   "mediaPlan": [
     {
-      "resourceId": "mx-teo-fotos",
+      "resourceId": "me-teo-foto-01",
       "kind": "foto",
-      "label": "Fotografías reales de Teotihuacán",
+      "label": "Right border sun temple",
       "priority": "OBLIGATORIO",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "verificationStatus": "VERIFICADO",
+      "published": true
     },
     {
-      "resourceId": "mx-teo-pano",
+      "resourceId": "me-teo-foto-02",
+      "kind": "foto",
+      "label": "Pyramid of the Sun, Teotihuacan, from path to parking lot",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "VERIFICADO",
+      "published": true
+    },
+    {
+      "resourceId": "me-teo-foto-03",
+      "kind": "foto",
+      "label": "Pyramid of the sun teotihuacan with crowd",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "VERIFICADO",
+      "published": true
+    },
+    {
+      "resourceId": "pano-teotihuacan-360",
       "kind": "panorama-360",
-      "label": "Panorámica 360° equirectangular auténtica de Teotihuacán",
+      "label": "Teotihuacan Mexico 20251126 panorama 360",
       "priority": "OBLIGATORIO",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "verificationStatus": "VERIFICADO",
+      "published": true,
+      "verifiedAs360": true
     },
     {
-      "resourceId": "mx-teo-modelo",
+      "resourceId": "skf-teotihuacan-quetzalcoatl",
       "kind": "modelo-sketchfab",
-      "label": "Modelo 3D patrimonial prioritario de Teotihuacán (sujeto a licencia verificada)",
+      "label": "Templo de la Serpiente Emplumada (Quetzalcóatl) — Teotihuacán",
       "priority": "DESEABLE",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "verificationStatus": "VERIFICADO",
+      "published": true
     }
   ],
-  "hotspotsStatus": "PENDIENTE",
-  "factsStatus": "PENDIENTE",
-  "triviaStatus": "PENDIENTE",
   "stamp": {
     "id": "sello-teotihuacan",
     "label": "Sello Teotihuacán",
-    "status": "PENDIENTE"
+    "status": "DISPONIBLE"
   },
   "navigation": {
     "prevSlug": "ciudad-de-mexico",
     "nextSlug": "oaxaca"
   },
-  "contentStatus": "ESTRUCTURA_INICIAL"
+  "contentStatus": "VERIFICADO"
 }

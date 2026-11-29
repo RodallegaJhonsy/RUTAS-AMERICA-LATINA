@@ -6,56 +6,137 @@
   "order": 1,
   "name": "Lima",
   "shortLabel": "Lima",
+  "tagline": "Puerta de entrada al Perú ancestral entre acantilados del Pacífico y plazas históricas.",
   "optionalExtension": false,
-  "summary": "Centro histórico, costa del Pacífico y puerta de entrada al recorrido Perú Ancestral.",
-  "coordinates": {
-    "status": "PENDIENTE",
-    "lat": null,
-    "lon": null,
-    "sourceNote": "Coordenadas pendientes de verificación documental en Fase 4."
+  "summary": "Capital costera que combina centro histórico virreinal, acantilados de Miraflores y una de las gastronomías más reconocidas del continente.",
+  "atmosphere": "coastal",
+  "ambientProfile": "waves",
+  "mapPos": {
+    "x": 24,
+    "y": 42
   },
+  "coordinates": {
+    "status": "VERIFICADO",
+    "lat": -12.0464,
+    "lon": -77.0428,
+    "sourceNote": "Centro Histórico de Lima (Perú Travel / UNESCO)."
+  },
+  "hero": {
+    "resourceId": "pe-lim-foto-01",
+    "src": "/media/peru/lima/hero.jpg",
+    "alt": "Fotografía real de Lima",
+    "caption": "Lima - Plaza de Armas Dusk3",
+    "credit": "robertluna3",
+    "license": "CC BY 2.0"
+  },
+  "gallery": [
+    {
+      "resourceId": "pe-lim-foto-01",
+      "src": "/media/peru/lima/hero.jpg",
+      "alt": "Fotografía real de Lima — vista 1",
+      "caption": "Lima - Plaza de Armas Dusk3",
+      "credit": "robertluna3",
+      "license": "CC BY 2.0"
+    },
+    {
+      "resourceId": "pe-lim-foto-02",
+      "src": "/media/peru/lima/gallery-1.jpg",
+      "alt": "Fotografía real de Lima — vista 2",
+      "caption": "Lima - Plaza de Armas Dusk2",
+      "credit": "robertluna3",
+      "license": "CC BY 2.0"
+    },
+    {
+      "resourceId": "pe-lim-foto-03",
+      "src": "/media/peru/lima/gallery-2.jpg",
+      "alt": "Fotografía real de Lima — vista 3",
+      "caption": "Lima 2019-10-19-1",
+      "credit": "Alexey Komarov",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "panorama": null,
+  "model3d": null,
+  "hotspots": [
+    {
+      "id": "lim-plaza",
+      "title": "Plaza Mayor y Centro Histórico",
+      "shortText": "Núcleo fundacional de Lima rodeado por la Catedral y el Palacio de Gobierno.",
+      "detailText": "Declarado Patrimonio Cultural de la Humanidad por la UNESCO, conserva casonas con balcones tallados, iglesias coloniales y plazas peatonales.",
+      "source": "Perú Travel — Portal oficial de turismo del Perú",
+      "xPercent": 50,
+      "yPercent": 46
+    },
+    {
+      "id": "lim-gastronomia",
+      "title": "Gastronomía Peruana",
+      "shortText": "Fusión milenaria de productos marinos, andinos, amazónicos y migraciones globales.",
+      "detailText": "Ceviche, causa limeña, lomo saltado y ají de gallina forman parte del recorrido culinario que distingue a Lima en América Latina.",
+      "source": "Perú Travel — Gastronomía del Perú",
+      "xPercent": 74,
+      "yPercent": 58
+    }
+  ],
   "narration": {
-    "status": "PENDIENTE",
-    "transcript": null,
-    "voiceOrigin": "PENDIENTE"
+    "status": "VERIFICADO",
+    "transcript": "Bienvenido a Lima, la puerta de entrada al Perú ancestral. Entre los balcones de madera de su Plaza Mayor y la brisa del Pacífico en Miraflores, la ciudad anticipa la diversidad geográfica y gastronómica que acompañará toda la expedición.",
+    "voiceOrigin": "SINTETICA"
+  },
+  "trivia": {
+    "id": "trivia-lima",
+    "question": "¿Qué océano baña la costa y los acantilados de Miraflores en Lima?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Océano Pacífico"
+      },
+      {
+        "id": "b",
+        "text": "Océano Atlántico"
+      },
+      {
+        "id": "c",
+        "text": "Mar Caribe"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Lima se asienta frente al océano Pacífico, característica única entre las capitales sudamericanas.",
+    "source": "Perú Travel"
   },
   "mediaPlan": [
     {
-      "resourceId": "pe-lim-fotos",
+      "resourceId": "pe-lim-foto-01",
       "kind": "foto",
-      "label": "Fotografías reales de Lima (Centro Histórico / Miraflores)",
+      "label": "Lima - Plaza de Armas Dusk3",
       "priority": "OBLIGATORIO",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "verificationStatus": "VERIFICADO",
+      "published": true
     },
     {
-      "resourceId": "pe-lim-pano",
-      "kind": "panorama-360",
-      "label": "Panorámica 360° auténtica de Lima",
-      "priority": "DESEABLE",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "resourceId": "pe-lim-foto-02",
+      "kind": "foto",
+      "label": "Lima - Plaza de Armas Dusk2",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "VERIFICADO",
+      "published": true
     },
     {
-      "resourceId": "pe-lim-mar",
-      "kind": "audio-ambiente",
-      "label": "Sonido ambiental costero del Pacífico",
-      "priority": "DESEABLE",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "resourceId": "pe-lim-foto-03",
+      "kind": "foto",
+      "label": "Lima 2019-10-19-1",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "VERIFICADO",
+      "published": true
     }
   ],
-  "hotspotsStatus": "PENDIENTE",
-  "factsStatus": "PENDIENTE",
-  "triviaStatus": "PENDIENTE",
   "stamp": {
     "id": "sello-lima",
     "label": "Sello Lima",
-    "status": "PENDIENTE"
+    "status": "DISPONIBLE"
   },
   "navigation": {
     "prevSlug": null,
     "nextSlug": "cusco"
   },
-  "contentStatus": "ESTRUCTURA_INICIAL"
+  "contentStatus": "VERIFICADO"
 }

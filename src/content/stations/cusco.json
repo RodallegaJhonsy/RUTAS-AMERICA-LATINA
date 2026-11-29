@@ -6,48 +6,178 @@
   "order": 2,
   "name": "Cusco",
   "shortLabel": "Cusco",
+  "tagline": "Antigua capital del Imperio inca: muros de piedra milenaria y cultura viva en los Andes.",
   "optionalExtension": false,
-  "summary": "Capital histórica del Tahuantinsuyo, arquitectura inca y cultura viva andina.",
-  "coordinates": {
-    "status": "PENDIENTE",
-    "lat": null,
-    "lon": null,
-    "sourceNote": "Coordenadas pendientes de verificación documental en Fase 4."
+  "summary": "Ciudad histórica a más de 3 300 metros de altitud donde la arquitectura inca y colonial conviven alrededor de la Plaza de Armas y el Qorikancha.",
+  "atmosphere": "golden",
+  "ambientProfile": "andean",
+  "mapPos": {
+    "x": 46,
+    "y": 64
   },
+  "coordinates": {
+    "status": "VERIFICADO",
+    "lat": -13.5167,
+    "lon": -71.9787,
+    "sourceNote": "Ciudad del Cusco (Perú Travel / UNESCO)."
+  },
+  "hero": {
+    "resourceId": "pe-cus-foto-01",
+    "src": "/media/peru/cusco/hero.jpg",
+    "alt": "Fotografía real de Cusco",
+    "caption": "Plaza de Armas, Cusco, Perú, 2015-07-31, DD 52",
+    "credit": "Diego Delso",
+    "license": "CC BY-SA 4.0"
+  },
+  "gallery": [
+    {
+      "resourceId": "pe-cus-foto-01",
+      "src": "/media/peru/cusco/hero.jpg",
+      "alt": "Fotografía real de Cusco — vista 1",
+      "caption": "Plaza de Armas, Cusco, Perú, 2015-07-31, DD 52",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "resourceId": "pe-cus-foto-02",
+      "src": "/media/peru/cusco/gallery-1.jpg",
+      "alt": "Fotografía real de Cusco — vista 2",
+      "caption": "Iglesia de la Compañía de Jesús, Plaza de Armas, Cusco, Perú, 2015-07-31, DD 58",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "resourceId": "pe-cus-foto-03",
+      "src": "/media/peru/cusco/gallery-2.jpg",
+      "alt": "Fotografía real de Cusco — vista 3",
+      "caption": "Catedral, Plaza de Armas, Cusco, Perú, 2015-07-31, DD 73",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "panorama": {
+    "resourceId": "pano-cusco-360",
+    "src": "/media/panoramas/cusco-360.jpg",
+    "title": "Actual catedraĺ del Cusco, Plaza de armas",
+    "credit": "Johnattan Rupire",
+    "license": "CC BY-SA 4.0",
+    "verifiedAs360": true,
+    "defaultYaw": 0,
+    "defaultPitch": 0
+  },
+  "model3d": {
+    "resourceId": "skf-cusco-qorikancha",
+    "kind": "sketchfab",
+    "uid": "8168587e5f454700bf9937805a41cff8",
+    "title": "Maqueta del Qorikancha — Cusco",
+    "author": "Ministerio de Cultura Perú",
+    "license": "CC Attribution",
+    "viewerUrl": "https://sketchfab.com/3d-models/maqueta-qorikancha-8168587e5f454700bf9937805a41cff8",
+    "posterSrc": "/media/peru/cusco/hero.jpg",
+    "isScaleModel": true,
+    "note": "Maqueta patrimonial oficial (representación a escala del recinto inca)."
+  },
+  "hotspots": [
+    {
+      "id": "cus-plaza",
+      "title": "Plaza de Armas del Cusco",
+      "shortText": "Antiguo Huacaypata inca, hoy rodeado por la Catedral y la Iglesia de la Compañía.",
+      "detailText": "Durante el Imperio inca fue el escenario de ceremonias solares y celebraciones comunitarias; hoy sigue siendo el epicentro cultural de la ciudad.",
+      "source": "Perú Travel — Destino Cusco",
+      "xPercent": 48,
+      "yPercent": 46,
+      "yaw": 0.0,
+      "pitch": 0.05
+    },
+    {
+      "id": "cus-qorikancha",
+      "title": "Qorikancha (Templo del Sol)",
+      "shortText": "El recinto más sagrado del Imperio inca, explorable mediante su maqueta patrimonial 3D.",
+      "detailText": "Sus muros de piedra finamente pulida resistieron grandes terremotos y sirvieron de base al convento de Santo Domingo. En esta estación puedes explorar la maqueta oficial del Ministerio de Cultura del Perú.",
+      "source": "Ministerio de Cultura Perú / Perú Travel",
+      "xPercent": 72,
+      "yPercent": 58,
+      "yaw": 1.2,
+      "pitch": 0.0
+    }
+  ],
   "narration": {
-    "status": "PENDIENTE",
-    "transcript": null,
-    "voiceOrigin": "PENDIENTE"
+    "status": "VERIFICADO",
+    "transcript": "Te encuentras en Cusco, antigua capital del Tahuantinsuyo. Sus calles empedradas reposan sobre cimientos incas de ensamblaje exacto sin argamasa, y en su corazón se alzan la Plaza de Armas y el Qorikancha, el gran Templo del Sol.",
+    "voiceOrigin": "SINTETICA"
+  },
+  "trivia": {
+    "id": "trivia-cusco",
+    "question": "¿Cómo se llamaba el principal templo dedicado al Sol en Cusco?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Qorikancha"
+      },
+      {
+        "id": "b",
+        "text": "Templo Mayor"
+      },
+      {
+        "id": "c",
+        "text": "El Caracol"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanation": "Qorikancha (recinto de oro en quechua) fue el santuario solar más importante de Cusco.",
+    "source": "Perú Travel / Ministerio de Cultura Perú"
   },
   "mediaPlan": [
     {
-      "resourceId": "pe-cus-fotos",
+      "resourceId": "pe-cus-foto-01",
       "kind": "foto",
-      "label": "Fotografías reales de Cusco",
+      "label": "Plaza de Armas, Cusco, Perú, 2015-07-31, DD 52",
       "priority": "OBLIGATORIO",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "verificationStatus": "VERIFICADO",
+      "published": true
     },
     {
-      "resourceId": "pe-cus-pano",
-      "kind": "panorama-360",
-      "label": "Panorámica 360° equirectangular auténtica de Cusco",
+      "resourceId": "pe-cus-foto-02",
+      "kind": "foto",
+      "label": "Iglesia de la Compañía de Jesús, Plaza de Armas, Cusco, Perú, 2015-07-31, DD 58",
       "priority": "OBLIGATORIO",
-      "verificationStatus": "POR BUSCAR",
-      "published": false
+      "verificationStatus": "VERIFICADO",
+      "published": true
+    },
+    {
+      "resourceId": "pe-cus-foto-03",
+      "kind": "foto",
+      "label": "Catedral, Plaza de Armas, Cusco, Perú, 2015-07-31, DD 73",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "VERIFICADO",
+      "published": true
+    },
+    {
+      "resourceId": "pano-cusco-360",
+      "kind": "panorama-360",
+      "label": "Actual catedraĺ del Cusco, Plaza de armas",
+      "priority": "OBLIGATORIO",
+      "verificationStatus": "VERIFICADO",
+      "published": true,
+      "verifiedAs360": true
+    },
+    {
+      "resourceId": "skf-cusco-qorikancha",
+      "kind": "modelo-sketchfab",
+      "label": "Maqueta del Qorikancha — Cusco",
+      "priority": "DESEABLE",
+      "verificationStatus": "VERIFICADO",
+      "published": true
     }
   ],
-  "hotspotsStatus": "PENDIENTE",
-  "factsStatus": "PENDIENTE",
-  "triviaStatus": "PENDIENTE",
   "stamp": {
     "id": "sello-cusco",
     "label": "Sello Cusco",
-    "status": "PENDIENTE"
+    "status": "DISPONIBLE"
   },
   "navigation": {
     "prevSlug": "lima",
     "nextSlug": "valle-sagrado"
   },
-  "contentStatus": "ESTRUCTURA_INICIAL"
+  "contentStatus": "VERIFICADO"
 }

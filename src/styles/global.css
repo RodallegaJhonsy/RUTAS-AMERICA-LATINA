@@ -106,3 +106,61 @@ html[data-reduced-motion='true'] *::after {
 .hairline-top {
   border-top: 1px solid var(--border-subtle);
 }
+
+/* Animaciones sutiles para escenarios cinematográficos (desactivadas con reduced-motion) */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+.ken-burns-slow {
+  animation: kenBurnsSlow 26s ease-in-out infinite alternate;
+}
+
+@keyframes mistDrift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.mist-layer {
+  background: radial-gradient(
+      ellipse 70% 45% at 25% 75%,
+      rgba(220, 232, 238, 0.24),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 65% 40% at 80% 60%,
+      rgba(220, 232, 238, 0.2),
+      transparent 72%
+    );
+  background-size: 160% 160%;
+  animation: mistDrift 20s ease-in-out infinite alternate;
+}
+
+/* Marcador personalizado para Photo Sphere Viewer */
+.psv-custom-pin {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  border: 2px solid #d9b77d;
+  background: rgba(5, 14, 23, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.psv-custom-pin span {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #d9b77d;
+}
