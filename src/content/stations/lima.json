@@ -204,5 +204,7 @@
     "prevSlug": null,
     "nextSlug": "cusco"
   },
-  "contentStatus": "VERIFICADO"
+  "contentStatus": "VERIFICADO",
+  "ambientEffect": "lima-ocean-mist",
+  "arrivalTransition": "coastal"
 }

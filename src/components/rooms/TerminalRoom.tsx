@@ -7,8 +7,9 @@ import {
   useState,
   type ReactElement,
 } from 'react';
-import { Sparkles } from 'lucide-react';
+import { Plane, Sparkles } from 'lucide-react';
 import { GLOBE_DESTINATIONS, detectWebGLSupport } from '@/lib/geo';
+import { audioService } from '@/experience/audioService';
 import { useExperienceStore } from '@/stores/experienceStore';
 import {
   AudioControls,
@@ -61,7 +62,14 @@ export default function TerminalRoom({
     (id: 'mexico' | 'peru') => {
       if (flyingTo) return;
       setFlyingTo(id);
-      const fadeDelay = reducedMotion ? 80 : 1050;
+      audioService.playTransitionCue('flight');
+      const alreadyFlew =
+        typeof window !== 'undefined' &&
+        window.sessionStorage.getItem(`ral-flight-${id}`) === '1';
+      if (typeof window !== 'undefined') {
+        window.sessionStorage.setItem(`ral-flight-${id}`, '1');
+      }
+      const fadeDelay = reducedMotion ? 80 : alreadyFlew ? 420 : 920;
       if (fadeTimerRef.current !== null) {
         window.clearTimeout(fadeTimerRef.current);
       }
@@ -230,11 +238,10 @@ export default function TerminalRoom({
                 : 'Activar movimiento reducido'
             }
             title="Reducir movimiento"
-            className={`inline-flex h-8 w-8 items-center justify-center rounded-[3px] border bg-[#081522]/85 transition-colors cursor-pointer ${
-              reducedMotion
-                ? 'border-[#D9B77D] text-[#D9B77D]'
-                : 'border-[#D9B77D]/25 text-[#C8C1B4] hover:border-[#D9B77D] hover:text-[#F5F0E6]'
-            }`}
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-[3px] border bg-[#081522]/85 transition-colors cursor-pointer ${reducedMotion
+              ? 'border-[#D9B77D] text-[#D9B77D]'
+              : 'border-[#D9B77D]/25 text-[#C8C1B4] hover:border-[#D9B77D] hover:text-[#F5F0E6]'
+              }`}
           >
             <Sparkles className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -255,24 +262,62 @@ export default function TerminalRoom({
         </div>
       </div>
 
-      {/* Velo cinematográfico aéreo de transición con nombre del destino y opción de omitir */}
+      {/* Velo cinematográfico aéreo de transición con vista de vuelo, nubes, ruta y opción de omitir */}
       <div
+        data-testid="flight-transition-overlay"
         aria-live="polite"
-        className={`fixed inset-0 z-40 flex flex-col items-center justify-center gap-4 bg-[radial-gradient(ellipse_at_center,rgba(20,44,68,0.88)_0%,rgba(2,6,13,0.98)_70%)] transition-opacity duration-500 ${fadingOut
-          ? 'pointer-events-auto opacity-100'
-          : 'pointer-events-none opacity-0'
-          }`}
+        className={`fixed inset-0 z-40 flex flex-col items-center justify-center gap-4 overflow-hidden bg-[radial-gradient(ellipse_at_center,rgba(18,44,72,0.92)_0%,rgba(2,6,13,0.99)_74%)] transition-opacity duration-500 ${
+          fadingOut
+            ? 'pointer-events-auto opacity-100'
+            : 'pointer-events-none opacity-0'
+        }`}
       >
         {flyingTo && (
           <>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#D9B77D]">
-              {flyingTo === 'mexico'
-                ? 'Entre culturas y tradiciones'
-                : 'Un viaje hacia la historia de los Incas'}
-            </p>
-            <p className="font-display text-3xl tracking-[0.12em] uppercase text-[#F5F0E6] sm:text-5xl">
-              {flyingTo === 'mexico' ? 'México Mágico' : 'Perú Ancestral'}
-            </p>
+            {!reducedMotion && (
+              <div
+                aria-hidden="true"
+                className="flight-clouds pointer-events-none absolute inset-0"
+              />
+            )}
+            {/* Marco sutil de ventana aérea y ruta animada */}
+            <div className="relative z-10 flex flex-col items-center gap-3 rounded-[28px] border border-[#D9B77D]/35 bg-[#050E17]/65 px-8 py-7 text-center backdrop-blur-md shadow-2xl">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#D9B77D]/45 bg-[#081522]/85 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D9B77D]">
+                <Plane className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>
+                  Vuelo panorámico ·{' '}
+                  {flyingTo === 'mexico' ? 'Rumbo Norte (MX)' : 'Rumbo Andino (PE)'}
+                </span>
+              </div>
+
+              <svg
+                viewBox="0 0 260 36"
+                className="h-9 w-60 opacity-90"
+                aria-hidden="true"
+              >
+                <path
+                  d="M16 28 Q130 2 244 24"
+                  fill="none"
+                  stroke="#D9B77D"
+                  strokeWidth="1.5"
+                  strokeDasharray="4 4"
+                />
+                <circle cx="16" cy="28" r="3" fill="#F5F0E6" />
+                <circle cx="244" cy="24" r="4" fill="#D9B77D" />
+              </svg>
+
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#D9B77D]">
+                {flyingTo === 'mexico'
+                  ? 'Entre culturas y tradiciones'
+                  : 'Un viaje hacia la historia de los Incas'}
+              </p>
+              <p className="font-display text-3xl tracking-[0.12em] uppercase text-[#F5F0E6] sm:text-5xl">
+                {flyingTo === 'mexico' ? 'México Mágico' : 'Perú Ancestral'}
+              </p>
+              <p className="text-[10px] tracking-wider text-[#C8C1B4]/80">
+                Ambientación aérea · Simulación académica
+              </p>
+            </div>
           </>
         )}
       </div>

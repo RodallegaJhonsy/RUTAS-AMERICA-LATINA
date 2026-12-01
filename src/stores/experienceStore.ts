@@ -168,15 +168,25 @@ export const useExperienceStore = create<ExperiencePreferencesState>(
       const volume = typeof parsed.volume === 'number' ? parsed.volume : 0.7;
       applyReducedMotionAttr(reducedMotion);
       audioService.setMutedAndVolume(muted, volume);
+      const current = get();
       set({
         reducedMotion,
         muted,
         volume,
         quality: parsed.quality ?? 'medio',
         introSkipped: parsed.introSkipped ?? false,
-        visitedStations: parsed.visitedStations ?? [],
-        completedStations: parsed.completedStations ?? [],
-        awardedStamps: parsed.awardedStamps ?? [],
+        visitedStations: Array.from(
+          new Set([...(parsed.visitedStations ?? []), ...current.visitedStations]),
+        ),
+        completedStations: Array.from(
+          new Set([
+            ...(parsed.completedStations ?? []),
+            ...current.completedStations,
+          ]),
+        ),
+        awardedStamps: Array.from(
+          new Set([...(parsed.awardedStamps ?? []), ...current.awardedStamps]),
+        ),
       });
     },
   }),

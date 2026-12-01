@@ -1,15 +1,17 @@
-import { useEffect, useState, type ReactElement } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
 import {
   getDestinationById,
   getStationBySlug,
   getStationsByDestination,
 } from '@/content';
-import type { RoomId } from '@/content/schemas';
+import type { RoomId, StationTransitionKind } from '@/content/schemas';
 import { DestinationWelcome } from '@/components/destination/DestinationWelcome';
 import { InteractiveRouteMap } from '@/components/destination/InteractiveRouteMap';
 import { PackageDetailsDrawer } from '@/components/destination/PackageDetailsDrawer';
 import { StationExperienceEngine } from '@/components/station/StationExperienceEngine';
+import { StationTransitionOverlay } from '@/components/station/StationTransitionOverlay';
 import { audioService } from '@/experience/audioService';
+import { useExperienceStore } from '@/stores/experienceStore';
 
 export interface DestinationRoomProps {
   destinationId: 'mexico' | 'peru';
@@ -19,6 +21,12 @@ export interface DestinationRoomProps {
   menuOpen: boolean;
   onMenuOpenChange: (open: boolean) => void;
   onNavigate: (path: string) => void;
+}
+
+interface PendingTransition {
+  targetPath: string;
+  targetName: string;
+  kind: StationTransitionKind;
 }
 
 export default function DestinationRoom({
@@ -32,6 +40,11 @@ export default function DestinationRoom({
 }: DestinationRoomProps): ReactElement {
   const [mapOpen, setMapOpen] = useState(false);
   const [packageOpen, setPackageOpen] = useState(false);
+  const [pendingTransition, setPendingTransition] =
+    useState<PendingTransition | null>(null);
+
+  const reducedMotion = useExperienceStore((s) => s.reducedMotion);
+  const timerRef = useRef<number | null>(null);
 
   const destination = getDestinationById(destinationId);
   const stations = getStationsByDestination(destinationId);
@@ -45,14 +58,64 @@ export default function DestinationRoom({
       audioService.setAmbientProfile(
         destinationId === 'peru' ? 'andean' : 'wind',
       );
+      audioService.setDestinationMusic(destinationId);
+    } else {
+      audioService.setDestinationMusic(destinationId);
     }
   }, [destinationId, stationSlug]);
 
   useEffect(() => {
     return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
       audioService.stopAll();
     };
   }, []);
+
+  const handleNavigateWithTransition = useCallback(
+    (nextPath: string) => {
+      // Interceptar solo desplazamientos hacia otra estación del destino cuando el movimiento no está reducido
+      const match = nextPath.match(/^\/sala\/(mexico|peru)\/([a-z0-9-]+)$/);
+      if (match && !reducedMotion && match[2] !== stationSlug) {
+        const targetStation = getStationBySlug(match[2]!);
+        if (targetStation) {
+          const kind: StationTransitionKind =
+            targetStation.arrivalTransition ?? 'road';
+          audioService.stopNarration();
+          audioService.playTransitionCue(kind);
+          setMapOpen(false);
+          setPendingTransition({
+            targetPath: nextPath,
+            targetName: targetStation.name,
+            kind,
+          });
+          if (timerRef.current !== null) {
+            window.clearTimeout(timerRef.current);
+          }
+          timerRef.current = window.setTimeout(() => {
+            timerRef.current = null;
+            setPendingTransition(null);
+            onNavigate(nextPath);
+          }, 920);
+          return;
+        }
+      }
+      onNavigate(nextPath);
+    },
+    [onNavigate, reducedMotion, stationSlug],
+  );
+
+  const handleSkipTransition = useCallback(() => {
+    if (!pendingTransition) return;
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    const target = pendingTransition.targetPath;
+    setPendingTransition(null);
+    onNavigate(target);
+  }, [pendingTransition, onNavigate]);
 
   return (
     <>
@@ -65,7 +128,7 @@ export default function DestinationRoom({
           visitedRooms={visitedRooms}
           menuOpen={menuOpen}
           onMenuOpenChange={onMenuOpenChange}
-          onNavigate={onNavigate}
+          onNavigate={handleNavigateWithTransition}
           onOpenMap={() => setMapOpen(true)}
           onOpenPackage={() => setPackageOpen(true)}
         />
@@ -77,7 +140,7 @@ export default function DestinationRoom({
           visitedRooms={visitedRooms}
           menuOpen={menuOpen}
           onMenuOpenChange={onMenuOpenChange}
-          onNavigate={onNavigate}
+          onNavigate={handleNavigateWithTransition}
           onOpenMap={() => setMapOpen(true)}
           onOpenPackage={() => setPackageOpen(true)}
         />
@@ -89,7 +152,9 @@ export default function DestinationRoom({
         stations={stations}
         activeStationSlug={stationSlug}
         onClose={() => setMapOpen(false)}
-        onSelectStation={(slug) => onNavigate(`/sala/${destinationId}/${slug}`)}
+        onSelectStation={(slug) =>
+          handleNavigateWithTransition(`/sala/${destinationId}/${slug}`)
+        }
         onReturnToEarth={() => onNavigate('/')}
       />
 
@@ -98,6 +163,14 @@ export default function DestinationRoom({
         destination={destination}
         onClose={() => setPackageOpen(false)}
         onGoToSimulator={() => onNavigate('/sala/simulador')}
+      />
+
+      <StationTransitionOverlay
+        active={Boolean(pendingTransition)}
+        kind={pendingTransition?.kind ?? 'road'}
+        destinationTitle={destination.title}
+        targetStationName={pendingTransition?.targetName ?? ''}
+        onSkip={handleSkipTransition}
       />
     </>
   );

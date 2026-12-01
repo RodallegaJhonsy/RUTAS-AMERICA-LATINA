@@ -222,5 +222,93 @@
     "prevSlug": "lima",
     "nextSlug": "valle-sagrado"
   },
-  "contentStatus": "VERIFICADO"
+  "contentStatus": "VERIFICADO",
+  "ambientEffect": "cusco-andean-gold",
+  "arrivalTransition": "flight",
+  "panoramas": [
+    {
+      "resourceId": "pano-cusco-360",
+      "src": "/media/panoramas/cusco-360.jpg",
+      "title": "Catedral del Cusco (Plaza de Armas)",
+      "credit": "Johnattan Rupire",
+      "license": "CC BY-SA 4.0",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0,
+      "minimapPos": {
+        "x": 20,
+        "y": 35
+      },
+      "links": [
+        {
+          "nodeId": "pano-cusco-plaza-centro-360",
+          "yaw": 0.4,
+          "pitch": -0.08,
+          "label": "Centro de la Plaza de Armas"
+        },
+        {
+          "nodeId": "pano-cusco-sagrada-familia-360",
+          "yaw": -0.8,
+          "pitch": -0.08,
+          "label": "Templo de la Sagrada Familia"
+        }
+      ]
+    },
+    {
+      "resourceId": "pano-cusco-plaza-centro-360",
+      "src": "/media/panoramas/cusco-plaza-centro-360.jpg",
+      "title": "Centro de la Plaza de Armas",
+      "credit": "Johnattan Rupire",
+      "license": "CC BY-SA 4.0",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0,
+      "minimapPos": {
+        "x": 52,
+        "y": 65
+      },
+      "links": [
+        {
+          "nodeId": "pano-cusco-360",
+          "yaw": -1.2,
+          "pitch": -0.08,
+          "label": "Atrio de la Catedral"
+        },
+        {
+          "nodeId": "pano-cusco-sagrada-familia-360",
+          "yaw": 1.1,
+          "pitch": -0.08,
+          "label": "Templo de la Sagrada Familia"
+        }
+      ]
+    },
+    {
+      "resourceId": "pano-cusco-sagrada-familia-360",
+      "src": "/media/panoramas/cusco-sagrada-familia-360.jpg",
+      "title": "Templo de la Sagrada Familia",
+      "credit": "Johnattan Rupire",
+      "license": "CC BY-SA 4.0",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0,
+      "minimapPos": {
+        "x": 82,
+        "y": 35
+      },
+      "links": [
+        {
+          "nodeId": "pano-cusco-plaza-centro-360",
+          "yaw": 2.2,
+          "pitch": -0.08,
+          "label": "Volver a Plaza de Armas"
+        },
+        {
+          "nodeId": "pano-cusco-360",
+          "yaw": -2.2,
+          "pitch": -0.08,
+          "label": "Atrio de la Catedral"
+        }
+      ]
+    }
+  ]
 }

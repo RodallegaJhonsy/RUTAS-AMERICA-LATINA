@@ -202,5 +202,7 @@
     "prevSlug": "teotihuacan",
     "nextSlug": "chichen-itza"
   },
-  "contentStatus": "VERIFICADO"
+  "contentStatus": "VERIFICADO",
+  "ambientEffect": "oaxaca-festive",
+  "arrivalTransition": "road"
 }

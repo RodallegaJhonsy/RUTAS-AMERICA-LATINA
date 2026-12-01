@@ -211,5 +211,7 @@
     "prevSlug": "ollantaytambo",
     "nextSlug": null
   },
-  "contentStatus": "VERIFICADO"
+  "contentStatus": "VERIFICADO",
+  "ambientEffect": "machu-picchu-sunrise",
+  "arrivalTransition": "train"
 }

@@ -28,13 +28,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'node ./dist/server/entry.mjs',
+    command: 'npx astro preview --host 127.0.0.1 --port 4321',
     url: 'http://127.0.0.1:4321',
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,
-    env: {
-      HOST: '127.0.0.1',
-      PORT: '4321',
-    },
   },
 });

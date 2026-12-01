@@ -194,5 +194,7 @@
     "prevSlug": "valle-sagrado",
     "nextSlug": "machu-picchu"
   },
-  "contentStatus": "VERIFICADO"
+  "contentStatus": "VERIFICADO",
+  "ambientEffect": "ollantaytambo-breeze",
+  "arrivalTransition": "walk"
 }

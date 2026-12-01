@@ -175,5 +175,7 @@
     "nextSlug": null
   },
   "contentStatus": "VERIFICADO",
-  "optionalNote": "Extensión recreativa opcional del paquete original México Mágico."
+  "optionalNote": "Extensión recreativa opcional del paquete original México Mágico.",
+  "ambientEffect": "cancun-coastal",
+  "arrivalTransition": "coastal"
 }

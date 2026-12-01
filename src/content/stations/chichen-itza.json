@@ -194,5 +194,7 @@
     "prevSlug": "oaxaca",
     "nextSlug": "cancun"
   },
-  "contentStatus": "VERIFICADO"
+  "contentStatus": "VERIFICADO",
+  "ambientEffect": "chichen-sunbeams",
+  "arrivalTransition": "flight"
 }

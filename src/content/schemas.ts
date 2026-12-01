@@ -85,6 +85,14 @@ export const VerifiedPhotoSchema = z.object({
 });
 export type VerifiedPhoto = z.infer<typeof VerifiedPhotoSchema>;
 
+export const PanoramaLinkSchema = z.object({
+  nodeId: z.string().min(1),
+  yaw: z.number(),
+  pitch: z.number().default(-0.08),
+  label: z.string().min(1),
+});
+export type PanoramaLink = z.infer<typeof PanoramaLinkSchema>;
+
 export const VerifiedPanoramaSchema = z.object({
   resourceId: z.string().min(1),
   src: z.string().min(1),
@@ -94,6 +102,13 @@ export const VerifiedPanoramaSchema = z.object({
   verifiedAs360: z.literal(true),
   defaultYaw: z.number().default(0),
   defaultPitch: z.number().default(0),
+  links: z.array(PanoramaLinkSchema).optional(),
+  minimapPos: z
+    .object({
+      x: z.number().min(5).max(95),
+      y: z.number().min(5).max(95),
+    })
+    .optional(),
 });
 export type VerifiedPanorama = z.infer<typeof VerifiedPanoramaSchema>;
 
@@ -188,6 +203,30 @@ export const DestinationSchema = z.object({
 });
 export type Destination = z.infer<typeof DestinationSchema>;
 
+export const AmbientEffectPresetSchema = z.enum([
+  'urban-dusk',
+  'teotihuacan-balloons',
+  'oaxaca-festive',
+  'chichen-sunbeams',
+  'cancun-coastal',
+  'lima-ocean-mist',
+  'cusco-andean-gold',
+  'sacred-valley-clouds',
+  'ollantaytambo-breeze',
+  'machu-picchu-sunrise',
+]);
+export type AmbientEffectPreset = z.infer<typeof AmbientEffectPresetSchema>;
+
+export const StationTransitionKindSchema = z.enum([
+  'urban',
+  'road',
+  'flight',
+  'coastal',
+  'walk',
+  'train',
+]);
+export type StationTransitionKind = z.infer<typeof StationTransitionKindSchema>;
+
 export const StationSchema = z.object({
   id: z.string().min(1),
   slug: z.string().min(1),
@@ -201,6 +240,8 @@ export const StationSchema = z.object({
   optionalNote: z.string().optional(),
   summary: z.string().min(1),
   atmosphere: z.enum(['none', 'mist', 'golden', 'coastal']).default('none'),
+  ambientEffect: AmbientEffectPresetSchema.optional(),
+  arrivalTransition: StationTransitionKindSchema.optional(),
   ambientProfile: AmbientProfileSchema,
   mapPos: z.object({
     x: z.number().min(5).max(95),

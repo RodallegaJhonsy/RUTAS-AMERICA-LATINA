@@ -216,5 +216,7 @@
     "prevSlug": "ciudad-de-mexico",
     "nextSlug": "oaxaca"
   },
-  "contentStatus": "VERIFICADO"
+  "contentStatus": "VERIFICADO",
+  "ambientEffect": "teotihuacan-balloons",
+  "arrivalTransition": "road"
 }

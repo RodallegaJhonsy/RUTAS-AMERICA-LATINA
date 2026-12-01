@@ -174,5 +174,81 @@
     "prevSlug": null,
     "nextSlug": "teotihuacan"
   },
-  "contentStatus": "VERIFICADO"
+  "contentStatus": "VERIFICADO",
+  "ambientEffect": "urban-dusk",
+  "arrivalTransition": "urban",
+  "panoramas": [
+    {
+      "resourceId": "pano-cdmx-360",
+      "src": "/media/panoramas/ciudad-de-mexico-360.jpg",
+      "title": "Plaza de la Constitución (Zócalo)",
+      "credit": "ProtoplasmaKid",
+      "license": "CC BY-SA 4.0",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0,
+      "minimapPos": {
+        "x": 82,
+        "y": 50
+      },
+      "links": [
+        {
+          "nodeId": "pano-cdmx-madero-360",
+          "yaw": -1.45,
+          "pitch": -0.08,
+          "label": "Hacia Calle Madero"
+        }
+      ]
+    },
+    {
+      "resourceId": "pano-cdmx-madero-360",
+      "src": "/media/panoramas/cdmx-madero-360.jpg",
+      "title": "Calle Madero y Motolinía",
+      "credit": "ProtoplasmaKid",
+      "license": "CC BY 4.0",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0,
+      "minimapPos": {
+        "x": 50,
+        "y": 50
+      },
+      "links": [
+        {
+          "nodeId": "pano-cdmx-alameda-360",
+          "yaw": -1.5,
+          "pitch": -0.08,
+          "label": "Hacia Alameda Central"
+        },
+        {
+          "nodeId": "pano-cdmx-360",
+          "yaw": 1.6,
+          "pitch": -0.08,
+          "label": "Regresar al Zócalo"
+        }
+      ]
+    },
+    {
+      "resourceId": "pano-cdmx-alameda-360",
+      "src": "/media/panoramas/cdmx-alameda-360.jpg",
+      "title": "Alameda Central (junto a Bellas Artes)",
+      "credit": "ProtoplasmaKid",
+      "license": "CC BY-SA 4.0",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0,
+      "minimapPos": {
+        "x": 18,
+        "y": 50
+      },
+      "links": [
+        {
+          "nodeId": "pano-cdmx-madero-360",
+          "yaw": 1.55,
+          "pitch": -0.08,
+          "label": "Regresar a Calle Madero"
+        }
+      ]
+    }
+  ]
 }

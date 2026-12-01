@@ -2,14 +2,28 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { ExperienceApp } from '@/components/experience/ExperienceApp';
 import { getRoomById, parseExperiencePath } from '@/experience/routes';
+import { STATIONS } from '@/content';
+
+export function getStaticPaths() {
+  const staticRoutes: (string | undefined)[] = [
+    undefined, // '/'
+    'sala/mexico',
+    'sala/peru',
+    'sala/centro-sit',
+    'sala/dashboard',
+    'sala/simulador',
+    'sala/pasaporte',
+    ...STATIONS.map((s) => `sala/${s.destinationId}/${s.slug}`),
+  ];
+
+  return staticRoutes.map((ruta) => ({
+    params: { ruta },
+  }));
+}
 
 const currentPath = Astro.url.pathname;
 const parsed = parseExperiencePath(currentPath);
 const room = getRoomById(parsed.roomId);
-
-if (!parsed.isValid) {
-  Astro.response.status = 404;
-}
 ---
 
 <BaseLayout title={`${room.title} — Rutas de América Latina`}>

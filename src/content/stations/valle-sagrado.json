@@ -196,5 +196,7 @@
     "prevSlug": "cusco",
     "nextSlug": "ollantaytambo"
   },
-  "contentStatus": "VERIFICADO"
+  "contentStatus": "VERIFICADO",
+  "ambientEffect": "sacred-valley-clouds",
+  "arrivalTransition": "road"
 }
