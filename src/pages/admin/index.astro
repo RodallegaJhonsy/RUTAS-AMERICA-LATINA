@@ -1,53 +1,35 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SitCenterApp } from '@/components/sit/SitCenterApp';
 ---
 
-<BaseLayout title="Panel Administrativo (En Desarrollo) — Rutas de América Latina">
+<BaseLayout title="Centro SIT — Administración de Demostración — Rutas de América Latina">
   <a href="#contenido-admin" class="skip-link">
     Saltar al contenido principal
   </a>
 
-  <header class="border-b border-[#D9B77D]/20 bg-[#081522]">
-    <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-      <a href="/">
-        <img
-          src="/brand/logo-compact.svg"
-          alt="Rutas de América Latina"
-          width="150"
-          height="40"
-        />
-      </a>
-      <a
-        href="/"
-        class="rounded-[3px] border border-[#D9B77D]/40 px-3 py-1.5 text-xs uppercase tracking-[0.14em] text-[#F5F0E6] hover:border-[#D9B77D]"
-      >
-        Volver al recorrido
-      </a>
-    </div>
-  </header>
+  <div class="flex min-h-dvh flex-col bg-[#081522] text-[#F5F0E6]">
+    <header class="border-b border-[#D9B77D]/20 bg-[#050E17]">
+      <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        <a href="/">
+          <img
+            src="/brand/logo-compact.svg"
+            alt="Rutas de América Latina"
+            width="140"
+            height="36"
+          />
+        </a>
+        <a
+          href="/"
+          class="rounded-[3px] border border-[#D9B77D]/40 px-3 py-1.5 text-xs uppercase tracking-[0.14em] text-[#F5F0E6] hover:border-[#D9B77D]"
+        >
+          Volver al planeta
+        </a>
+      </div>
+    </header>
 
-  <main
-    id="contenido-admin"
-    class="mx-auto max-w-4xl space-y-6 px-4 py-12 sm:px-6 lg:px-8"
-  >
-    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#D9B77D]">
-      Administración local de demostración
-    </p>
-    <h1 class="font-display text-3xl font-semibold text-[#F5F0E6]">
-      Panel Administrativo — Sin operaciones habilitadas en Fase 1
-    </h1>
-    <div class="rounded-[4px] border border-[#D9B77D]/35 bg-[#142C44]/50 p-6 space-y-3 text-sm leading-relaxed text-[#C8C1B4]">
-      <p>
-        Esta ruta reserva el espacio para la gestión académica de reservas
-        simuladas, cupos de habitaciones, encuestas, votaciones y
-        restablecimiento de la semilla original.
-      </p>
-      <p>
-        En la <strong class="text-[#F5F0E6]">Fase 1</strong> no existen
-        operaciones activas ni base de datos conectada. El panel operativo con
-        PIN local de demostración se implementará en las{' '}
-        <strong class="text-[#F5F0E6]">Fases 2 y 7</strong>.
-      </p>
-    </div>
-  </main>
+    <main id="contenido-admin" class="flex flex-1">
+      <SitCenterApp client:load initialModule="configuracion" />
+    </main>
+  </div>
 </BaseLayout>

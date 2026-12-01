@@ -507,4 +507,19 @@ describe('SIT — Sistema de Información Turístico (Fase 2)', () => {
     // Verificar que experienceStore quedó intacto
     expect(memoryStorage.getItem(EXPERIENCE_KEY)).toBe(experiencePayload);
   });
+
+  it('16. neutraliza fórmulas peligrosas al exportar comentarios de usuario en CSV', () => {
+    const state = createInitialSitSnapshot();
+    const added = createSurvey(state, {
+      overallSatisfaction: 5,
+      wouldRecommend: 'SI',
+      improvementComment: '=HYPERLINK("http://malicioso","click")',
+      origin: 'VISITOR',
+    });
+    expect(added.ok).toBe(true);
+    if (!added.ok) return;
+
+    const csv = exportSurveysToCsv(added.data.state);
+    expect(csv).toContain("'=HYPERLINK");
+  });
 });

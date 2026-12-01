@@ -249,8 +249,8 @@ export default function TerminalRoom({
         </div>
       </header>
 
-      {/* Texto introductorio breve (sin botones redundantes) */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex items-end justify-between px-5 pb-5 sm:px-8 sm:pb-7">
+      {/* Texto introductorio breve y acceso discreto al Centro SIT */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex items-end justify-between gap-4 px-5 pb-5 sm:px-8 sm:pb-7">
         <div className="max-w-sm space-y-1">
           <h1 className="font-display text-sm tracking-[0.22em] uppercase text-[#F5F0E6]/95 sm:text-base">
             Experiencias que inspiran
@@ -261,6 +261,21 @@ export default function TerminalRoom({
               : 'Explora el planeta y selecciona México o Perú directamente sobre el mapa.'}
           </p>
         </div>
+
+        {!flyingTo && (
+          <a
+            href="/sala/centro-sit"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/sala/centro-sit');
+            }}
+            aria-label="Abrir Centro de Operaciones SIT"
+            className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-[#D9B77D]/40 bg-[#050E17]/75 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#F5F0E6] backdrop-blur-md transition-colors hover:border-[#D9B77D] hover:text-[#D9B77D]"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-[#48B882]" aria-hidden="true" />
+            Centro SIT
+          </a>
+        )}
       </div>
 
       {/* Simulación completa dentro del avión comercial (Embarque -> Despegue -> Vuelo -> Descenso -> Llegada) */}

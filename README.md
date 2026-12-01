@@ -11,7 +11,8 @@ Plataforma turística web inmersiva y sistema de información turístico (SIT) f
 
 - **Fase 0 — Análisis, arquitectura y planificación**: completada y aprobada (`4c11971`).
 - **Fase 1 — Experiencias públicas inmersivas (Planeta 3D, México Mágico, Perú Ancestral y 10 estaciones)**: completada y aprobada provisionalmente (`c9d3e45`).
-- **Fase 2 — Sistema de Información Turístico (SIT), lógica de negocio y persistencia local**: completada (ver [docs/fases/fase-2-sistema-informacion-turistico.md](docs/fases/fase-2-sistema-informacion-turistico.md)). Pendiente de revisión antes de iniciar la Fase 3 (Dashboard e interfaces administrativas).
+- **Fase 2 — Sistema de Información Turístico (SIT), lógica de negocio y persistencia local**: completada (`6b1f21e`, ver [docs/fases/fase-2-sistema-informacion-turistico.md](docs/fases/fase-2-sistema-informacion-turistico.md)).
+- **Fase 3 — Centro SIT, Dashboard inteligente, cotizaciones, reservas y Sala de Cierre**: completada y validada (ver [docs/fases/fase-3-centro-sit.md](docs/fases/fase-3-centro-sit.md)). Pendiente de revisión manual antes de la etapa final de pulido.
 
 ## Ejecución local
 
