@@ -36,7 +36,10 @@
       "alt": "Fotografía real de Teotihuacán — vista 2",
       "caption": "Pyramid of the Sun, Teotihuacan, from path to parking lot",
       "credit": "Daniel Case",
-      "license": "CC BY-SA 3.0"
+      "license": "CC BY-SA 3.0",
+      "category": "Paisajes",
+      "attraction": "Teotihuacán",
+      "location": "Teotihuacán"
     },
     {
       "resourceId": "me-teo-foto-01",
@@ -44,7 +47,10 @@
       "alt": "Fotografía real de Teotihuacán — vista 1",
       "caption": "Right border sun temple",
       "credit": "Cvmontuy",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "category": "Monumentos",
+      "attraction": "Teotihuacán",
+      "location": "Teotihuacán"
     },
     {
       "resourceId": "me-teo-foto-03",
@@ -52,7 +58,175 @@
       "alt": "Fotografía real de Teotihuacán — vista 3",
       "caption": "Pyramid of the sun teotihuacan with crowd",
       "credit": "Wernervp at English Wikipedia",
-      "license": "CC BY 3.0"
+      "license": "CC BY 3.0",
+      "category": "Monumentos",
+      "attraction": "Teotihuacán",
+      "location": "Teotihuacán"
+    },
+    {
+      "resourceId": "gal-teotihuacan-01",
+      "src": "/media/galeria/teotihuacan/teotihuacan-01.jpg",
+      "alt": "Vuelo en globo sobre Teotihuacán — Globos en Teotihuacán Nov 2021 - 2",
+      "caption": "Vuelo en globo sobre Teotihuacán: Globos en Teotihuacán Nov 2021 - 2",
+      "credit": "Jorge Castro Ruso",
+      "license": "CC BY-SA 2.0",
+      "category": "Vistas aéreas",
+      "attraction": "Vuelo en globo sobre Teotihuacán",
+      "location": "teotihuacan"
+    },
+    {
+      "resourceId": "gal-teotihuacan-02",
+      "src": "/media/galeria/teotihuacan/teotihuacan-02.jpg",
+      "alt": "Vuelo en globo sobre Teotihuacán — Globos en Teotihuacán Nov 2021 - 3",
+      "caption": "Vuelo en globo sobre Teotihuacán: Globos en Teotihuacán Nov 2021 - 3",
+      "credit": "Jorge Castro Ruso",
+      "license": "CC BY-SA 2.0",
+      "category": "Vistas aéreas",
+      "attraction": "Vuelo en globo sobre Teotihuacán",
+      "location": "teotihuacan"
+    },
+    {
+      "resourceId": "gal-teotihuacan-03",
+      "src": "/media/galeria/teotihuacan/teotihuacan-03.jpg",
+      "alt": "Vuelo en globo sobre Teotihuacán — Globos en Teotihuacán Nov 2021 - 5",
+      "caption": "Vuelo en globo sobre Teotihuacán: Globos en Teotihuacán Nov 2021 - 5",
+      "credit": "Jorge Castro Ruso",
+      "license": "CC BY-SA 2.0",
+      "category": "Vistas aéreas",
+      "attraction": "Vuelo en globo sobre Teotihuacán",
+      "location": "teotihuacan"
+    },
+    {
+      "resourceId": "gal-teotihuacan-04",
+      "src": "/media/galeria/teotihuacan/teotihuacan-04.jpg",
+      "alt": "Pirámide del Sol — Tourists climbing lower stairs of Pyramid of the Sun at Teotihuacan",
+      "caption": "Pirámide del Sol: Tourists climbing lower stairs of Pyramid of the Sun at Teotihuacan",
+      "credit": "Daniel Case",
+      "license": "CC BY-SA 3.0",
+      "category": "Monumentos",
+      "attraction": "Pirámide del Sol",
+      "location": "teotihuacan"
+    },
+    {
+      "resourceId": "gal-teotihuacan-05",
+      "src": "/media/galeria/teotihuacan/teotihuacan-05.jpg",
+      "alt": "Pirámide del Sol — Woman using selfie stick on steps of Pyramid of the Sun, Teotihuacan",
+      "caption": "Pirámide del Sol: Woman using selfie stick on steps of Pyramid of the Sun, Teotihuacan",
+      "credit": "Daniel Case",
+      "license": "CC BY-SA 3.0",
+      "category": "Monumentos",
+      "attraction": "Pirámide del Sol",
+      "location": "teotihuacan"
+    },
+    {
+      "resourceId": "gal-teotihuacan-06",
+      "src": "/media/galeria/teotihuacan/teotihuacan-06.jpg",
+      "alt": "Pirámide del Sol — Wide view of tourists at top of Pyramid of the Sun, Teotihuacan",
+      "caption": "Pirámide del Sol: Wide view of tourists at top of Pyramid of the Sun, Teotihuacan",
+      "credit": "Daniel Case",
+      "license": "CC BY-SA 3.0",
+      "category": "Monumentos",
+      "attraction": "Pirámide del Sol",
+      "location": "teotihuacan"
+    },
+    {
+      "resourceId": "gal-teotihuacan-07",
+      "src": "/media/galeria/teotihuacan/teotihuacan-07.jpg",
+      "alt": "Pirámide de la Luna — Wiki Loves Pyramids - Teotihuacan - Pyramid of the Moon - 4",
+      "caption": "Pirámide de la Luna: Wiki Loves Pyramids - Teotihuacan - Pyramid of the Moon - 4",
+      "credit": "Jarek Tuszyński",
+      "license": "CC BY 4.0",
+      "category": "Monumentos",
+      "attraction": "Pirámide de la Luna",
+      "location": "teotihuacan"
+    },
+    {
+      "resourceId": "gal-teotihuacan-08",
+      "src": "/media/galeria/teotihuacan/teotihuacan-08.jpg",
+      "alt": "Pirámide de la Luna — Wiki Loves Pyramids - Teotihuacan - Pyramid of the Moon - 3",
+      "caption": "Pirámide de la Luna: Wiki Loves Pyramids - Teotihuacan - Pyramid of the Moon - 3",
+      "credit": "Jarek Tuszyński",
+      "license": "CC BY 4.0",
+      "category": "Monumentos",
+      "attraction": "Pirámide de la Luna",
+      "location": "teotihuacan"
+    },
+    {
+      "resourceId": "gal-teotihuacan-09",
+      "src": "/media/galeria/teotihuacan/teotihuacan-09.jpg",
+      "alt": "Pirámide de la Luna — Teotihuacan, Pyramid of the Moon (20686684795)",
+      "caption": "Pirámide de la Luna: Teotihuacan, Pyramid of the Moon (20686684795)",
+      "credit": "Arian Zwegers from Brussels, Belgium",
+      "license": "CC BY 2.0",
+      "category": "Monumentos",
+      "attraction": "Pirámide de la Luna",
+      "location": "teotihuacan"
+    },
+    {
+      "resourceId": "gal-teotihuacan-10",
+      "src": "/media/galeria/teotihuacan/teotihuacan-10.jpg",
+      "alt": "Calzada de los Muertos — Avenue of the Dead at Teotihuacan 20150720",
+      "caption": "Calzada de los Muertos: Avenue of the Dead at Teotihuacan 20150720",
+      "credit": "MIKHEIL",
+      "license": "CC BY-SA 4.0",
+      "category": "Arquitectura",
+      "attraction": "Calzada de los Muertos",
+      "location": "teotihuacan"
+    },
+    {
+      "resourceId": "gal-teotihuacan-11",
+      "src": "/media/galeria/teotihuacan/teotihuacan-11.jpg",
+      "alt": "Calzada de los Muertos — Avenue of the Dead at Teotihuacan2",
+      "caption": "Calzada de los Muertos: Avenue of the Dead at Teotihuacan2",
+      "credit": "AnbyG",
+      "license": "CC BY-SA 4.0",
+      "category": "Arquitectura",
+      "attraction": "Calzada de los Muertos",
+      "location": "teotihuacan"
+    },
+    {
+      "resourceId": "gal-teotihuacan-12",
+      "src": "/media/galeria/teotihuacan/teotihuacan-12.jpg",
+      "alt": "Calzada de los Muertos — Teotihuacan Avenue of the Dead (9783670193)",
+      "caption": "Calzada de los Muertos: Teotihuacan Avenue of the Dead (9783670193)",
+      "credit": "Gary Todd from Xinzheng, China",
+      "license": "CC0",
+      "category": "Arquitectura",
+      "attraction": "Calzada de los Muertos",
+      "location": "teotihuacan"
+    },
+    {
+      "resourceId": "gal-teotihuacan-13",
+      "src": "/media/galeria/teotihuacan/teotihuacan-13.jpg",
+      "alt": "Templo de Quetzalcóatl — Teotihuacan Temple of Quetzalcoatl in Original Colors, Replica",
+      "caption": "Templo de Quetzalcóatl: Teotihuacan Temple of Quetzalcoatl in Original Colors, Replica",
+      "credit": "Gary Todd",
+      "license": "CC0",
+      "category": "Detalles",
+      "attraction": "Templo de Quetzalcóatl",
+      "location": "teotihuacan"
+    },
+    {
+      "resourceId": "gal-teotihuacan-14",
+      "src": "/media/galeria/teotihuacan/teotihuacan-14.jpg",
+      "alt": "Templo de Quetzalcóatl — Teotihuacan Temple of Quetzalcoatl Sacrificial Burial, Replica",
+      "caption": "Templo de Quetzalcóatl: Teotihuacan Temple of Quetzalcoatl Sacrificial Burial, Replica",
+      "credit": "Gary Todd",
+      "license": "CC0",
+      "category": "Detalles",
+      "attraction": "Templo de Quetzalcóatl",
+      "location": "teotihuacan"
+    },
+    {
+      "resourceId": "gal-teotihuacan-15",
+      "src": "/media/galeria/teotihuacan/teotihuacan-15.jpg",
+      "alt": "Templo de Quetzalcóatl — Teotihuacan Temple of Quetzalcoatl in Original Colors, Replica (2)",
+      "caption": "Templo de Quetzalcóatl: Teotihuacan Temple of Quetzalcoatl in Original Colors, Replica (2)",
+      "credit": "Gary Todd",
+      "license": "CC0",
+      "category": "Detalles",
+      "attraction": "Templo de Quetzalcóatl",
+      "location": "teotihuacan"
     }
   ],
   "panorama": {
@@ -218,5 +392,79 @@
   },
   "contentStatus": "VERIFICADO",
   "ambientEffect": "teotihuacan-balloons",
-  "arrivalTransition": "road"
+  "arrivalTransition": "road",
+  "panoramas": [
+    {
+      "resourceId": "pano-teotihuacan-360",
+      "src": "/media/panoramas/teotihuacan-360.jpg",
+      "title": "Teotihuacan Mexico 20251126 panorama 360",
+      "credit": "Fuzheado",
+      "license": "CC0",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0,
+      "kind": "local-equirectangular"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "teo-main",
+      "title": "Amanecer en Teotihuacán",
+      "subtitle": "Ciudad de los Dioses",
+      "kind": "principal",
+      "imageSrc": "/media/mexico/teotihuacan/hero.jpg",
+      "credit": "Daniel Case",
+      "license": "CC BY-SA 3.0",
+      "description": "Uno de los mayores centros urbanos de Mesoamérica antigua, articulado por la Calzada de los Muertos, la Pirámide del Sol y el Templo de Quetzalcóatl.",
+      "source": "UNESCO / INAH",
+      "ambientProfile": "wind"
+    },
+    {
+      "id": "teo-globo",
+      "title": "Vuelo en globo",
+      "subtitle": "Perspectiva aérea",
+      "kind": "aerea",
+      "imageSrc": "/media/galeria/teotihuacan/teotihuacan-01.jpg",
+      "credit": "Jorge Castro Ruso",
+      "license": "CC BY-SA 2.0",
+      "description": "Al alba, los globos aerostáticos se elevan sobre el valle de Teotihuacán revelando la geometría astronómica de sus pirámides.",
+      "source": "Visit Mexico — Teotihuacán",
+      "ambientProfile": "wind"
+    },
+    {
+      "id": "teo-sol",
+      "title": "Pirámide del Sol",
+      "subtitle": "Monumento central",
+      "kind": "atractivo",
+      "imageSrc": "/media/galeria/teotihuacan/teotihuacan-04.jpg",
+      "credit": "Daniel Case",
+      "license": "CC BY-SA 3.0",
+      "description": "Uno de los basamentos piramidales más colosales de Mesoamérica, erigido hacia el siglo II d. C.",
+      "source": "INAH / UNESCO",
+      "linkedPanoramaId": "pano-teotihuacan-360"
+    },
+    {
+      "id": "teo-luna",
+      "title": "Pirámide de la Luna",
+      "subtitle": "Eje norte ceremonial",
+      "kind": "arquitectura",
+      "imageSrc": "/media/galeria/teotihuacan/teotihuacan-07.jpg",
+      "credit": "Jarek Tuszyński",
+      "license": "CC BY 4.0",
+      "description": "Enmarca la Plaza de la Luna en diálogo directo con el perfil del Cerro Gordo.",
+      "source": "INAH — Teotihuacán"
+    },
+    {
+      "id": "teo-calzada",
+      "title": "Calzada y Quetzalcóatl",
+      "subtitle": "Templo de la Serpiente Emplumada",
+      "kind": "arquitectura",
+      "imageSrc": "/media/galeria/teotihuacan/teotihuacan-10.jpg",
+      "credit": "MIKHEIL",
+      "license": "CC BY-SA 4.0",
+      "description": "Más de dos kilómetros de eje ceremonial coronados al sur por el Templo de Quetzalcóatl.",
+      "source": "CyArk / INAH",
+      "linkedMode": "3d"
+    }
+  ]
 }

@@ -1,7 +1,4 @@
 import {
-  Suspense,
-  lazy,
-  useCallback,
   useEffect,
   useRef,
   useState,
@@ -9,33 +6,18 @@ import {
 } from 'react';
 import {
   Box,
-  Compass,
   ExternalLink,
-  Footprints,
   Info,
   Maximize2,
   RotateCcw,
-  Sun,
   WifiOff,
 } from 'lucide-react';
 import type { VerifiedModel3D } from '@/content/schemas';
-import type { GraphicsQuality } from '@/stores/experienceStore';
-
-const WalkableMonumentScene = lazy(() => import('./WalkableMonumentScene'));
-const KukulcanLightLab = lazy(() => import('./KukulcanLightLab'));
 
 interface SketchfabApi {
   start: () => void;
   addEventListener: (event: string, cb: () => void) => void;
   recenterCamera: (cb?: () => void) => void;
-  getCameraLookAt: (
-    cb: (err: unknown, camera: { position: number[]; target: number[] }) => void,
-  ) => void;
-  setCameraLookAt: (
-    position: number[],
-    target: number[],
-    duration?: number,
-  ) => void;
 }
 
 declare global {
@@ -44,10 +26,7 @@ declare global {
       version: string,
       iframe: HTMLIFrameElement,
     ) => {
-      init: (
-        uid: string,
-        options: Record<string, unknown>,
-      ) => void;
+      init: (uid: string, options: Record<string, unknown>) => void;
     };
   }
 }
@@ -78,19 +57,17 @@ function loadSketchfabApiScript(): Promise<void> {
 
 export interface SketchfabViewerProps {
   model: VerifiedModel3D;
-  stationSlug?: string;
-  quality?: GraphicsQuality;
 }
 
-type ModelSubMode = 'landing' | 'orbital' | 'free-camera' | 'first-person' | 'kukulcan-light';
-
+/**
+ * Visor orbital de modelos 3D patrimoniales autorizados en Sketchfab.
+ * Exclusivamente observación orbital (ratón/táctil), restablecer cámara y pantalla completa.
+ */
 export default function SketchfabViewer({
   model,
-  stationSlug,
-  quality = 'medio',
 }: SketchfabViewerProps): ReactElement {
   const isOfflineConfig = import.meta.env.PUBLIC_OFFLINE_MODE === 'true';
-  const [subMode, setSubMode] = useState<ModelSubMode>('landing');
+  const [activated, setActivated] = useState(false);
   const [online, setOnline] = useState(true);
   const [apiReady, setApiReady] = useState(false);
 
@@ -98,11 +75,8 @@ export default function SketchfabViewer({
   const apiRef = useRef<SketchfabApi | null>(null);
   const wrapperRef = useRef<HTMLDivElement | null>(null);
 
-  const supportsFirstPerson = stationSlug === 'ollantaytambo';
-  const supportsKukulcanLight = stationSlug === 'chichen-itza';
-
   useEffect(() => {
-    setSubMode('landing');
+    setActivated(false);
     setApiReady(false);
     apiRef.current = null;
     if (typeof navigator !== 'undefined') {
@@ -116,13 +90,10 @@ export default function SketchfabViewer({
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
     };
-  }, [model.uid, stationSlug]);
+  }, [model.uid]);
 
-  // Inicializar Sketchfab Viewer API cuando se activa el visor orbital o cámara libre
   useEffect(() => {
-    if (subMode !== 'orbital' && subMode !== 'free-camera') return;
-    if (!iframeRef.current) return;
-    if (apiRef.current) return;
+    if (!activated || !iframeRef.current || apiRef.current) return;
 
     let cancelled = false;
     setApiReady(false);
@@ -157,49 +128,7 @@ export default function SketchfabViewer({
     return () => {
       cancelled = true;
     };
-  }, [subMode, model.uid]);
-
-  // Desplazamiento de cámara libre vía Sketchfab API (WASD / flechas)
-  const moveFreeCamera = useCallback((forward: number, right: number) => {
-    const api = apiRef.current;
-    if (!api) return;
-    api.getCameraLookAt((err, cam) => {
-      if (err || !cam?.position || !cam?.target) return;
-      const [px = 0, py = 0, pz = 0] = cam.position;
-      const [tx = 0, ty = 0, tz = 0] = cam.target;
-      const fx = tx - px;
-      const fy = ty - py;
-      const fz = tz - pz;
-      const dist = Math.hypot(fx, fy, fz) || 1;
-      const step = Math.max(0.35, dist * 0.14);
-      const nfx = fx / dist;
-      const nfz = fz / dist;
-      // Vector derecho en plano XZ
-      const rx = -nfz;
-      const rz = nfx;
-
-      const dx = (nfx * forward + rx * right) * step;
-      const dz = (nfz * forward + rz * right) * step;
-
-      api.setCameraLookAt(
-        [px + dx, py, pz + dz],
-        [tx + dx, ty, tz + dz],
-        0.35,
-      );
-    });
-  }, []);
-
-  useEffect(() => {
-    if (subMode !== 'free-camera' || !apiReady) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.code === 'KeyW' || e.code === 'ArrowUp') moveFreeCamera(1, 0);
-      else if (e.code === 'KeyS' || e.code === 'ArrowDown') moveFreeCamera(-1, 0);
-      else if (e.code === 'KeyA' || e.code === 'ArrowLeft') moveFreeCamera(0, -1);
-      else if (e.code === 'KeyD' || e.code === 'ArrowRight') moveFreeCamera(0, 1);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [subMode, apiReady, moveFreeCamera]);
+  }, [activated, model.uid]);
 
   const handleRecenter = () => {
     apiRef.current?.recenterCamera();
@@ -214,43 +143,9 @@ export default function SketchfabViewer({
     }
   };
 
-  if (subMode === 'first-person' && supportsFirstPerson) {
-    return (
-      <Suspense
-        fallback={
-          <div className="flex h-full w-full items-center justify-center bg-[#050E17] text-xs uppercase tracking-[0.2em] text-[#D9B77D]">
-            Iniciando exploración 3D en primera persona…
-          </div>
-        }
-      >
-        <WalkableMonumentScene
-          quality={quality}
-          onExit={() => setSubMode('landing')}
-        />
-      </Suspense>
-    );
-  }
-
-  if (subMode === 'kukulcan-light' && supportsKukulcanLight) {
-    return (
-      <Suspense
-        fallback={
-          <div className="flex h-full w-full items-center justify-center bg-[#050E17] text-xs uppercase tracking-[0.2em] text-[#D9B77D]">
-            Iniciando simulación solar didáctica…
-          </div>
-        }
-      >
-        <KukulcanLightLab
-          quality={quality}
-          onExit={() => setSubMode('landing')}
-        />
-      </Suspense>
-    );
-  }
-
   const unavailableOffline = isOfflineConfig || !online;
 
-  if (subMode === 'landing' || unavailableOffline) {
+  if (!activated || unavailableOffline) {
     return (
       <div
         className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#050E17]"
@@ -270,11 +165,7 @@ export default function SketchfabViewer({
         <div className="relative z-10 mx-auto flex max-w-xl flex-col items-center gap-4 px-6 text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#D9B77D]/45 bg-[#050E17]/80 px-3.5 py-1 text-[11px] uppercase tracking-[0.2em] text-[#D9B77D]">
             <Box className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>
-              {model.isScaleModel
-                ? 'Maqueta patrimonial 3D · Observación orbital'
-                : 'Modelo 3D fotogramétrico · Orbital y cámara libre'}
-            </span>
+            <span>Modelo 3D fotogramétrico · Observación orbital</span>
           </div>
 
           <h2 className="font-display text-2xl text-[#F5F0E6] sm:text-3xl">
@@ -286,78 +177,39 @@ export default function SketchfabViewer({
             · {model.license}. {model.note}
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-            {supportsFirstPerson && (
+          {unavailableOffline ? (
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E2B15B]/45 bg-[#050E17]/85 px-4 py-2 text-xs text-[#F7DFB0]">
+              <WifiOff className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>
+                Visor 3D externo no disponible sin conexión (mostrando vista local).
+              </span>
+            </div>
+          ) : (
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
               <button
                 type="button"
-                data-testid="launch-first-person-3d"
-                onClick={() => setSubMode('first-person')}
-                className="inline-flex items-center gap-2 rounded-full bg-[#D9B77D] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#081522] transition-colors hover:bg-[#E7CCA0] cursor-pointer"
+                onClick={() => setActivated(true)}
+                className="inline-flex items-center gap-2 rounded-full bg-[#D9B77D] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#081522] transition-colors hover:bg-[#E7CCA0] cursor-pointer"
               >
-                <Footprints className="h-4 w-4" aria-hidden="true" />
-                <span>Explorar en primera persona (piloto)</span>
+                <Box className="h-4 w-4" aria-hidden="true" />
+                <span>Observar modelo</span>
               </button>
-            )}
-
-            {supportsKukulcanLight && (
-              <button
-                type="button"
-                data-testid="launch-kukulcan-light"
-                onClick={() => setSubMode('kukulcan-light')}
-                className="inline-flex items-center gap-2 rounded-full bg-[#D9B77D] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#081522] transition-colors hover:bg-[#E7CCA0] cursor-pointer"
+              <a
+                href={model.viewerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#F5F0E6]/25 bg-[#050E17]/70 px-4 py-2.5 text-xs text-[#C8C1B4] hover:border-[#D9B77D] hover:text-[#F5F0E6]"
               >
-                <Sun className="h-4 w-4" aria-hidden="true" />
-                <span>Simulación de luz (equinoccio)</span>
-              </button>
-            )}
-
-            {unavailableOffline ? (
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#E2B15B]/45 bg-[#050E17]/85 px-4 py-2 text-xs text-[#F7DFB0]">
-                <WifiOff className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>
-                  Visor Sketchfab externo no disponible sin conexión.
-                </span>
-              </div>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  onClick={() => setSubMode('orbital')}
-                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] transition-colors cursor-pointer ${
-                    supportsFirstPerson || supportsKukulcanLight
-                      ? 'border border-[#D9B77D]/60 bg-[#050E17]/80 text-[#F5F0E6] hover:border-[#D9B77D] hover:text-[#D9B77D]'
-                      : 'bg-[#D9B77D] text-[#081522] hover:bg-[#E7CCA0]'
-                  }`}
-                >
-                  <Box className="h-4 w-4" aria-hidden="true" />
-                  <span>Observar modelo</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSubMode('free-camera')}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#F5F0E6]/30 bg-[#050E17]/75 px-4 py-2.5 text-xs uppercase tracking-[0.14em] text-[#F5F0E6] hover:border-[#D9B77D] hover:text-[#D9B77D] cursor-pointer"
-                >
-                  <Compass className="h-4 w-4 text-[#D9B77D]" aria-hidden="true" />
-                  <span>Explorar libremente</span>
-                </button>
-                <a
-                  href={model.viewerUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#F5F0E6]/25 bg-[#050E17]/70 px-3.5 py-2 text-xs text-[#C8C1B4] hover:border-[#D9B77D] hover:text-[#F5F0E6]"
-                >
-                  <span>Sketchfab</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </>
-            )}
-          </div>
+                <span>Ver en Sketchfab</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          )}
 
           <p className="inline-flex items-center gap-1.5 text-[11px] text-[#C8C1B4]/80">
             <Info className="h-3.5 w-3.5 text-[#D9B77D]" aria-hidden="true" />
             <span>
-              Carga bajo demanda para preservar memoria gráfica. Los visores
-              orbitales externos no simulan caminata con colisiones.
+              Carga bajo demanda. Arrastra con el ratón o pantalla táctil para rotar y acercar.
             </span>
           </p>
         </div>
@@ -381,44 +233,11 @@ export default function SketchfabViewer({
         allowFullScreen
       />
 
-      {/* Controles integrados del visor 3D */}
       <div className="absolute left-5 top-20 z-20 flex flex-wrap items-center gap-1.5 sm:left-8">
-        <button
-          type="button"
-          onClick={() => setSubMode('orbital')}
-          aria-pressed={subMode === 'orbital'}
-          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] backdrop-blur-md cursor-pointer ${
-            subMode === 'orbital'
-              ? 'border-[#D9B77D] bg-[#D9B77D] text-[#081522]'
-              : 'border-[#F5F0E6]/25 bg-[#050E17]/80 text-[#F5F0E6] hover:border-[#D9B77D]'
-          }`}
-        >
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D9B77D]/55 bg-[#050E17]/84 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[#D9B77D] backdrop-blur-md">
           <Box className="h-3 w-3" aria-hidden="true" />
           <span>Observar modelo</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setSubMode('free-camera')}
-          aria-pressed={subMode === 'free-camera'}
-          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] backdrop-blur-md cursor-pointer ${
-            subMode === 'free-camera'
-              ? 'border-[#D9B77D] bg-[#D9B77D] text-[#081522]'
-              : 'border-[#F5F0E6]/25 bg-[#050E17]/80 text-[#F5F0E6] hover:border-[#D9B77D]'
-          }`}
-        >
-          <Compass className="h-3 w-3" aria-hidden="true" />
-          <span>Explorar libremente</span>
-        </button>
-        {supportsFirstPerson && (
-          <button
-            type="button"
-            onClick={() => setSubMode('first-person')}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#D9B77D]/55 bg-[#050E17]/85 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[#D9B77D] backdrop-blur-md hover:bg-[#D9B77D] hover:text-[#081522] cursor-pointer"
-          >
-            <Footprints className="h-3 w-3" aria-hidden="true" />
-            <span>Primera persona</span>
-          </button>
-        )}
+        </span>
         <button
           type="button"
           onClick={handleRecenter}
@@ -439,13 +258,6 @@ export default function SketchfabViewer({
           <span className="hidden sm:inline">Pantalla completa</span>
         </button>
       </div>
-
-      {subMode === 'free-camera' && apiReady && (
-        <div className="pointer-events-none absolute bottom-24 left-5 z-20 hidden sm:block rounded-full border border-[#D9B77D]/40 bg-[#050E17]/82 px-3.5 py-1 text-[10px] text-[#E7CCA0] backdrop-blur-md sm:left-8">
-          Cámara libre activa · Usa W A S D o flechas para desplazar la vista y
-          arrastra para rotar
-        </div>
-      )}
 
       <div className="pointer-events-none absolute top-20 right-6 z-10 hidden lg:flex items-center gap-2 rounded-full border border-[#F5F0E6]/20 bg-[#050E17]/80 px-3.5 py-1 text-[10px] text-[#C8C1B4] backdrop-blur-md">
         <span>

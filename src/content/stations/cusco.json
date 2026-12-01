@@ -36,7 +36,10 @@
       "alt": "Fotografía real de Cusco — vista 1",
       "caption": "Plaza de Armas, Cusco, Perú, 2015-07-31, DD 52",
       "credit": "Diego Delso",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "category": "Paisajes",
+      "attraction": "Cusco",
+      "location": "Cusco"
     },
     {
       "resourceId": "pe-cus-foto-02",
@@ -44,7 +47,10 @@
       "alt": "Fotografía real de Cusco — vista 2",
       "caption": "Iglesia de la Compañía de Jesús, Plaza de Armas, Cusco, Perú, 2015-07-31, DD 58",
       "credit": "Diego Delso",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "category": "Monumentos",
+      "attraction": "Cusco",
+      "location": "Cusco"
     },
     {
       "resourceId": "pe-cus-foto-03",
@@ -52,7 +58,142 @@
       "alt": "Fotografía real de Cusco — vista 3",
       "caption": "Catedral, Plaza de Armas, Cusco, Perú, 2015-07-31, DD 73",
       "credit": "Diego Delso",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "category": "Monumentos",
+      "attraction": "Cusco",
+      "location": "Cusco"
+    },
+    {
+      "resourceId": "gal-cusco-01",
+      "src": "/media/galeria/cusco/cusco-01.jpg",
+      "alt": "Plaza de Armas del Cusco — Catedral, Plaza de Armas, Cusco, Perú, 2015-07-31, DD 57",
+      "caption": "Plaza de Armas del Cusco: Catedral, Plaza de Armas, Cusco, Perú, 2015-07-31, DD 57",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "category": "Monumentos",
+      "attraction": "Plaza de Armas del Cusco",
+      "location": "cusco"
+    },
+    {
+      "resourceId": "gal-cusco-02",
+      "src": "/media/galeria/cusco/cusco-02.jpg",
+      "alt": "Plaza de Armas del Cusco — Catedral, Plaza de Armas, Cusco, Perú, 2015-07-31, DD 77",
+      "caption": "Plaza de Armas del Cusco: Catedral, Plaza de Armas, Cusco, Perú, 2015-07-31, DD 77",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "category": "Monumentos",
+      "attraction": "Plaza de Armas del Cusco",
+      "location": "cusco"
+    },
+    {
+      "resourceId": "gal-cusco-03",
+      "src": "/media/galeria/cusco/cusco-03.jpg",
+      "alt": "Plaza de Armas del Cusco — Catedral, Plaza de Armas, Cusco, Perú, 2015-07-31, DD 78",
+      "caption": "Plaza de Armas del Cusco: Catedral, Plaza de Armas, Cusco, Perú, 2015-07-31, DD 78",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "category": "Monumentos",
+      "attraction": "Plaza de Armas del Cusco",
+      "location": "cusco"
+    },
+    {
+      "resourceId": "gal-cusco-04",
+      "src": "/media/galeria/cusco/cusco-04.jpg",
+      "alt": "Cusco nocturno — Peru - Cusco 008 - night glow of the Plaza de Armas (6967531926)",
+      "caption": "Cusco nocturno: Peru - Cusco 008 - night glow of the Plaza de Armas (6967531926)",
+      "credit": "McKay Savage from London, UK",
+      "license": "CC BY 2.0",
+      "category": "Paisajes",
+      "attraction": "Cusco nocturno",
+      "location": "cusco"
+    },
+    {
+      "resourceId": "gal-cusco-05",
+      "src": "/media/galeria/cusco/cusco-05.jpg",
+      "alt": "Cusco nocturno — Cusco Plaza de Armas by night (6075640362)",
+      "caption": "Cusco nocturno: Cusco Plaza de Armas by night (6075640362)",
+      "credit": "sergejf",
+      "license": "CC BY-SA 2.0",
+      "category": "Paisajes",
+      "attraction": "Cusco nocturno",
+      "location": "cusco"
+    },
+    {
+      "resourceId": "gal-cusco-06",
+      "src": "/media/galeria/cusco/cusco-06.jpg",
+      "alt": "Cusco nocturno — 2013-02-15 Plaza de Armas (Cusco)",
+      "caption": "Cusco nocturno: 2013-02-15 Plaza de Armas (Cusco)",
+      "credit": "Shinji",
+      "license": "CC BY 2.0",
+      "category": "Paisajes",
+      "attraction": "Cusco nocturno",
+      "location": "cusco"
+    },
+    {
+      "resourceId": "gal-cusco-07",
+      "src": "/media/galeria/cusco/cusco-07.jpg",
+      "alt": "Qorikancha (Templo del Sol) — Cusco Coricancha Inti-Huasi main view",
+      "caption": "Qorikancha (Templo del Sol): Cusco Coricancha Inti-Huasi main view",
+      "credit": "Håkan Svensson (Xauxa)",
+      "license": "CC BY 2.5",
+      "category": "Arquitectura",
+      "attraction": "Qorikancha (Templo del Sol)",
+      "location": "cusco"
+    },
+    {
+      "resourceId": "gal-cusco-08",
+      "src": "/media/galeria/cusco/cusco-08.jpg",
+      "alt": "Qorikancha (Templo del Sol) — Peru - Cusco 177 - Qorikancha windows (8111182166)",
+      "caption": "Qorikancha (Templo del Sol): Peru - Cusco 177 - Qorikancha windows (8111182166)",
+      "credit": "McKay Savage from London, UK",
+      "license": "CC BY 2.0",
+      "category": "Arquitectura",
+      "attraction": "Qorikancha (Templo del Sol)",
+      "location": "cusco"
+    },
+    {
+      "resourceId": "gal-cusco-09",
+      "src": "/media/galeria/cusco/cusco-09.jpg",
+      "alt": "Qorikancha (Templo del Sol) — Peru - Cusco 023 - Qorikancha (7084772615)",
+      "caption": "Qorikancha (Templo del Sol): Peru - Cusco 023 - Qorikancha (7084772615)",
+      "credit": "McKay Savage from London, UK",
+      "license": "CC BY 2.0",
+      "category": "Arquitectura",
+      "attraction": "Qorikancha (Templo del Sol)",
+      "location": "cusco"
+    },
+    {
+      "resourceId": "gal-cusco-10",
+      "src": "/media/galeria/cusco/cusco-10.jpg",
+      "alt": "Sacsayhuamán — Sacsayhuamán, Cusco, Perú, 2015-07-31, DD 05",
+      "caption": "Sacsayhuamán: Sacsayhuamán, Cusco, Perú, 2015-07-31, DD 05",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "category": "Monumentos",
+      "attraction": "Sacsayhuamán",
+      "location": "cusco"
+    },
+    {
+      "resourceId": "gal-cusco-11",
+      "src": "/media/galeria/cusco/cusco-11.jpg",
+      "alt": "Sacsayhuamán — Sacsayhuamán, Cusco, Perú, 2015-07-31, DD 28-30 PAN",
+      "caption": "Sacsayhuamán: Sacsayhuamán, Cusco, Perú, 2015-07-31, DD 28-30 PAN",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "category": "Monumentos",
+      "attraction": "Sacsayhuamán",
+      "location": "cusco"
+    },
+    {
+      "resourceId": "gal-cusco-12",
+      "src": "/media/galeria/cusco/cusco-12.jpg",
+      "alt": "Sacsayhuamán — Sacsayhuamán, Cusco, Perú, 2015-07-31, DD 31",
+      "caption": "Sacsayhuamán: Sacsayhuamán, Cusco, Perú, 2015-07-31, DD 31",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "category": "Monumentos",
+      "attraction": "Sacsayhuamán",
+      "location": "cusco"
     }
   ],
   "panorama": {
@@ -65,18 +206,7 @@
     "defaultYaw": 0,
     "defaultPitch": 0
   },
-  "model3d": {
-    "resourceId": "skf-cusco-qorikancha",
-    "kind": "sketchfab",
-    "uid": "8168587e5f454700bf9937805a41cff8",
-    "title": "Maqueta del Qorikancha — Cusco",
-    "author": "Ministerio de Cultura Perú",
-    "license": "CC Attribution",
-    "viewerUrl": "https://sketchfab.com/3d-models/maqueta-qorikancha-8168587e5f454700bf9937805a41cff8",
-    "posterSrc": "/media/peru/cusco/hero.jpg",
-    "isScaleModel": true,
-    "note": "Maqueta patrimonial oficial (representación a escala del recinto inca)."
-  },
+  "model3d": null,
   "hotspots": [
     {
       "id": "cus-plaza",
@@ -227,6 +357,18 @@
   "arrivalTransition": "flight",
   "panoramas": [
     {
+      "resourceId": "pano-cusco-plaza-360cities",
+      "kind": "embed-360cities",
+      "src": "/media/peru/cusco/hero.jpg",
+      "embedUrl": "https://www.360cities.net/embed_iframe/cusco-plaza-de-armas-main-square-of-the-famous-city-of-cusco-with-the-cathedra-in-peru",
+      "title": "Plaza de Armas del Cusco (HD)",
+      "credit": "360Cities",
+      "license": "360Cities Embed oficial",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0
+    },
+    {
       "resourceId": "pano-cusco-360",
       "src": "/media/panoramas/cusco-360.jpg",
       "title": "Catedral del Cusco (Plaza de Armas)",
@@ -252,7 +394,8 @@
           "pitch": -0.08,
           "label": "Templo de la Sagrada Familia"
         }
-      ]
+      ],
+      "kind": "local-equirectangular"
     },
     {
       "resourceId": "pano-cusco-plaza-centro-360",
@@ -280,7 +423,8 @@
           "pitch": -0.08,
           "label": "Templo de la Sagrada Familia"
         }
-      ]
+      ],
+      "kind": "local-equirectangular"
     },
     {
       "resourceId": "pano-cusco-sagrada-familia-360",
@@ -308,7 +452,71 @@
           "pitch": -0.08,
           "label": "Atrio de la Catedral"
         }
-      ]
+      ],
+      "kind": "local-equirectangular"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cus-main",
+      "title": "Capital del Tahuantinsuyo",
+      "subtitle": "Cusco",
+      "kind": "principal",
+      "imageSrc": "/media/peru/cusco/hero.jpg",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "description": "Ciudad histórica a más de 3 300 metros de altitud donde la arquitectura inca y colonial conviven alrededor de la Plaza de Armas y el Qorikancha.",
+      "source": "UNESCO — Cusco",
+      "ambientProfile": "andean",
+      "secondaryImageSrc": "/media/galeria/cusco/cusco-04.jpg",
+      "secondaryLabel": "Cusco nocturno"
+    },
+    {
+      "id": "cus-plaza",
+      "title": "Plaza de Armas",
+      "subtitle": "Día y noche en Huacaypata",
+      "kind": "atractivo",
+      "imageSrc": "/media/galeria/cusco/cusco-01.jpg",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "description": "Antiguo centro ceremonial inca rodeado hoy por la Catedral y la Iglesia de la Compañía de Jesús.",
+      "source": "Perú Travel — Cusco",
+      "secondaryImageSrc": "/media/galeria/cusco/cusco-04.jpg",
+      "secondaryLabel": "Vista nocturna",
+      "linkedPanoramaId": "pano-cusco-plaza-360cities"
+    },
+    {
+      "id": "cus-qori",
+      "title": "Qorikancha (Templo del Sol)",
+      "subtitle": "Ingeniería inca antisísmica",
+      "kind": "arquitectura",
+      "imageSrc": "/media/hotspots/cusco-qorikancha.jpg",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "description": "Muros de piedra finamente ensamblada sin argamasa que sostienen el conjunto de Santo Domingo.",
+      "source": "Ministerio de Cultura Perú"
+    },
+    {
+      "id": "cus-sacsa",
+      "title": "Sacsayhuamán",
+      "subtitle": "Fortaleza megalítica",
+      "kind": "atractivo",
+      "imageSrc": "/media/galeria/cusco/cusco-10.jpg",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "description": "Imponentes baluartes en zigzag construidos con bloques calizos ciclópeos sobre la ciudad.",
+      "source": "Perú Travel — Cusco"
+    },
+    {
+      "id": "cus-sanblas",
+      "title": "Barrio de San Blas",
+      "subtitle": "Artesanos y calles empedradas",
+      "kind": "cultura",
+      "imageSrc": "/media/galeria/cusco/cusco-01.jpg",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "description": "Cuestas históricas, talleres de imaginería andina y miradores tradicionales.",
+      "source": "Perú Travel — Cusco"
     }
   ]
 }

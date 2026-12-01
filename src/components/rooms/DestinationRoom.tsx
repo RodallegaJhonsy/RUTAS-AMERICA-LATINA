@@ -7,9 +7,9 @@ import {
 import type { RoomId, StationTransitionKind } from '@/content/schemas';
 import { DestinationWelcome } from '@/components/destination/DestinationWelcome';
 import { InteractiveRouteMap } from '@/components/destination/InteractiveRouteMap';
-import { PackageDetailsDrawer } from '@/components/destination/PackageDetailsDrawer';
 import { StationExperienceEngine } from '@/components/station/StationExperienceEngine';
 import { StationTransitionOverlay } from '@/components/station/StationTransitionOverlay';
+import { FlightSimulationOverlay } from '@/components/travel/FlightSimulationOverlay';
 import { audioService } from '@/experience/audioService';
 import { useExperienceStore } from '@/stores/experienceStore';
 
@@ -39,7 +39,7 @@ export default function DestinationRoom({
   onNavigate,
 }: DestinationRoomProps): ReactElement {
   const [mapOpen, setMapOpen] = useState(false);
-  const [packageOpen, setPackageOpen] = useState(false);
+  const [replayFlightOpen, setReplayFlightOpen] = useState(false);
   const [pendingTransition, setPendingTransition] =
     useState<PendingTransition | null>(null);
 
@@ -52,7 +52,7 @@ export default function DestinationRoom({
 
   useEffect(() => {
     setMapOpen(false);
-    setPackageOpen(false);
+    setReplayFlightOpen(false);
     if (!stationSlug) {
       audioService.stopNarration();
       audioService.setAmbientProfile(
@@ -93,11 +93,12 @@ export default function DestinationRoom({
           if (timerRef.current !== null) {
             window.clearTimeout(timerRef.current);
           }
+          const duration = kind === 'train' ? 2400 : 950;
           timerRef.current = window.setTimeout(() => {
             timerRef.current = null;
             setPendingTransition(null);
             onNavigate(nextPath);
-          }, 920);
+          }, duration);
           return;
         }
       }
@@ -130,7 +131,6 @@ export default function DestinationRoom({
           onMenuOpenChange={onMenuOpenChange}
           onNavigate={handleNavigateWithTransition}
           onOpenMap={() => setMapOpen(true)}
-          onOpenPackage={() => setPackageOpen(true)}
         />
       ) : (
         <DestinationWelcome
@@ -142,7 +142,7 @@ export default function DestinationRoom({
           onMenuOpenChange={onMenuOpenChange}
           onNavigate={handleNavigateWithTransition}
           onOpenMap={() => setMapOpen(true)}
-          onOpenPackage={() => setPackageOpen(true)}
+          onReplayFlight={() => setReplayFlightOpen(true)}
         />
       )}
 
@@ -158,12 +158,13 @@ export default function DestinationRoom({
         onReturnToEarth={() => onNavigate('/')}
       />
 
-      <PackageDetailsDrawer
-        open={packageOpen}
-        destination={destination}
-        onClose={() => setPackageOpen(false)}
-        onGoToSimulator={() => onNavigate('/sala/simulador')}
-      />
+      {replayFlightOpen && (
+        <FlightSimulationOverlay
+          destinationId={destinationId}
+          reducedMotion={reducedMotion}
+          onComplete={() => setReplayFlightOpen(false)}
+        />
+      )}
 
       <StationTransitionOverlay
         active={Boolean(pendingTransition)}

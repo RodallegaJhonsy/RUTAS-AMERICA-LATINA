@@ -3,7 +3,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Map as MapIcon,
-  Package,
+  Plane,
 } from 'lucide-react';
 import type { Destination, RoomId, Station } from '@/content/schemas';
 import { useExperienceStore } from '@/stores/experienceStore';
@@ -23,7 +23,7 @@ export interface DestinationWelcomeProps {
   onMenuOpenChange: (open: boolean) => void;
   onNavigate: (path: string) => void;
   onOpenMap: () => void;
-  onOpenPackage: () => void;
+  onReplayFlight?: () => void;
 }
 
 /**
@@ -39,7 +39,7 @@ export function DestinationWelcome({
   onMenuOpenChange,
   onNavigate,
   onOpenMap,
-  onOpenPackage,
+  onReplayFlight,
 }: DestinationWelcomeProps): ReactElement {
   const reducedMotion = useExperienceStore((s) => s.reducedMotion);
   const visitedStations = useExperienceStore((s) => s.visitedStations);
@@ -143,14 +143,16 @@ export function DestinationWelcome({
               <span>Explorar mapa</span>
             </button>
 
-            <button
-              type="button"
-              onClick={onOpenPackage}
-              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2.5 text-xs tracking-[0.14em] uppercase text-[#F5F0E6]/85 hover:text-[#D9B77D] cursor-pointer"
-            >
-              <Package className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Ver paquete</span>
-            </button>
+            {onReplayFlight && (
+              <button
+                type="button"
+                onClick={onReplayFlight}
+                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2.5 text-xs tracking-[0.14em] uppercase text-[#F5F0E6]/80 hover:text-[#D9B77D] cursor-pointer"
+              >
+                <Plane className="h-3.5 w-3.5 text-[#D9B77D]" aria-hidden="true" />
+                <span>Repetir vuelo</span>
+              </button>
+            )}
           </div>
         </div>
 

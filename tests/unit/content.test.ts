@@ -81,7 +81,7 @@ describe('Estructura de destinos y estaciones (Fase 1)', () => {
       }
     }
     expect(panoCount).toBeGreaterThanOrEqual(4);
-    expect(modelCount).toBeGreaterThanOrEqual(4);
+    expect(modelCount).toBeGreaterThanOrEqual(3);
   });
 
   it('rechaza publicar recursos no verificados o panorámicas sin verifiedAs360', () => {

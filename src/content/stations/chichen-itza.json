@@ -36,7 +36,10 @@
       "alt": "Fotografía real de Chichén Itzá — vista 1",
       "caption": "Chichen Itza 3",
       "credit": "Daniel Schwen",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "category": "Paisajes",
+      "attraction": "Chichén Itzá",
+      "location": "Chichén Itzá"
     },
     {
       "resourceId": "me-chi-foto-02",
@@ -44,7 +47,10 @@
       "alt": "Fotografía real de Chichén Itzá — vista 2",
       "caption": "Chichen Itza, El Castillo (14180679857)",
       "credit": "Arian Zwegers from Brussels, Belgium",
-      "license": "CC BY 2.0"
+      "license": "CC BY 2.0",
+      "category": "Monumentos",
+      "attraction": "Chichén Itzá",
+      "location": "Chichén Itzá"
     },
     {
       "resourceId": "me-chi-foto-03",
@@ -52,21 +58,134 @@
       "alt": "Fotografía real de Chichén Itzá — vista 3",
       "caption": "El Castillo Stitch 2008 Edit 1",
       "credit": "Fcb981",
-      "license": "CC BY-SA 3.0"
+      "license": "CC BY-SA 3.0",
+      "category": "Monumentos",
+      "attraction": "Chichén Itzá",
+      "location": "Chichén Itzá"
+    },
+    {
+      "resourceId": "gal-chichen-itza-01",
+      "src": "/media/galeria/chichen-itza/chichen-itza-01.jpg",
+      "alt": "Pirámide de Kukulcán — El Castillo Stitch 2008 Edit 1",
+      "caption": "Pirámide de Kukulcán: El Castillo Stitch 2008 Edit 1",
+      "credit": "Fcb981",
+      "license": "CC BY-SA 3.0",
+      "category": "Monumentos",
+      "attraction": "Pirámide de Kukulcán",
+      "location": "chichen-itza"
+    },
+    {
+      "resourceId": "gal-chichen-itza-02",
+      "src": "/media/galeria/chichen-itza/chichen-itza-02.jpg",
+      "alt": "Pirámide de Kukulcán — El Castillo Stitch 2008 Edit 2",
+      "caption": "Pirámide de Kukulcán: El Castillo Stitch 2008 Edit 2",
+      "credit": "Fcb981",
+      "license": "CC BY-SA 3.0",
+      "category": "Monumentos",
+      "attraction": "Pirámide de Kukulcán",
+      "location": "chichen-itza"
+    },
+    {
+      "resourceId": "gal-chichen-itza-03",
+      "src": "/media/galeria/chichen-itza/chichen-itza-03.jpg",
+      "alt": "Pirámide de Kukulcán — Chichen Itza 2",
+      "caption": "Pirámide de Kukulcán: Chichen Itza 2",
+      "credit": "Daniel Schwen",
+      "license": "CC BY-SA 4.0",
+      "category": "Monumentos",
+      "attraction": "Pirámide de Kukulcán",
+      "location": "chichen-itza"
+    },
+    {
+      "resourceId": "gal-chichen-itza-04",
+      "src": "/media/galeria/chichen-itza/chichen-itza-04.jpg",
+      "alt": "Gran Juego de Pelota — Warriors relief carving Chichen Itza 03 2011 1434",
+      "caption": "Gran Juego de Pelota: Warriors relief carving Chichen Itza 03 2011 1434",
+      "credit": "Mariordo (Mario Roberto Durán Ortiz)",
+      "license": "CC BY-SA 4.0",
+      "category": "Arquitectura",
+      "attraction": "Gran Juego de Pelota",
+      "location": "chichen-itza"
+    },
+    {
+      "resourceId": "gal-chichen-itza-05",
+      "src": "/media/galeria/chichen-itza/chichen-itza-05.jpg",
+      "alt": "Gran Juego de Pelota — Great Ball Court - Chichen Itza 2024",
+      "caption": "Gran Juego de Pelota: Great Ball Court - Chichen Itza 2024",
+      "credit": "edenpictures",
+      "license": "CC BY 2.0",
+      "category": "Arquitectura",
+      "attraction": "Gran Juego de Pelota",
+      "location": "chichen-itza"
+    },
+    {
+      "resourceId": "gal-chichen-itza-06",
+      "src": "/media/galeria/chichen-itza/chichen-itza-06.jpg",
+      "alt": "Templo de los Guerreros — Chichen Itza 1",
+      "caption": "Templo de los Guerreros: Chichen Itza 1",
+      "credit": "Daniel Schwen",
+      "license": "CC BY-SA 4.0",
+      "category": "Monumentos",
+      "attraction": "Templo de los Guerreros",
+      "location": "chichen-itza"
+    },
+    {
+      "resourceId": "gal-chichen-itza-07",
+      "src": "/media/galeria/chichen-itza/chichen-itza-07.jpg",
+      "alt": "Templo de los Guerreros — Temple of the Warriors - Chichen Itza 2024",
+      "caption": "Templo de los Guerreros: Temple of the Warriors - Chichen Itza 2024",
+      "credit": "edenpictures",
+      "license": "CC BY 2.0",
+      "category": "Monumentos",
+      "attraction": "Templo de los Guerreros",
+      "location": "chichen-itza"
+    },
+    {
+      "resourceId": "gal-chichen-itza-08",
+      "src": "/media/galeria/chichen-itza/chichen-itza-08.jpg",
+      "alt": "El Caracol (Observatorio) — Chichen Itza Observatory 2 1",
+      "caption": "El Caracol (Observatorio): Chichen Itza Observatory 2 1",
+      "credit": "Fcb981",
+      "license": "CC BY-SA 3.0",
+      "category": "Historia",
+      "attraction": "El Caracol (Observatorio)",
+      "location": "chichen-itza"
+    },
+    {
+      "resourceId": "gal-chichen-itza-09",
+      "src": "/media/galeria/chichen-itza/chichen-itza-09.jpg",
+      "alt": "El Caracol (Observatorio) — Chichen Itza Junio 1973 - El Caracol Complex",
+      "caption": "El Caracol (Observatorio): Chichen Itza Junio 1973 - El Caracol Complex",
+      "credit": "As described in source.   Please credit \"Family photo c",
+      "license": "CC BY-SA 4.0",
+      "category": "Historia",
+      "attraction": "El Caracol (Observatorio)",
+      "location": "chichen-itza"
     }
   ],
-  "panorama": null,
+  "panorama": {
+    "resourceId": "pano-chichen-kukulcan",
+    "kind": "embed-360cities",
+    "src": "/media/mexico/chichen-itza/hero.jpg",
+    "embedUrl": "https://www.360cities.net/embed_iframe/temple-of-kukulkan-el-castillo-in-chichen-itza-mexico",
+    "title": "Templo de Kukulcán (El Castillo)",
+    "credit": "360Cities",
+    "license": "360Cities Embed oficial",
+    "verifiedAs360": true,
+    "defaultYaw": 0,
+    "defaultPitch": 0
+  },
   "model3d": {
     "resourceId": "skf-chichen-el-castillo",
     "kind": "sketchfab",
     "uid": "1624b224a7514762baf9025e6fe7dc4f",
-    "title": "El Castillo (Templo de Kukulkán) — Chichén Itzá",
+    "title": "Templo de Kukulcán (El Castillo) — Chichén Itzá",
     "author": "CyArk",
     "license": "Sketchfab Embed autorizado",
     "viewerUrl": "https://sketchfab.com/3d-models/el-castillo-at-chichen-itza-1624b224a7514762baf9025e6fe7dc4f",
     "posterSrc": "/media/mexico/chichen-itza/hero.jpg",
     "isScaleModel": false,
-    "note": "Registro tridimensional fotogramétrico y láser de CyArk."
+    "note": "Documentación fotogramétrica oficial de CyArk."
   },
   "hotspots": [
     {
@@ -196,5 +315,92 @@
   },
   "contentStatus": "VERIFICADO",
   "ambientEffect": "chichen-sunbeams",
-  "arrivalTransition": "flight"
+  "arrivalTransition": "flight",
+  "panoramas": [
+    {
+      "resourceId": "pano-chichen-kukulcan",
+      "kind": "embed-360cities",
+      "src": "/media/mexico/chichen-itza/hero.jpg",
+      "embedUrl": "https://www.360cities.net/embed_iframe/temple-of-kukulkan-el-castillo-in-chichen-itza-mexico",
+      "title": "Templo de Kukulcán (El Castillo)",
+      "credit": "360Cities",
+      "license": "360Cities Embed oficial",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0
+    },
+    {
+      "resourceId": "pano-chichen-juego-pelota",
+      "kind": "embed-360cities",
+      "src": "/media/mexico/chichen-itza/gallery-1.jpg",
+      "embedUrl": "https://www.360cities.net/embed_iframe/ball-play-court-in-chichen-itza-mexico",
+      "title": "Gran Juego de Pelota",
+      "credit": "360Cities",
+      "license": "360Cities Embed oficial",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0
+    }
+  ],
+  "scenes": [
+    {
+      "id": "chi-main",
+      "title": "Ciudad Maya",
+      "subtitle": "Chichén Itzá",
+      "kind": "principal",
+      "imageSrc": "/media/mexico/chichen-itza/hero.jpg",
+      "credit": "Daniel Schwen",
+      "license": "CC BY-SA 4.0",
+      "description": "Emblemática ciudad maya cuyo Templo de Kukulkán refleja el conocimiento calendárico y arquitectónico de Mesoamérica.",
+      "source": "UNESCO / INAH",
+      "ambientProfile": "nature"
+    },
+    {
+      "id": "chi-kukulcan",
+      "title": "Pirámide de Kukulcán",
+      "subtitle": "Astronomía en piedra",
+      "kind": "atractivo",
+      "imageSrc": "/media/galeria/chichen-itza/chichen-itza-01.jpg",
+      "credit": "Fcb981",
+      "license": "CC BY-SA 3.0",
+      "description": "Sus 365 escalones representan el calendario solar; en los equinoccios la luz dibuja el descenso de la serpiente emplumada.",
+      "source": "INAH / CyArk",
+      "linkedPanoramaId": "pano-chichen-kukulcan",
+      "linkedMode": "3d"
+    },
+    {
+      "id": "chi-pelota",
+      "title": "Gran Juego de Pelota",
+      "subtitle": "Arquitectura ceremonial",
+      "kind": "arquitectura",
+      "imageSrc": "/media/galeria/chichen-itza/chichen-itza-04.jpg",
+      "credit": "Mariordo (Mario Roberto Durán Ortiz)",
+      "license": "CC BY-SA 4.0",
+      "description": "El campo de juego ritual más grande de Mesoamérica, célebre por su acústica singular.",
+      "source": "INAH — Chichén Itzá",
+      "linkedPanoramaId": "pano-chichen-juego-pelota"
+    },
+    {
+      "id": "chi-guerreros",
+      "title": "Templo de los Guerreros",
+      "subtitle": "Columnatas mayas",
+      "kind": "atractivo",
+      "imageSrc": "/media/galeria/chichen-itza/chichen-itza-06.jpg",
+      "credit": "Daniel Schwen",
+      "license": "CC BY-SA 4.0",
+      "description": "Bosque de columnas talladas y plataforma ceremonial del periodo posclásico maya-tolteca.",
+      "source": "UNESCO — Chichén Itzá"
+    },
+    {
+      "id": "chi-caracol",
+      "title": "El Caracol (Observatorio)",
+      "subtitle": "Ciencia maya",
+      "kind": "arquitectura",
+      "imageSrc": "/media/galeria/chichen-itza/chichen-itza-08.jpg",
+      "credit": "Fcb981",
+      "license": "CC BY-SA 3.0",
+      "description": "Torre circular orientada a la observación de Venus y los solsticios.",
+      "source": "INAH — Chichén Itzá"
+    }
+  ]
 }

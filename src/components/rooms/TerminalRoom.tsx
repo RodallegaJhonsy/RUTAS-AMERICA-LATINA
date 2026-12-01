@@ -7,10 +7,11 @@ import {
   useState,
   type ReactElement,
 } from 'react';
-import { Plane, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { GLOBE_DESTINATIONS, detectWebGLSupport } from '@/lib/geo';
 import { audioService } from '@/experience/audioService';
 import { useExperienceStore } from '@/stores/experienceStore';
+import { FlightSimulationOverlay } from '@/components/travel/FlightSimulationOverlay';
 import {
   AudioControls,
   BrandLogo,
@@ -33,7 +34,7 @@ export default function TerminalRoom({
   const [mounted, setMounted] = useState(false);
   const [webglAvailable, setWebglAvailable] = useState(true);
   const [flyingTo, setFlyingTo] = useState<'mexico' | 'peru' | null>(null);
-  const [fadingOut, setFadingOut] = useState(false);
+  const [cabinActive, setCabinActive] = useState(false);
 
   const fadeTimerRef = useRef<number | null>(null);
   const rotationAngleRef = useRef<number>(0);
@@ -47,7 +48,7 @@ export default function TerminalRoom({
     setMounted(true);
     setWebglAvailable(detectWebGLSupport());
     setFlyingTo(null);
-    setFadingOut(false);
+    setCabinActive(false);
 
     return () => {
       if (fadeTimerRef.current !== null) {
@@ -63,20 +64,14 @@ export default function TerminalRoom({
       if (flyingTo) return;
       setFlyingTo(id);
       audioService.playTransitionCue('flight');
-      const alreadyFlew =
-        typeof window !== 'undefined' &&
-        window.sessionStorage.getItem(`ral-flight-${id}`) === '1';
-      if (typeof window !== 'undefined') {
-        window.sessionStorage.setItem(`ral-flight-${id}`, '1');
-      }
-      const fadeDelay = reducedMotion ? 80 : alreadyFlew ? 420 : 920;
+      const delay = reducedMotion ? 120 : 850;
       if (fadeTimerRef.current !== null) {
         window.clearTimeout(fadeTimerRef.current);
       }
       fadeTimerRef.current = window.setTimeout(() => {
-        setFadingOut(true);
+        setCabinActive(true);
         fadeTimerRef.current = null;
-      }, fadeDelay);
+      }, delay);
     },
     [flyingTo, reducedMotion],
   );
@@ -87,18 +82,24 @@ export default function TerminalRoom({
         window.clearTimeout(fadeTimerRef.current);
         fadeTimerRef.current = null;
       }
-      onNavigate(`/sala/${id}`);
+      setCabinActive(true);
+      if (reducedMotion) {
+        onNavigate(`/sala/${id}`);
+      }
     },
-    [onNavigate],
+    [onNavigate, reducedMotion],
   );
 
-  const handleSkipTransition = useCallback(() => {
+  const handleFinishCabin = useCallback(() => {
     if (!flyingTo) return;
     if (fadeTimerRef.current !== null) {
       window.clearTimeout(fadeTimerRef.current);
       fadeTimerRef.current = null;
     }
-    onNavigate(`/sala/${flyingTo}`);
+    const dest = flyingTo;
+    setCabinActive(false);
+    setFlyingTo(null);
+    onNavigate(`/sala/${dest}`);
   }, [flyingTo, onNavigate]);
 
   const handleContextLost = useCallback(() => {
@@ -262,70 +263,19 @@ export default function TerminalRoom({
         </div>
       </div>
 
-      {/* Velo cinematográfico aéreo de transición con vista de vuelo, nubes, ruta y opción de omitir */}
-      <div
-        data-testid="flight-transition-overlay"
-        aria-live="polite"
-        className={`fixed inset-0 z-40 flex flex-col items-center justify-center gap-4 overflow-hidden bg-[radial-gradient(ellipse_at_center,rgba(18,44,72,0.92)_0%,rgba(2,6,13,0.99)_74%)] transition-opacity duration-500 ${
-          fadingOut
-            ? 'pointer-events-auto opacity-100'
-            : 'pointer-events-none opacity-0'
-        }`}
-      >
-        {flyingTo && (
-          <>
-            {!reducedMotion && (
-              <div
-                aria-hidden="true"
-                className="flight-clouds pointer-events-none absolute inset-0"
-              />
-            )}
-            {/* Marco sutil de ventana aérea y ruta animada */}
-            <div className="relative z-10 flex flex-col items-center gap-3 rounded-[28px] border border-[#D9B77D]/35 bg-[#050E17]/65 px-8 py-7 text-center backdrop-blur-md shadow-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#D9B77D]/45 bg-[#081522]/85 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D9B77D]">
-                <Plane className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>
-                  Vuelo panorámico ·{' '}
-                  {flyingTo === 'mexico' ? 'Rumbo Norte (MX)' : 'Rumbo Andino (PE)'}
-                </span>
-              </div>
+      {/* Simulación completa dentro del avión comercial (Embarque -> Despegue -> Vuelo -> Descenso -> Llegada) */}
+      {flyingTo && cabinActive && (
+        <FlightSimulationOverlay
+          destinationId={flyingTo}
+          reducedMotion={reducedMotion}
+          onComplete={handleFinishCabin}
+        />
+      )}
 
-              <svg
-                viewBox="0 0 260 36"
-                className="h-9 w-60 opacity-90"
-                aria-hidden="true"
-              >
-                <path
-                  d="M16 28 Q130 2 244 24"
-                  fill="none"
-                  stroke="#D9B77D"
-                  strokeWidth="1.5"
-                  strokeDasharray="4 4"
-                />
-                <circle cx="16" cy="28" r="3" fill="#F5F0E6" />
-                <circle cx="244" cy="24" r="4" fill="#D9B77D" />
-              </svg>
-
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#D9B77D]">
-                {flyingTo === 'mexico'
-                  ? 'Entre culturas y tradiciones'
-                  : 'Un viaje hacia la historia de los Incas'}
-              </p>
-              <p className="font-display text-3xl tracking-[0.12em] uppercase text-[#F5F0E6] sm:text-5xl">
-                {flyingTo === 'mexico' ? 'México Mágico' : 'Perú Ancestral'}
-              </p>
-              <p className="text-[10px] tracking-wider text-[#C8C1B4]/80">
-                Ambientación aérea · Simulación académica
-              </p>
-            </div>
-          </>
-        )}
-      </div>
-
-      {flyingTo && (
+      {flyingTo && !cabinActive && (
         <button
           type="button"
-          onClick={handleSkipTransition}
+          onClick={handleFinishCabin}
           className="fixed bottom-6 right-6 z-50 rounded-full border border-[#F5F0E6]/35 bg-[#050E17]/80 px-4 py-1.5 text-[11px] uppercase tracking-[0.16em] text-[#F5F0E6] backdrop-blur-md hover:border-[#D9B77D] hover:text-[#D9B77D] cursor-pointer"
         >
           Omitir transición

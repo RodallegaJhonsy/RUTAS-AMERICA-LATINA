@@ -36,7 +36,10 @@
       "alt": "Fotografía real de Valle Sagrado — vista 1",
       "caption": "Peru - Sacred Valley & Incan Ruins 184 - Pisac (8114536524)",
       "credit": "McKay Savage from London, UK",
-      "license": "CC BY 2.0"
+      "license": "CC BY 2.0",
+      "category": "Paisajes",
+      "attraction": "Valle Sagrado",
+      "location": "Valle Sagrado"
     },
     {
       "resourceId": "pe-val-foto-02",
@@ -44,7 +47,10 @@
       "alt": "Fotografía real de Valle Sagrado — vista 2",
       "caption": "Peru - Sacred Valley & Incan Ruins 189 - Pisac (8114549241)",
       "credit": "McKay Savage from London, UK",
-      "license": "CC BY 2.0"
+      "license": "CC BY 2.0",
+      "category": "Monumentos",
+      "attraction": "Valle Sagrado",
+      "location": "Valle Sagrado"
     },
     {
       "resourceId": "pe-val-foto-03",
@@ -52,7 +58,109 @@
       "alt": "Fotografía real de Valle Sagrado — vista 3",
       "caption": "Peru - Sacred Valley & Incan Ruins 190 - Pisac (8114548819)",
       "credit": "McKay Savage from London, UK",
-      "license": "CC BY 2.0"
+      "license": "CC BY 2.0",
+      "category": "Monumentos",
+      "attraction": "Valle Sagrado",
+      "location": "Valle Sagrado"
+    },
+    {
+      "resourceId": "gal-valle-sagrado-01",
+      "src": "/media/galeria/valle-sagrado/valle-sagrado-01.jpg",
+      "alt": "Parque Arqueológico de Písac — Peru - Sacred Valley & Incan Ruins 192 - Pisac (8114562028)",
+      "caption": "Parque Arqueológico de Písac: Peru - Sacred Valley & Incan Ruins 192 - Pisac (8114562028)",
+      "credit": "McKay Savage from London, UK",
+      "license": "CC BY 2.0",
+      "category": "Monumentos",
+      "attraction": "Parque Arqueológico de Písac",
+      "location": "valle-sagrado"
+    },
+    {
+      "resourceId": "gal-valle-sagrado-02",
+      "src": "/media/galeria/valle-sagrado/valle-sagrado-02.jpg",
+      "alt": "Parque Arqueológico de Písac — 1 panorama pisac ruins peru 2014",
+      "caption": "Parque Arqueológico de Písac: 1 panorama pisac ruins peru 2014",
+      "credit": "Chensiyuan",
+      "license": "CC BY-SA 3.0",
+      "category": "Monumentos",
+      "attraction": "Parque Arqueológico de Písac",
+      "location": "valle-sagrado"
+    },
+    {
+      "resourceId": "gal-valle-sagrado-03",
+      "src": "/media/galeria/valle-sagrado/valle-sagrado-03.jpg",
+      "alt": "Parque Arqueológico de Písac — Inca ruins in Pisac, Peru - panoramio",
+      "caption": "Parque Arqueológico de Písac: Inca ruins in Pisac, Peru - panoramio",
+      "credit": "Eduardo Manchon",
+      "license": "CC BY-SA 3.0",
+      "category": "Monumentos",
+      "attraction": "Parque Arqueológico de Písac",
+      "location": "valle-sagrado"
+    },
+    {
+      "resourceId": "gal-valle-sagrado-04",
+      "src": "/media/galeria/valle-sagrado/valle-sagrado-04.jpg",
+      "alt": "Terrazas circulares de Moray — Moray - Qechuyoq",
+      "caption": "Terrazas circulares de Moray: Moray - Qechuyoq",
+      "credit": "Philipp Weigell",
+      "license": "CC BY 3.0",
+      "category": "Arquitectura",
+      "attraction": "Terrazas circulares de Moray",
+      "location": "valle-sagrado"
+    },
+    {
+      "resourceId": "gal-valle-sagrado-05",
+      "src": "/media/galeria/valle-sagrado/valle-sagrado-05.jpg",
+      "alt": "Terrazas circulares de Moray — Green Moray Eel (Gymnothorax funebris), Cozumel",
+      "caption": "Terrazas circulares de Moray: Green Moray Eel (Gymnothorax funebris), Cozumel",
+      "credit": "P.Lindgren",
+      "license": "CC BY-SA 3.0",
+      "category": "Arquitectura",
+      "attraction": "Terrazas circulares de Moray",
+      "location": "valle-sagrado"
+    },
+    {
+      "resourceId": "gal-valle-sagrado-06",
+      "src": "/media/galeria/valle-sagrado/valle-sagrado-06.jpg",
+      "alt": "Terrazas circulares de Moray — Moray, Peru - Laslovarga (6)",
+      "caption": "Terrazas circulares de Moray: Moray, Peru - Laslovarga (6)",
+      "credit": "Laslovarga",
+      "license": "CC BY-SA 4.0",
+      "category": "Arquitectura",
+      "attraction": "Terrazas circulares de Moray",
+      "location": "valle-sagrado"
+    },
+    {
+      "resourceId": "gal-valle-sagrado-07",
+      "src": "/media/galeria/valle-sagrado/valle-sagrado-07.jpg",
+      "alt": "Salineras de Maras — Salineras de Maras, Maras, Perú, 2015-07-30, DD 08",
+      "caption": "Salineras de Maras: Salineras de Maras, Maras, Perú, 2015-07-30, DD 08",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "category": "Paisajes",
+      "attraction": "Salineras de Maras",
+      "location": "valle-sagrado"
+    },
+    {
+      "resourceId": "gal-valle-sagrado-08",
+      "src": "/media/galeria/valle-sagrado/valle-sagrado-08.jpg",
+      "alt": "Salineras de Maras — Salineras de Maras, Maras, Perú, 2015-07-30, DD 12",
+      "caption": "Salineras de Maras: Salineras de Maras, Maras, Perú, 2015-07-30, DD 12",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "category": "Paisajes",
+      "attraction": "Salineras de Maras",
+      "location": "valle-sagrado"
+    },
+    {
+      "resourceId": "gal-valle-sagrado-09",
+      "src": "/media/galeria/valle-sagrado/valle-sagrado-09.jpg",
+      "alt": "Salineras de Maras — Salineras de Maras, Maras, Perú, 2015-07-30, DD 17",
+      "caption": "Salineras de Maras: Salineras de Maras, Maras, Perú, 2015-07-30, DD 17",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "category": "Paisajes",
+      "attraction": "Salineras de Maras",
+      "location": "valle-sagrado"
     }
   ],
   "panorama": {
@@ -198,5 +306,91 @@
   },
   "contentStatus": "VERIFICADO",
   "ambientEffect": "sacred-valley-clouds",
-  "arrivalTransition": "road"
+  "arrivalTransition": "road",
+  "panoramas": [
+    {
+      "resourceId": "pano-valle-pisac",
+      "kind": "embed-360cities",
+      "src": "/media/peru/valle-sagrado/hero.jpg",
+      "embedUrl": "https://www.360cities.net/embed_iframe/panoramic-view-over-pisac-valley-from-peru",
+      "title": "Vista aérea del Valle de Písac",
+      "credit": "360Cities",
+      "license": "360Cities Embed oficial",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0
+    },
+    {
+      "resourceId": "pano-valle-moray",
+      "kind": "embed-360cities",
+      "src": "/media/peru/valle-sagrado/gallery-1.jpg",
+      "embedUrl": "https://www.360cities.net/embed_iframe/moray-2",
+      "title": "Terrazas circulares de Moray",
+      "credit": "360Cities",
+      "license": "360Cities Embed oficial",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0
+    },
+    {
+      "resourceId": "pano-valle-sagrado-360",
+      "src": "/media/panoramas/valle-sagrado-360.jpg",
+      "title": "Camino Inca desde el Cusco, antisuyu",
+      "credit": "Johnattan Rupire",
+      "license": "CC BY-SA 4.0",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0,
+      "kind": "local-equirectangular"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "val-main",
+      "title": "Valle del Urubamba",
+      "subtitle": "Valle Sagrado de los Incas",
+      "kind": "principal",
+      "imageSrc": "/media/peru/valle-sagrado/hero.jpg",
+      "credit": "McKay Savage from London, UK",
+      "license": "CC BY 2.0",
+      "description": "Corredor fértil entre Cusco y Machu Picchu célebre por sus terrazas incas de Pisac, mercados artesanales y paisajes montañosos.",
+      "source": "Perú Travel — Valle Sagrado",
+      "ambientProfile": "andean"
+    },
+    {
+      "id": "val-pisac",
+      "title": "Parque Arqueológico de Písac",
+      "subtitle": "Andenes en las alturas",
+      "kind": "aerea",
+      "imageSrc": "/media/galeria/valle-sagrado/valle-sagrado-01.jpg",
+      "credit": "McKay Savage from London, UK",
+      "license": "CC BY 2.0",
+      "description": "Terrazas agrícolas y recintos ceremoniales dominando el valle del río Vilcanota-Urubamba.",
+      "source": "Perú Travel — Písac",
+      "linkedPanoramaId": "pano-valle-pisac"
+    },
+    {
+      "id": "val-moray",
+      "title": "Terrazas de Moray",
+      "subtitle": "Laboratorio agrícola inca",
+      "kind": "arquitectura",
+      "imageSrc": "/media/galeria/valle-sagrado/valle-sagrado-04.jpg",
+      "credit": "Philipp Weigell",
+      "license": "CC BY 3.0",
+      "description": "Anfiteatros circulares concéntricos capaces de generar gradientes térmicos entre niveles.",
+      "source": "Perú Travel — Moray",
+      "linkedPanoramaId": "pano-valle-moray"
+    },
+    {
+      "id": "val-maras",
+      "title": "Salineras de Maras",
+      "subtitle": "Cosecha ancestral de sal",
+      "kind": "atractivo",
+      "imageSrc": "/media/galeria/valle-sagrado/valle-sagrado-07.jpg",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "description": "Miles de pozas escalonadas alimentadas por un manantial salino aprovechado desde época prehispánica.",
+      "source": "Perú Travel — Maras"
+    }
+  ]
 }

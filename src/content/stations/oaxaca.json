@@ -36,7 +36,10 @@
       "alt": "Fotografía real de Oaxaca — vista 1",
       "caption": "Santo domingo de guzmán * oaxaca (8815901657)",
       "credit": "rey perezoso",
-      "license": "CC BY-SA 2.0"
+      "license": "CC BY-SA 2.0",
+      "category": "Paisajes",
+      "attraction": "Oaxaca",
+      "location": "Oaxaca"
     },
     {
       "resourceId": "me-oax-foto-02",
@@ -44,7 +47,10 @@
       "alt": "Fotografía real de Oaxaca — vista 2",
       "caption": "Templo de Santo Domingo de Guzmán, Oaxaca de Juárez",
       "credit": "Huauzontle23",
-      "license": "CC0"
+      "license": "CC0",
+      "category": "Monumentos",
+      "attraction": "Oaxaca",
+      "location": "Oaxaca"
     },
     {
       "resourceId": "me-oax-foto-03",
@@ -52,7 +58,131 @@
       "alt": "Fotografía real de Oaxaca — vista 3",
       "caption": "Church of Santo Domingo de Guzmán (Oaxaca) by ovedc 01",
       "credit": "Ovedc",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "category": "Monumentos",
+      "attraction": "Oaxaca",
+      "location": "Oaxaca"
+    },
+    {
+      "resourceId": "gal-oaxaca-01",
+      "src": "/media/galeria/oaxaca/oaxaca-01.jpg",
+      "alt": "Santo Domingo de Guzmán — Church of Santo Domingo in Oaxaca",
+      "caption": "Santo Domingo de Guzmán: Church of Santo Domingo in Oaxaca",
+      "credit": "This photo was taken by Roman Bonnefoy (  Romanceor [pa",
+      "license": "CC BY-SA 4.0",
+      "category": "Arquitectura",
+      "attraction": "Santo Domingo de Guzmán",
+      "location": "oaxaca"
+    },
+    {
+      "resourceId": "gal-oaxaca-02",
+      "src": "/media/galeria/oaxaca/oaxaca-02.jpg",
+      "alt": "Santo Domingo de Guzmán — Templo de Santo Domingo de Guzmán cropped",
+      "caption": "Santo Domingo de Guzmán: Templo de Santo Domingo de Guzmán cropped",
+      "credit": "GUSTAVO VON",
+      "license": "CC BY-SA 4.0",
+      "category": "Arquitectura",
+      "attraction": "Santo Domingo de Guzmán",
+      "location": "oaxaca"
+    },
+    {
+      "resourceId": "gal-oaxaca-03",
+      "src": "/media/galeria/oaxaca/oaxaca-03.jpg",
+      "alt": "Santo Domingo de Guzmán — Templo de Santo Domingo de Guzmán, Oaxaca-2",
+      "caption": "Santo Domingo de Guzmán: Templo de Santo Domingo de Guzmán, Oaxaca-2",
+      "credit": "Nanahuatl",
+      "license": "CC BY-SA 4.0",
+      "category": "Arquitectura",
+      "attraction": "Santo Domingo de Guzmán",
+      "location": "oaxaca"
+    },
+    {
+      "resourceId": "gal-oaxaca-04",
+      "src": "/media/galeria/oaxaca/oaxaca-04.jpg",
+      "alt": "Monte Albán — North Platform - Monte Alban Archaeological Site - Oaxaca City - Oaxaca - Mexico",
+      "caption": "Monte Albán: North Platform - Monte Alban Archaeological Site - Oaxaca City - Oaxaca - Mexico",
+      "credit": "Adam Jones from Kelowna, BC, Canada",
+      "license": "CC BY-SA 2.0",
+      "category": "Monumentos",
+      "attraction": "Monte Albán",
+      "location": "oaxaca"
+    },
+    {
+      "resourceId": "gal-oaxaca-05",
+      "src": "/media/galeria/oaxaca/oaxaca-05.jpg",
+      "alt": "Monte Albán — Platform and Sky - Monte Alban Archaeological Site - Oaxaca City - Oaxaca - Mexi",
+      "caption": "Monte Albán: Platform and Sky - Monte Alban Archaeological Site - Oaxaca City - Oaxaca - Mexi",
+      "credit": "Adam Jones from Kelowna, BC, Canada",
+      "license": "CC BY-SA 2.0",
+      "category": "Monumentos",
+      "attraction": "Monte Albán",
+      "location": "oaxaca"
+    },
+    {
+      "resourceId": "gal-oaxaca-06",
+      "src": "/media/galeria/oaxaca/oaxaca-06.jpg",
+      "alt": "Monte Albán — View over Monte Alban Archaeological Site - Oaxaca City - Oaxaca - Mexico (65056",
+      "caption": "Monte Albán: View over Monte Alban Archaeological Site - Oaxaca City - Oaxaca - Mexico (65056",
+      "credit": "Adam Jones from Kelowna, BC, Canada",
+      "license": "CC BY-SA 2.0",
+      "category": "Monumentos",
+      "attraction": "Monte Albán",
+      "location": "oaxaca"
+    },
+    {
+      "resourceId": "gal-oaxaca-07",
+      "src": "/media/galeria/oaxaca/oaxaca-07.jpg",
+      "alt": "Monte Albán — Monte Alban Oaxaca IMS 1976 03",
+      "caption": "Monte Albán: Monte Alban Oaxaca IMS 1976 03",
+      "credit": "Infrogmation",
+      "license": "CC BY-SA 4.0",
+      "category": "Monumentos",
+      "attraction": "Monte Albán",
+      "location": "oaxaca"
+    },
+    {
+      "resourceId": "gal-oaxaca-08",
+      "src": "/media/galeria/oaxaca/oaxaca-08.jpg",
+      "alt": "Monte Albán — Monte Alban Oaxaca IMS 1976 02",
+      "caption": "Monte Albán: Monte Alban Oaxaca IMS 1976 02",
+      "credit": "Infrogmation",
+      "license": "CC BY-SA 4.0",
+      "category": "Monumentos",
+      "attraction": "Monte Albán",
+      "location": "oaxaca"
+    },
+    {
+      "resourceId": "gal-oaxaca-09",
+      "src": "/media/galeria/oaxaca/oaxaca-09.jpg",
+      "alt": "Monte Albán — Monte Alban Oaxaca 1976 - Uncleared Mound",
+      "caption": "Monte Albán: Monte Alban Oaxaca 1976 - Uncleared Mound",
+      "credit": "Infrogmation",
+      "license": "CC BY-SA 4.0",
+      "category": "Monumentos",
+      "attraction": "Monte Albán",
+      "location": "oaxaca"
+    },
+    {
+      "resourceId": "gal-oaxaca-10",
+      "src": "/media/galeria/oaxaca/oaxaca-10.jpg",
+      "alt": "Artesanías y alebrijes — Alebrijes in Oaxaca, Mexico 2009",
+      "caption": "Artesanías y alebrijes: Alebrijes in Oaxaca, Mexico 2009",
+      "credit": "Nsaum75",
+      "license": "CC BY-SA 3.0",
+      "category": "Cultura",
+      "attraction": "Artesanías y alebrijes",
+      "location": "oaxaca"
+    },
+    {
+      "resourceId": "gal-oaxaca-11",
+      "src": "/media/galeria/oaxaca/oaxaca-11.jpg",
+      "alt": "Artesanías y alebrijes — Alebrijes en Oaxaca",
+      "caption": "Artesanías y alebrijes: Alebrijes en Oaxaca",
+      "credit": "Roberto Galland",
+      "license": "CC BY-SA 4.0",
+      "category": "Cultura",
+      "attraction": "Artesanías y alebrijes",
+      "location": "oaxaca"
     }
   ],
   "panorama": {
@@ -204,5 +334,77 @@
   },
   "contentStatus": "VERIFICADO",
   "ambientEffect": "oaxaca-festive",
-  "arrivalTransition": "road"
+  "arrivalTransition": "road",
+  "panoramas": [
+    {
+      "resourceId": "pano-oaxaca-360",
+      "src": "/media/panoramas/oaxaca-360.jpg",
+      "title": "Panorama esférico de Santa María Huatulco",
+      "credit": "Own work",
+      "license": "CC BY-SA 4.0",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0,
+      "kind": "local-equirectangular"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "oax-main",
+      "title": "Centro Histórico",
+      "subtitle": "Oaxaca de Juárez",
+      "kind": "principal",
+      "imageSrc": "/media/mexico/oaxaca/hero.jpg",
+      "credit": "rey perezoso",
+      "license": "CC BY-SA 2.0",
+      "description": "Capital cultural del sur mexicano célebre por su arquitectura barroca, artesanías zapotecas y mixtecas, mercados tradicionales y gastronomía.",
+      "source": "UNESCO — Oaxaca",
+      "ambientProfile": "urban"
+    },
+    {
+      "id": "oax-santo",
+      "title": "Santo Domingo de Guzmán",
+      "subtitle": "Barroco novohispano",
+      "kind": "arquitectura",
+      "imageSrc": "/media/galeria/oaxaca/oaxaca-01.jpg",
+      "credit": "This photo was taken by Roman Bonnefoy (  Romanceor [pa",
+      "license": "CC BY-SA 4.0",
+      "description": "Conjunto conventual en cantera verde, joya arquitectónica y sede del Museo de las Culturas de Oaxaca.",
+      "source": "Visit Mexico — Oaxaca",
+      "linkedPanoramaId": "pano-oaxaca-360"
+    },
+    {
+      "id": "oax-monte",
+      "title": "Monte Albán",
+      "subtitle": "Capital zapoteca",
+      "kind": "atractivo",
+      "imageSrc": "/media/galeria/oaxaca/oaxaca-04.jpg",
+      "credit": "Adam Jones from Kelowna, BC, Canada",
+      "license": "CC BY-SA 2.0",
+      "description": "Gran plaza ceremonial construida en la cima de una montaña sobre los Valles Centrales.",
+      "source": "UNESCO / INAH"
+    },
+    {
+      "id": "oax-gastro",
+      "title": "Gastronomía y chocolate",
+      "subtitle": "Tierra de los siete moles",
+      "kind": "gastronomia",
+      "imageSrc": "/media/hotspots/oaxaca-gastronomia.jpg",
+      "credit": "Missvain",
+      "license": "CC BY 4.0",
+      "description": "Cocina reconocida mundialmente por sus moles tradicionales, tlayudas, mezcal artesanal y chocolate molido en metate.",
+      "source": "Visit Mexico — Gastronomía"
+    },
+    {
+      "id": "oax-arte",
+      "title": "Artesanías y alebrijes",
+      "subtitle": "Cultura viva",
+      "kind": "cultura",
+      "imageSrc": "/media/hotspots/oaxaca-artesanias.jpg",
+      "credit": "Roberto Galland",
+      "license": "CC BY-SA 4.0",
+      "description": "Talleres familiares de alebrijes tallados en copal, barro negro y textiles teñidos con grana cochinilla.",
+      "source": "Visit Mexico — Oaxaca"
+    }
+  ]
 }

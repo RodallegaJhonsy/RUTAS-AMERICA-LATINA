@@ -36,7 +36,10 @@
       "alt": "Fotografía real de Machu Picchu — vista 1",
       "caption": "Peru - Machu Picchu 005 - pre-sunrise shot (7367093638)",
       "credit": "McKay Savage from London, UK",
-      "license": "CC BY 2.0"
+      "license": "CC BY 2.0",
+      "category": "Paisajes",
+      "attraction": "Machu Picchu",
+      "location": "Machu Picchu"
     },
     {
       "resourceId": "pe-mac-foto-02",
@@ -44,7 +47,10 @@
       "alt": "Fotografía real de Machu Picchu — vista 2",
       "caption": "Machu Picchu, Peru - Flickr - markg6",
       "credit": "mark goble from Calgary, Canada",
-      "license": "CC BY 2.0"
+      "license": "CC BY 2.0",
+      "category": "Monumentos",
+      "attraction": "Machu Picchu",
+      "location": "Machu Picchu"
     },
     {
       "resourceId": "pe-mac-foto-03",
@@ -52,21 +58,178 @@
       "alt": "Fotografía real de Machu Picchu — vista 3",
       "caption": "Machu Picchu at Sunrise - Peru 02 (3786227010)",
       "credit": "Adam Jones from Kelowna, BC, Canada",
-      "license": "CC BY-SA 2.0"
+      "license": "CC BY-SA 2.0",
+      "category": "Monumentos",
+      "attraction": "Machu Picchu",
+      "location": "Machu Picchu"
+    },
+    {
+      "resourceId": "gal-machu-picchu-01",
+      "src": "/media/galeria/machu-picchu/machu-picchu-01.jpg",
+      "alt": "Amanecer en Machu Picchu — Peru - Machu Picchu 126 - mist-shrouded dawn (8296812283)",
+      "caption": "Amanecer en Machu Picchu: Peru - Machu Picchu 126 - mist-shrouded dawn (8296812283)",
+      "credit": "McKay Savage from London, UK",
+      "license": "CC BY 2.0",
+      "category": "Paisajes",
+      "attraction": "Amanecer en Machu Picchu",
+      "location": "machu-picchu"
+    },
+    {
+      "resourceId": "gal-machu-picchu-02",
+      "src": "/media/galeria/machu-picchu/machu-picchu-02.jpg",
+      "alt": "Templo del Sol — 038 Temple of the Sun Machu Picchu Peru 2295 (14976403849)",
+      "caption": "Templo del Sol: 038 Temple of the Sun Machu Picchu Peru 2295 (14976403849)",
+      "credit": "bobistraveling",
+      "license": "CC BY 2.0",
+      "category": "Arquitectura",
+      "attraction": "Templo del Sol",
+      "location": "machu-picchu"
+    },
+    {
+      "resourceId": "gal-machu-picchu-03",
+      "src": "/media/galeria/machu-picchu/machu-picchu-03.jpg",
+      "alt": "Templo del Sol — 039 Temple of the Sun Machu Picchu Peru 2296 (14976413349)",
+      "caption": "Templo del Sol: 039 Temple of the Sun Machu Picchu Peru 2296 (14976413349)",
+      "credit": "bobistraveling",
+      "license": "CC BY 2.0",
+      "category": "Arquitectura",
+      "attraction": "Templo del Sol",
+      "location": "machu-picchu"
+    },
+    {
+      "resourceId": "gal-machu-picchu-04",
+      "src": "/media/galeria/machu-picchu/machu-picchu-04.jpg",
+      "alt": "Templo del Sol — 040 Temple of the Sun Machu Picchu Peru 2297 (14976421989)",
+      "caption": "Templo del Sol: 040 Temple of the Sun Machu Picchu Peru 2297 (14976421989)",
+      "credit": "bobistraveling",
+      "license": "CC BY 2.0",
+      "category": "Arquitectura",
+      "attraction": "Templo del Sol",
+      "location": "machu-picchu"
+    },
+    {
+      "resourceId": "gal-machu-picchu-05",
+      "src": "/media/galeria/machu-picchu/machu-picchu-05.jpg",
+      "alt": "Intihuatana — Peru - Machu Picchu 148 - Intihuatana (8296863153)",
+      "caption": "Intihuatana: Peru - Machu Picchu 148 - Intihuatana (8296863153)",
+      "credit": "McKay Savage from London, UK",
+      "license": "CC BY 2.0",
+      "category": "Monumentos",
+      "attraction": "Intihuatana",
+      "location": "machu-picchu"
+    },
+    {
+      "resourceId": "gal-machu-picchu-06",
+      "src": "/media/galeria/machu-picchu/machu-picchu-06.jpg",
+      "alt": "Intihuatana — Peru - Machu Picchu 123 - Intihuatana (7181950605)",
+      "caption": "Intihuatana: Peru - Machu Picchu 123 - Intihuatana (7181950605)",
+      "credit": "McKay Savage from London, UK",
+      "license": "CC BY 2.0",
+      "category": "Monumentos",
+      "attraction": "Intihuatana",
+      "location": "machu-picchu"
+    },
+    {
+      "resourceId": "gal-machu-picchu-07",
+      "src": "/media/galeria/machu-picchu/machu-picchu-07.jpg",
+      "alt": "Intihuatana — Machu Picchu, Perú, 2015-07-30, DD 46",
+      "caption": "Intihuatana: Machu Picchu, Perú, 2015-07-30, DD 46",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "category": "Monumentos",
+      "attraction": "Intihuatana",
+      "location": "machu-picchu"
+    },
+    {
+      "resourceId": "gal-machu-picchu-08",
+      "src": "/media/galeria/machu-picchu/machu-picchu-08.jpg",
+      "alt": "Terrazas y Huayna Picchu — Peru - Machu Picchu 059 - Huayna Picchu (7367136440)",
+      "caption": "Terrazas y Huayna Picchu: Peru - Machu Picchu 059 - Huayna Picchu (7367136440)",
+      "credit": "McKay Savage from London, UK",
+      "license": "CC BY 2.0",
+      "category": "Paisajes",
+      "attraction": "Terrazas y Huayna Picchu",
+      "location": "machu-picchu"
+    },
+    {
+      "resourceId": "gal-machu-picchu-09",
+      "src": "/media/galeria/machu-picchu/machu-picchu-09.jpg",
+      "alt": "Terrazas y Huayna Picchu — Lascar Machu Picchu, the Urubamba river and Huayna Picchu (4548173955)",
+      "caption": "Terrazas y Huayna Picchu: Lascar Machu Picchu, the Urubamba river and Huayna Picchu (4548173955)",
+      "credit": "Jorge Láscar from Australia",
+      "license": "CC BY 2.0",
+      "category": "Paisajes",
+      "attraction": "Terrazas y Huayna Picchu",
+      "location": "machu-picchu"
+    },
+    {
+      "resourceId": "gal-machu-picchu-10",
+      "src": "/media/galeria/machu-picchu/machu-picchu-10.jpg",
+      "alt": "Terrazas y Huayna Picchu — Machu Picchu, Perú, 2015-07-30, DD 60",
+      "caption": "Terrazas y Huayna Picchu: Machu Picchu, Perú, 2015-07-30, DD 60",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "category": "Paisajes",
+      "attraction": "Terrazas y Huayna Picchu",
+      "location": "machu-picchu"
+    },
+    {
+      "resourceId": "gal-machu-picchu-11",
+      "src": "/media/galeria/machu-picchu/machu-picchu-11.jpg",
+      "alt": "Arquitectura inca de granito — 035 Inca Stone Machu Picchu Peru 2292 (15162718132)",
+      "caption": "Arquitectura inca de granito: 035 Inca Stone Machu Picchu Peru 2292 (15162718132)",
+      "credit": "bobistraveling",
+      "license": "CC BY 2.0",
+      "category": "Detalles",
+      "attraction": "Arquitectura inca de granito",
+      "location": "machu-picchu"
+    },
+    {
+      "resourceId": "gal-machu-picchu-12",
+      "src": "/media/galeria/machu-picchu/machu-picchu-12.jpg",
+      "alt": "Arquitectura inca de granito — 036 Inca Stone Machu Picchu Peru 2293 (15140088986)",
+      "caption": "Arquitectura inca de granito: 036 Inca Stone Machu Picchu Peru 2293 (15140088986)",
+      "credit": "bobistraveling",
+      "license": "CC BY 2.0",
+      "category": "Detalles",
+      "attraction": "Arquitectura inca de granito",
+      "location": "machu-picchu"
+    },
+    {
+      "resourceId": "gal-machu-picchu-13",
+      "src": "/media/galeria/machu-picchu/machu-picchu-13.jpg",
+      "alt": "Arquitectura inca de granito — 075 Inca Stone Machu Picchu Peru 2333 (14976788270)",
+      "caption": "Arquitectura inca de granito: 075 Inca Stone Machu Picchu Peru 2333 (14976788270)",
+      "credit": "bobistraveling",
+      "license": "CC BY 2.0",
+      "category": "Detalles",
+      "attraction": "Arquitectura inca de granito",
+      "location": "machu-picchu"
     }
   ],
-  "panorama": null,
-  "model3d": {
-    "resourceId": "skf-machu-picchu-mincul",
-    "kind": "sketchfab",
-    "uid": "d59370ac4a444628b95081f5bb7bbd02",
+  "panorama": {
+    "resourceId": "pano-machu-picchu-360",
+    "kind": "embed-360cities",
+    "src": "/media/peru/machu-picchu/hero.jpg",
+    "embedUrl": "https://www.360cities.net/embed_iframe/machu-picchu",
     "title": "Santuario Histórico de Machu Picchu",
-    "author": "Ministerio de Cultura Perú",
-    "license": "CC Attribution",
-    "viewerUrl": "https://sketchfab.com/3d-models/none-d59370ac4a444628b95081f5bb7bbd02",
+    "credit": "360Cities",
+    "license": "360Cities Embed oficial",
+    "verifiedAs360": true,
+    "defaultYaw": 0,
+    "defaultPitch": 0
+  },
+  "model3d": {
+    "resourceId": "skf-machu-picchu-hi",
+    "kind": "sketchfab",
+    "uid": "eb2e2c36ba8a4d8197dc30dd947984d2",
+    "title": "Machu Picchu — Fotogrametría 3D",
+    "author": "Théo Derory",
+    "license": "Sketchfab Embed autorizado",
+    "viewerUrl": "https://sketchfab.com/3d-models/machu-picchu-eb2e2c36ba8a4d8197dc30dd947984d2",
     "posterSrc": "/media/peru/machu-picchu/hero.jpg",
     "isScaleModel": false,
-    "note": "Modelo tridimensional patrimonial publicado por el Ministerio de Cultura del Perú."
+    "note": "Modelo fotogramétrico tridimensional de alta resolución."
   },
   "hotspots": [
     {
@@ -213,5 +376,69 @@
   },
   "contentStatus": "VERIFICADO",
   "ambientEffect": "machu-picchu-sunrise",
-  "arrivalTransition": "train"
+  "arrivalTransition": "train",
+  "panoramas": [
+    {
+      "resourceId": "pano-machu-picchu-360",
+      "kind": "embed-360cities",
+      "src": "/media/peru/machu-picchu/hero.jpg",
+      "embedUrl": "https://www.360cities.net/embed_iframe/machu-picchu",
+      "title": "Santuario Histórico de Machu Picchu",
+      "credit": "360Cities",
+      "license": "360Cities Embed oficial",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0
+    }
+  ],
+  "scenes": [
+    {
+      "id": "mpi-main",
+      "title": "Amanecer en Machu Picchu",
+      "subtitle": "Santuario Histórico UNESCO",
+      "kind": "principal",
+      "imageSrc": "/media/galeria/machu-picchu/machu-picchu-01.jpg",
+      "credit": "McKay Savage from London, UK",
+      "license": "CC BY 2.0",
+      "description": "Santuario histórico y Patrimonio Mundial de la UNESCO. Punto culminante del recorrido Perú Ancestral; su visita exige coordinación anticipada de circuitos, horarios y cupos.",
+      "source": "UNESCO / Perú Travel",
+      "ambientProfile": "andean",
+      "linkedPanoramaId": "pano-machu-picchu-360",
+      "linkedMode": "3d"
+    },
+    {
+      "id": "mpi-templo",
+      "title": "Templo del Sol",
+      "subtitle": "Arquitectura astronómica",
+      "kind": "arquitectura",
+      "imageSrc": "/media/galeria/machu-picchu/machu-picchu-02.jpg",
+      "credit": "bobistraveling",
+      "license": "CC BY 2.0",
+      "description": "Recinto semicircular de granito pulido alineado con el solsticio de junio.",
+      "source": "Ministerio de Cultura Perú"
+    },
+    {
+      "id": "mpi-inti",
+      "title": "Intihuatana",
+      "subtitle": "Observatorio solar sagrado",
+      "kind": "atractivo",
+      "imageSrc": "/media/galeria/machu-picchu/machu-picchu-05.jpg",
+      "credit": "McKay Savage from London, UK",
+      "license": "CC BY 2.0",
+      "description": "Monolito tallado en roca madre en la cumbre del sector ceremonial.",
+      "source": "UNESCO — Machu Picchu"
+    },
+    {
+      "id": "mpi-terrazas",
+      "title": "Terrazas y Huayna Picchu",
+      "subtitle": "Bosque nuboso andino",
+      "kind": "aerea",
+      "imageSrc": "/media/galeria/machu-picchu/machu-picchu-08.jpg",
+      "credit": "McKay Savage from London, UK",
+      "license": "CC BY 2.0",
+      "description": "Andenes agrícolas con drenaje subterráneo enmarcados por la silueta de Huayna Picchu.",
+      "source": "Perú Travel — Machu Picchu",
+      "linkedMode": "3d"
+    }
+  ]
 }

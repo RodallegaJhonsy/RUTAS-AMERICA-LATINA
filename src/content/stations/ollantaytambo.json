@@ -36,7 +36,10 @@
       "alt": "Fotografía real de Ollantaytambo — vista 1",
       "caption": "Peru-104 - Ollantaytambo (2218173724)",
       "credit": "Dennis G. Jarvis",
-      "license": "CC BY-SA 2.0"
+      "license": "CC BY-SA 2.0",
+      "category": "Paisajes",
+      "attraction": "Ollantaytambo",
+      "location": "Ollantaytambo"
     },
     {
       "resourceId": "pe-oll-foto-02",
@@ -44,7 +47,10 @@
       "alt": "Fotografía real de Ollantaytambo — vista 2",
       "caption": "Peru-114 - Ruins Everywhere (2217381037)",
       "credit": "Dennis G. Jarvis",
-      "license": "CC BY-SA 2.0"
+      "license": "CC BY-SA 2.0",
+      "category": "Monumentos",
+      "attraction": "Ollantaytambo",
+      "location": "Ollantaytambo"
     },
     {
       "resourceId": "pe-oll-foto-03",
@@ -52,22 +58,113 @@
       "alt": "Fotografía real de Ollantaytambo — vista 3",
       "caption": "Ollantaytambo, Temple Hill (Fortress)",
       "credit": "Steve FUNG",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "category": "Monumentos",
+      "attraction": "Ollantaytambo",
+      "location": "Ollantaytambo"
+    },
+    {
+      "resourceId": "gal-ollantaytambo-01",
+      "src": "/media/galeria/ollantaytambo/ollantaytambo-01.jpg",
+      "alt": "Templo del Sol — The sun temple (Archaeological site of Ollantaytambo 6",
+      "caption": "Templo del Sol: The sun temple (Archaeological site of Ollantaytambo 6",
+      "credit": "Nina Reicer",
+      "license": "CC BY-SA 4.0",
+      "category": "Arquitectura",
+      "attraction": "Templo del Sol",
+      "location": "ollantaytambo"
+    },
+    {
+      "resourceId": "gal-ollantaytambo-02",
+      "src": "/media/galeria/ollantaytambo/ollantaytambo-02.jpg",
+      "alt": "Pueblo inca viviente — Ollanta, Ollantaytambo, Peru - Laslovarga (3)",
+      "caption": "Pueblo inca viviente: Ollanta, Ollantaytambo, Peru - Laslovarga (3)",
+      "credit": "Laslovarga",
+      "license": "CC BY-SA 4.0",
+      "category": "Cultura",
+      "attraction": "Pueblo inca viviente",
+      "location": "ollantaytambo"
+    },
+    {
+      "resourceId": "gal-ollantaytambo-03",
+      "src": "/media/galeria/ollantaytambo/ollantaytambo-03.jpg",
+      "alt": "Pueblo inca viviente — Ollanta, Ollantaytambo, Peru - Laslovarga (5)",
+      "caption": "Pueblo inca viviente: Ollanta, Ollantaytambo, Peru - Laslovarga (5)",
+      "credit": "Laslovarga",
+      "license": "CC BY-SA 4.0",
+      "category": "Cultura",
+      "attraction": "Pueblo inca viviente",
+      "location": "ollantaytambo"
+    },
+    {
+      "resourceId": "gal-ollantaytambo-04",
+      "src": "/media/galeria/ollantaytambo/ollantaytambo-04.jpg",
+      "alt": "Pueblo inca viviente — Ollanta, Ollantaytambo, Peru - Laslovarga (4)",
+      "caption": "Pueblo inca viviente: Ollanta, Ollantaytambo, Peru - Laslovarga (4)",
+      "credit": "Laslovarga",
+      "license": "CC BY-SA 4.0",
+      "category": "Cultura",
+      "attraction": "Pueblo inca viviente",
+      "location": "ollantaytambo"
+    },
+    {
+      "resourceId": "gal-ollantaytambo-05",
+      "src": "/media/galeria/ollantaytambo/ollantaytambo-05.jpg",
+      "alt": "Paisaje andino de Ollantaytambo — Peru - Lares Trek 050 - looking back down the valley (7586224446)",
+      "caption": "Paisaje andino de Ollantaytambo: Peru - Lares Trek 050 - looking back down the valley (7586224446)",
+      "credit": "McKay Savage from London, UK",
+      "license": "CC BY 2.0",
+      "category": "Paisajes",
+      "attraction": "Paisaje andino de Ollantaytambo",
+      "location": "ollantaytambo"
+    },
+    {
+      "resourceId": "gal-ollantaytambo-06",
+      "src": "/media/galeria/ollantaytambo/ollantaytambo-06.jpg",
+      "alt": "Paisaje andino de Ollantaytambo — Peru - Lares Trek 017 - looking back down the valley from the first pass (758425",
+      "caption": "Paisaje andino de Ollantaytambo: Peru - Lares Trek 017 - looking back down the valley from the first pass (758425",
+      "credit": "McKay Savage from London, UK",
+      "license": "CC BY 2.0",
+      "category": "Paisajes",
+      "attraction": "Paisaje andino de Ollantaytambo",
+      "location": "ollantaytambo"
+    },
+    {
+      "resourceId": "gal-ollantaytambo-07",
+      "src": "/media/galeria/ollantaytambo/ollantaytambo-07.jpg",
+      "alt": "Paisaje andino de Ollantaytambo — Ollantaytambo - Heiliges Tal",
+      "caption": "Paisaje andino de Ollantaytambo: Ollantaytambo - Heiliges Tal",
+      "credit": "FLASHPACKER TRAVELGUIDE",
+      "license": "CC BY-SA 2.0",
+      "category": "Paisajes",
+      "attraction": "Paisaje andino de Ollantaytambo",
+      "location": "ollantaytambo"
+    },
+    {
+      "resourceId": "gal-ollantaytambo-08",
+      "src": "/media/galeria/ollantaytambo/ollantaytambo-08.jpg",
+      "alt": "Arquitectura en piedra — Ollantaytambo stone wall",
+      "caption": "Arquitectura en piedra: Ollantaytambo stone wall",
+      "credit": "Janikorpi",
+      "license": "CC BY-SA 3.0",
+      "category": "Detalles",
+      "attraction": "Arquitectura en piedra",
+      "location": "ollantaytambo"
     }
   ],
-  "panorama": null,
-  "model3d": {
-    "resourceId": "skf-ollantaytambo-site",
-    "kind": "sketchfab",
-    "uid": "4ee80525dda842e88a8315c660bee1f3",
-    "title": "Conjunto Arqueológico de Ollantaytambo",
-    "author": "Dr Carlos Bartesaghi Koc",
-    "license": "CC BY-NC-SA",
-    "viewerUrl": "https://sketchfab.com/3d-models/none-4ee80525dda842e88a8315c660bee1f3",
-    "posterSrc": "/media/peru/ollantaytambo/hero.jpg",
-    "isScaleModel": false,
-    "note": "Modelo fotogramétrico del conjunto de terrazas y sector ceremonial."
+  "panorama": {
+    "resourceId": "pano-ollantaytambo-ruinas",
+    "kind": "embed-360cities",
+    "src": "/media/peru/ollantaytambo/hero.jpg",
+    "embedUrl": "https://www.360cities.net/embed_iframe/ollantaytambo-in-the-ruins-themselves-peru",
+    "title": "Interior de las ruinas de Ollantaytambo",
+    "credit": "360Cities",
+    "license": "360Cities Embed oficial",
+    "verifiedAs360": true,
+    "defaultYaw": 0,
+    "defaultPitch": 0
   },
+  "model3d": null,
   "hotspots": [
     {
       "id": "oll-terrazas",
@@ -196,5 +293,82 @@
   },
   "contentStatus": "VERIFICADO",
   "ambientEffect": "ollantaytambo-breeze",
-  "arrivalTransition": "walk"
+  "arrivalTransition": "walk",
+  "panoramas": [
+    {
+      "resourceId": "pano-ollantaytambo-ruinas",
+      "kind": "embed-360cities",
+      "src": "/media/peru/ollantaytambo/hero.jpg",
+      "embedUrl": "https://www.360cities.net/embed_iframe/ollantaytambo-in-the-ruins-themselves-peru",
+      "title": "Interior de las ruinas de Ollantaytambo",
+      "credit": "360Cities",
+      "license": "360Cities Embed oficial",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0
+    },
+    {
+      "resourceId": "pano-ollantaytambo-terrazas",
+      "kind": "embed-360cities",
+      "src": "/media/peru/ollantaytambo/gallery-1.jpg",
+      "embedUrl": "https://www.360cities.net/embed_iframe/ollantaytambo-5",
+      "title": "Vista desde las terrazas",
+      "credit": "360Cities",
+      "license": "360Cities Embed oficial",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0
+    }
+  ],
+  "scenes": [
+    {
+      "id": "oll-main",
+      "title": "Fortaleza de Ollantaytambo",
+      "subtitle": "Valle Sagrado",
+      "kind": "principal",
+      "imageSrc": "/media/peru/ollantaytambo/hero.jpg",
+      "credit": "Dennis G. Jarvis",
+      "license": "CC BY-SA 2.0",
+      "description": "Conjunto arqueológico con monumentales terrazas, canales de agua en funcionamiento y estación clave hacia Machu Picchu.",
+      "source": "Perú Travel — Ollantaytambo",
+      "ambientProfile": "andean"
+    },
+    {
+      "id": "oll-terrazas",
+      "title": "Terrazas monumentales",
+      "subtitle": "Ingeniería en ladera",
+      "kind": "atractivo",
+      "imageSrc": "/media/peru/ollantaytambo/hero.jpg",
+      "credit": "Dennis G. Jarvis",
+      "license": "CC BY-SA 2.0",
+      "description": "Andenes escalonados de piedra que ascienden hacia el sector ceremonial dominando el valle.",
+      "source": "Perú Travel",
+      "linkedPanoramaId": "pano-ollantaytambo-terrazas"
+    },
+    {
+      "id": "oll-sol",
+      "title": "Templo del Sol",
+      "subtitle": "Seis monolitos de pórfido",
+      "kind": "arquitectura",
+      "imageSrc": "/media/galeria/ollantaytambo/ollantaytambo-01.jpg",
+      "credit": "Nina Reicer",
+      "license": "CC BY-SA 4.0",
+      "description": "Bloques gigantescos transportados desde canteras al otro lado del río Urubamba.",
+      "source": "Ministerio de Cultura Perú",
+      "linkedPanoramaId": "pano-ollantaytambo-ruinas"
+    },
+    {
+      "id": "oll-pueblo",
+      "title": "Pueblo inca viviente",
+      "subtitle": "Calles y canales originales",
+      "kind": "cultura",
+      "imageSrc": "/media/galeria/ollantaytambo/ollantaytambo-02.jpg",
+      "credit": "Laslovarga",
+      "license": "CC BY-SA 4.0",
+      "description": "Conserva su trazado urbano original con canales de agua activos y arquitectura en piedra.",
+      "source": "Perú Travel",
+      "secondaryImageSrc": "/media/galeria/ollantaytambo/ollantaytambo-08.jpg",
+      "secondaryLabel": "Detalle lítico"
+    }
+  ]
 }

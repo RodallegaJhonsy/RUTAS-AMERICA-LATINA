@@ -36,7 +36,10 @@
       "alt": "Fotografía real de Lima — vista 1",
       "caption": "Lima - Plaza de Armas Dusk3",
       "credit": "robertluna3",
-      "license": "CC BY 2.0"
+      "license": "CC BY 2.0",
+      "category": "Paisajes",
+      "attraction": "Lima",
+      "location": "Lima"
     },
     {
       "resourceId": "pe-lim-foto-02",
@@ -44,7 +47,10 @@
       "alt": "Fotografía real de Lima — vista 2",
       "caption": "Lima - Plaza de Armas Dusk2",
       "credit": "robertluna3",
-      "license": "CC BY 2.0"
+      "license": "CC BY 2.0",
+      "category": "Monumentos",
+      "attraction": "Lima",
+      "location": "Lima"
     },
     {
       "resourceId": "pe-lim-foto-03",
@@ -52,10 +58,167 @@
       "alt": "Fotografía real de Lima — vista 3",
       "caption": "Lima 2019-10-19-1",
       "credit": "Alexey Komarov",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "category": "Monumentos",
+      "attraction": "Lima",
+      "location": "Lima"
+    },
+    {
+      "resourceId": "gal-lima-01",
+      "src": "/media/galeria/lima/lima-01.jpg",
+      "alt": "Plaza Mayor y Catedral — Cathedral of Lima, Peru 00",
+      "caption": "Plaza Mayor y Catedral: Cathedral of Lima, Peru 00",
+      "credit": "Avodrocc",
+      "license": "CC BY 2.0",
+      "category": "Monumentos",
+      "attraction": "Plaza Mayor y Catedral",
+      "location": "lima"
+    },
+    {
+      "resourceId": "gal-lima-02",
+      "src": "/media/galeria/lima/lima-02.jpg",
+      "alt": "Plaza Mayor y Catedral — Plaza Mayor de Lima-1",
+      "caption": "Plaza Mayor y Catedral: Plaza Mayor de Lima-1",
+      "credit": "JulioKuLu",
+      "license": "CC BY-SA 4.0",
+      "category": "Monumentos",
+      "attraction": "Plaza Mayor y Catedral",
+      "location": "lima"
+    },
+    {
+      "resourceId": "gal-lima-03",
+      "src": "/media/galeria/lima/lima-03.jpg",
+      "alt": "Miraflores y Costa Verde — Miraflores foggy Skyline (Lima Peru)",
+      "caption": "Miraflores y Costa Verde: Miraflores foggy Skyline (Lima Peru)",
+      "credit": "tadekk",
+      "license": "CC BY 2.0",
+      "category": "Paisajes",
+      "attraction": "Miraflores y Costa Verde",
+      "location": "lima"
+    },
+    {
+      "resourceId": "gal-lima-04",
+      "src": "/media/galeria/lima/lima-04.jpg",
+      "alt": "Miraflores y Costa Verde — Miraflores Costa Verde Skyline (Lima, Peru)",
+      "caption": "Miraflores y Costa Verde: Miraflores Costa Verde Skyline (Lima, Peru)",
+      "credit": "Avodrocc",
+      "license": "CC BY 2.0",
+      "category": "Paisajes",
+      "attraction": "Miraflores y Costa Verde",
+      "location": "lima"
+    },
+    {
+      "resourceId": "gal-lima-05",
+      "src": "/media/galeria/lima/lima-05.jpg",
+      "alt": "Miraflores y Costa Verde — Miraflores, Lima, Peru (Costa Verde)",
+      "caption": "Miraflores y Costa Verde: Miraflores, Lima, Peru (Costa Verde)",
+      "credit": "Art DiNo",
+      "license": "CC BY-SA 2.0",
+      "category": "Paisajes",
+      "attraction": "Miraflores y Costa Verde",
+      "location": "lima"
+    },
+    {
+      "resourceId": "gal-lima-06",
+      "src": "/media/galeria/lima/lima-06.jpg",
+      "alt": "Centro Histórico de Lima — Catacumbas de San Francisco, Lima",
+      "caption": "Centro Histórico de Lima: Catacumbas de San Francisco, Lima",
+      "credit": "https://www.flickr.com/photos/quinet/",
+      "license": "CC BY 2.0",
+      "category": "Arquitectura",
+      "attraction": "Centro Histórico de Lima",
+      "location": "lima"
+    },
+    {
+      "resourceId": "gal-lima-07",
+      "src": "/media/galeria/lima/lima-07.jpg",
+      "alt": "Centro Histórico de Lima — Church of San Francisco (Lima, Peru)",
+      "caption": "Centro Histórico de Lima: Church of San Francisco (Lima, Peru)",
+      "credit": "slettvet",
+      "license": "CC BY 2.0",
+      "category": "Arquitectura",
+      "attraction": "Centro Histórico de Lima",
+      "location": "lima"
+    },
+    {
+      "resourceId": "gal-lima-08",
+      "src": "/media/galeria/lima/lima-08.jpg",
+      "alt": "Centro Histórico de Lima — Monastery of San Francisco, Lima, Peru",
+      "caption": "Centro Histórico de Lima: Monastery of San Francisco, Lima, Peru",
+      "credit": "Avodrocc",
+      "license": "CC BY 2.0",
+      "category": "Arquitectura",
+      "attraction": "Centro Histórico de Lima",
+      "location": "lima"
+    },
+    {
+      "resourceId": "gal-lima-09",
+      "src": "/media/galeria/lima/lima-09.jpg",
+      "alt": "Barranco — Puente de los suspiros i",
+      "caption": "Barranco: Puente de los suspiros i",
+      "credit": "Alejandrovilbort",
+      "license": "CC BY-SA 4.0",
+      "category": "Cultura",
+      "attraction": "Barranco",
+      "location": "lima"
+    },
+    {
+      "resourceId": "gal-lima-10",
+      "src": "/media/galeria/lima/lima-10.jpg",
+      "alt": "Barranco — Puente de los suspiros iii",
+      "caption": "Barranco: Puente de los suspiros iii",
+      "credit": "Alejandrovilbort",
+      "license": "CC BY-SA 4.0",
+      "category": "Cultura",
+      "attraction": "Barranco",
+      "location": "lima"
+    },
+    {
+      "resourceId": "gal-lima-11",
+      "src": "/media/galeria/lima/lima-11.jpg",
+      "alt": "Gastronomía limeña — Vendedora de chicharrones 05072009",
+      "caption": "Gastronomía limeña: Vendedora de chicharrones 05072009",
+      "credit": "Dtarazona",
+      "license": "CC BY-SA 4.0",
+      "category": "Gastronomía",
+      "attraction": "Gastronomía limeña",
+      "location": "lima"
+    },
+    {
+      "resourceId": "gal-lima-12",
+      "src": "/media/galeria/lima/lima-12.jpg",
+      "alt": "Gastronomía limeña — Menu Levaggi 09052010",
+      "caption": "Gastronomía limeña: Menu Levaggi 09052010",
+      "credit": "Dtarazona",
+      "license": "CC BY-SA 3.0",
+      "category": "Gastronomía",
+      "attraction": "Gastronomía limeña",
+      "location": "lima"
+    },
+    {
+      "resourceId": "gal-lima-13",
+      "src": "/media/galeria/lima/lima-13.jpg",
+      "alt": "Gastronomía limeña — Ceviche with cancha at Peruvian Market, Caracas",
+      "caption": "Gastronomía limeña: Ceviche with cancha at Peruvian Market, Caracas",
+      "credit": "Maor X",
+      "license": "CC BY-SA 4.0",
+      "category": "Gastronomía",
+      "attraction": "Gastronomía limeña",
+      "location": "lima"
     }
   ],
-  "panorama": null,
+  "panorama": {
+    "resourceId": "pano-lima-plaza-mayor",
+    "kind": "embed-360cities",
+    "src": "/media/peru/lima/hero.jpg",
+    "embedUrl": "https://www.360cities.net/embed_iframe/lima-plaza-de-armas-plaza-mayor-peru",
+    "title": "Plaza Mayor de Lima",
+    "credit": "360Cities",
+    "license": "360Cities Embed oficial",
+    "verifiedAs360": true,
+    "defaultYaw": 0,
+    "defaultPitch": 0
+  },
   "model3d": null,
   "hotspots": [
     {
@@ -206,5 +369,95 @@
   },
   "contentStatus": "VERIFICADO",
   "ambientEffect": "lima-ocean-mist",
-  "arrivalTransition": "coastal"
+  "arrivalTransition": "coastal",
+  "panoramas": [
+    {
+      "resourceId": "pano-lima-plaza-mayor",
+      "kind": "embed-360cities",
+      "src": "/media/peru/lima/hero.jpg",
+      "embedUrl": "https://www.360cities.net/embed_iframe/lima-plaza-de-armas-plaza-mayor-peru",
+      "title": "Plaza Mayor de Lima",
+      "credit": "360Cities",
+      "license": "360Cities Embed oficial",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0
+    },
+    {
+      "resourceId": "pano-lima-miraflores",
+      "kind": "embed-360cities",
+      "src": "/media/peru/lima/gallery-1.jpg",
+      "embedUrl": "https://www.360cities.net/embed_iframe/parque-antonio-raimondi-miraflores",
+      "title": "Miraflores y Costa Verde",
+      "credit": "360Cities",
+      "license": "360Cities Embed oficial",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0
+    }
+  ],
+  "scenes": [
+    {
+      "id": "lim-main",
+      "title": "Lima Histórica y Costera",
+      "subtitle": "Capital frente al Pacífico",
+      "kind": "principal",
+      "imageSrc": "/media/peru/lima/hero.jpg",
+      "credit": "robertluna3",
+      "license": "CC BY 2.0",
+      "description": "Capital costera que combina centro histórico virreinal, acantilados de Miraflores y una de las gastronomías más reconocidas del continente.",
+      "source": "Perú Travel — Lima",
+      "ambientProfile": "waves"
+    },
+    {
+      "id": "lim-plaza",
+      "title": "Plaza Mayor y Catedral",
+      "subtitle": "Centro Histórico UNESCO",
+      "kind": "arquitectura",
+      "imageSrc": "/media/galeria/lima/lima-01.jpg",
+      "credit": "Avodrocc",
+      "license": "CC BY 2.0",
+      "description": "Balcones virreinales, Catedral de Lima y Palacio de Gobierno en el trazado fundacional de 1535.",
+      "source": "UNESCO — Lima",
+      "linkedPanoramaId": "pano-lima-plaza-mayor",
+      "ambientProfile": "urban"
+    },
+    {
+      "id": "lim-miraflores",
+      "title": "Miraflores y Costa Verde",
+      "subtitle": "Acantilados del Pacífico",
+      "kind": "atractivo",
+      "imageSrc": "/media/galeria/lima/lima-03.jpg",
+      "credit": "tadekk",
+      "license": "CC BY 2.0",
+      "description": "Malecones panorámicos, parques frente al mar y atardeceres sobre el océano Pacífico.",
+      "source": "Perú Travel — Lima",
+      "linkedPanoramaId": "pano-lima-miraflores",
+      "ambientProfile": "waves"
+    },
+    {
+      "id": "lim-gastro",
+      "title": "Gastronomía Limeña",
+      "subtitle": "Capital culinaria de América",
+      "kind": "gastronomia",
+      "imageSrc": "/media/hotspots/lima-ceviche.jpg",
+      "credit": "PRODUCE",
+      "license": "CC BY-SA 4.0",
+      "description": "El ceviche peruano (Patrimonio Cultural Inmaterial UNESCO), el lomo saltado y la causa limeña reflejan siglos de mestizaje.",
+      "source": "UNESCO / Perú Travel",
+      "secondaryImageSrc": "/media/hotspots/lima-lomo-saltado.jpg",
+      "secondaryLabel": "Lomo Saltado"
+    },
+    {
+      "id": "lim-barranco",
+      "title": "Barranco bohemio",
+      "subtitle": "Arte y tradición",
+      "kind": "cultura",
+      "imageSrc": "/media/galeria/lima/lima-09.jpg",
+      "credit": "Alejandrovilbort",
+      "license": "CC BY-SA 4.0",
+      "description": "Puente de los Suspiros, casonas republicanas y escena artística contemporánea.",
+      "source": "Perú Travel — Lima"
+    }
+  ]
 }

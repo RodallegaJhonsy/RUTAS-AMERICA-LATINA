@@ -36,7 +36,10 @@
       "alt": "Fotografía real de Cancún — vista 1",
       "caption": "Cancun-beach-Mexico-2016-Luka-Peternel",
       "credit": "Luka Peternel",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "category": "Paisajes",
+      "attraction": "Cancún",
+      "location": "Cancún"
     },
     {
       "resourceId": "me-can-foto-02",
@@ -44,7 +47,10 @@
       "alt": "Fotografía real de Cancún — vista 2",
       "caption": "LAGUNA NICHUPTE DESDE PLAYA DELFINES - panoramio",
       "credit": "ERVIN ESCOBAR",
-      "license": "CC BY-SA 3.0"
+      "license": "CC BY-SA 3.0",
+      "category": "Monumentos",
+      "attraction": "Cancún",
+      "location": "Cancún"
     },
     {
       "resourceId": "me-can-foto-03",
@@ -52,10 +58,134 @@
       "alt": "Fotografía real de Cancún — vista 3",
       "caption": "Playa Delfines",
       "credit": "Pikilita1024",
-      "license": "CC0"
+      "license": "CC0",
+      "category": "Monumentos",
+      "attraction": "Cancún",
+      "location": "Cancún"
+    },
+    {
+      "resourceId": "gal-cancun-01",
+      "src": "/media/galeria/cancun/cancun-01.jpg",
+      "alt": "Playa Delfines — Playa Delfines - panoramio",
+      "caption": "Playa Delfines: Playa Delfines - panoramio",
+      "credit": "jc_castaneda",
+      "license": "CC BY-SA 3.0",
+      "category": "Paisajes",
+      "attraction": "Playa Delfines",
+      "location": "cancun"
+    },
+    {
+      "resourceId": "gal-cancun-02",
+      "src": "/media/galeria/cancun/cancun-02.jpg",
+      "alt": "Playa Delfines — LAGUNA NICHUPTE DESDE PLAYA DELFINES - panoramio",
+      "caption": "Playa Delfines: LAGUNA NICHUPTE DESDE PLAYA DELFINES - panoramio",
+      "credit": "ERVIN ESCOBAR",
+      "license": "CC BY-SA 3.0",
+      "category": "Paisajes",
+      "attraction": "Playa Delfines",
+      "location": "cancun"
+    },
+    {
+      "resourceId": "gal-cancun-03",
+      "src": "/media/galeria/cancun/cancun-03.jpg",
+      "alt": "Playa Delfines — PLAYA DELFINES 02 - 01 ENE 2013 - panoramio",
+      "caption": "Playa Delfines: PLAYA DELFINES 02 - 01 ENE 2013 - panoramio",
+      "credit": "ERVIN ESCOBAR",
+      "license": "CC BY-SA 3.0",
+      "category": "Paisajes",
+      "attraction": "Playa Delfines",
+      "location": "cancun"
+    },
+    {
+      "resourceId": "gal-cancun-04",
+      "src": "/media/galeria/cancun/cancun-04.jpg",
+      "alt": "Zona arqueológica El Rey — Mexico-7094 - El-Rey (4759474629)",
+      "caption": "Zona arqueológica El Rey: Mexico-7094 - El-Rey (4759474629)",
+      "credit": "Dennis G. Jarvis",
+      "license": "CC BY-SA 2.0",
+      "category": "Monumentos",
+      "attraction": "Zona arqueológica El Rey",
+      "location": "cancun"
+    },
+    {
+      "resourceId": "gal-cancun-05",
+      "src": "/media/galeria/cancun/cancun-05.jpg",
+      "alt": "Zona arqueológica El Rey — Mexico-7148 (4764924394)",
+      "caption": "Zona arqueológica El Rey: Mexico-7148 (4764924394)",
+      "credit": "Dennis G. Jarvis",
+      "license": "CC BY-SA 2.0",
+      "category": "Monumentos",
+      "attraction": "Zona arqueológica El Rey",
+      "location": "cancun"
+    },
+    {
+      "resourceId": "gal-cancun-06",
+      "src": "/media/galeria/cancun/cancun-06.jpg",
+      "alt": "Zona arqueológica El Rey — Mexico-7146 (4764915216)",
+      "caption": "Zona arqueológica El Rey: Mexico-7146 (4764915216)",
+      "credit": "Dennis G. Jarvis",
+      "license": "CC BY-SA 2.0",
+      "category": "Monumentos",
+      "attraction": "Zona arqueológica El Rey",
+      "location": "cancun"
+    },
+    {
+      "resourceId": "gal-cancun-07",
+      "src": "/media/galeria/cancun/cancun-07.jpg",
+      "alt": "Arrecife Mesoamericano — Buck Island Reef National Monument, Virgin Islands (f71b210d-e623-4e13-85d9-6071",
+      "caption": "Arrecife Mesoamericano: Buck Island Reef National Monument, Virgin Islands (f71b210d-e623-4e13-85d9-6071",
+      "credit": "NPS staff",
+      "license": "Public domain",
+      "category": "Naturaleza",
+      "attraction": "Arrecife Mesoamericano",
+      "location": "cancun"
+    },
+    {
+      "resourceId": "gal-cancun-08",
+      "src": "/media/galeria/cancun/cancun-08.jpg",
+      "alt": "Arrecife Mesoamericano — Buck Island Reef National Monument, Virgin Islands (c767a876-7ce9-4867-84ac-d366",
+      "caption": "Arrecife Mesoamericano: Buck Island Reef National Monument, Virgin Islands (c767a876-7ce9-4867-84ac-d366",
+      "credit": "NPS staff",
+      "license": "Public domain",
+      "category": "Naturaleza",
+      "attraction": "Arrecife Mesoamericano",
+      "location": "cancun"
+    },
+    {
+      "resourceId": "gal-cancun-09",
+      "src": "/media/galeria/cancun/cancun-09.jpg",
+      "alt": "Arrecife Mesoamericano — Buck Island Reef National Monument, Virgin Islands (06523f05-6c64-4c00-abe8-c14d",
+      "caption": "Arrecife Mesoamericano: Buck Island Reef National Monument, Virgin Islands (06523f05-6c64-4c00-abe8-c14d",
+      "credit": "NPS staff",
+      "license": "Public domain",
+      "category": "Naturaleza",
+      "attraction": "Arrecife Mesoamericano",
+      "location": "cancun"
+    },
+    {
+      "resourceId": "gal-cancun-10",
+      "src": "/media/galeria/cancun/cancun-10.jpg",
+      "alt": "Fauna marina del Caribe — Shell Games (8375933995)",
+      "caption": "Fauna marina del Caribe: Shell Games (8375933995)",
+      "credit": "LASZLO ILYES from Cleveland, Ohio, USA",
+      "license": "CC BY 2.0",
+      "category": "Naturaleza",
+      "attraction": "Fauna marina del Caribe",
+      "location": "cancun"
     }
   ],
-  "panorama": null,
+  "panorama": {
+    "resourceId": "pano-cancun-playa-delfines",
+    "kind": "embed-360cities",
+    "src": "/media/mexico/cancun/hero.jpg",
+    "embedUrl": "https://www.360cities.net/embed_iframe/cancun-playa-delfines-mexico",
+    "title": "Playa Delfines",
+    "credit": "360Cities",
+    "license": "360Cities Embed oficial",
+    "verifiedAs360": true,
+    "defaultYaw": 0,
+    "defaultPitch": 0
+  },
   "model3d": null,
   "hotspots": [
     {
@@ -177,5 +307,96 @@
   "contentStatus": "VERIFICADO",
   "optionalNote": "Extensión recreativa opcional del paquete original México Mágico.",
   "ambientEffect": "cancun-coastal",
-  "arrivalTransition": "coastal"
+  "arrivalTransition": "coastal",
+  "panoramas": [
+    {
+      "resourceId": "pano-cancun-playa-delfines",
+      "kind": "embed-360cities",
+      "src": "/media/mexico/cancun/hero.jpg",
+      "embedUrl": "https://www.360cities.net/embed_iframe/cancun-playa-delfines-mexico",
+      "title": "Playa Delfines",
+      "credit": "360Cities",
+      "license": "360Cities Embed oficial",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0
+    },
+    {
+      "resourceId": "pano-cancun-el-rey",
+      "kind": "embed-360cities",
+      "src": "/media/mexico/cancun/gallery-1.jpg",
+      "embedUrl": "https://www.360cities.net/embed_iframe/el-rey-ruinas-mayas-en-cancun",
+      "title": "Ruinas Mayas El Rey",
+      "credit": "360Cities",
+      "license": "360Cities Embed oficial",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0
+    },
+    {
+      "resourceId": "pano-cancun-muelle",
+      "kind": "embed-360cities",
+      "src": "/media/mexico/cancun/gallery-2.jpg",
+      "embedUrl": "https://www.360cities.net/embed_iframe/caribbean-carnaval-pier-cancun",
+      "title": "Muelle del Caribe",
+      "credit": "360Cities",
+      "license": "360Cities Embed oficial",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0
+    }
+  ],
+  "scenes": [
+    {
+      "id": "can-main",
+      "title": "Caribe Mexicano",
+      "subtitle": "Cancún (Extensión opcional)",
+      "kind": "principal",
+      "imageSrc": "/media/mexico/cancun/hero.jpg",
+      "credit": "Luka Peternel",
+      "license": "CC BY-SA 4.0",
+      "description": "Playas de arena blanca y mar Caribe turquesa que complementan opcionalmente la experiencia cultural mexicana.",
+      "source": "Visit Mexico — Caribe",
+      "ambientProfile": "waves"
+    },
+    {
+      "id": "can-delfines",
+      "title": "Playa Delfines",
+      "subtitle": "Mirador turquesa",
+      "kind": "atractivo",
+      "imageSrc": "/media/galeria/cancun/cancun-01.jpg",
+      "credit": "jc_castaneda",
+      "license": "CC BY-SA 3.0",
+      "description": "Arena blanca coralina y aguas turquesas abiertas frente al mar Caribe.",
+      "source": "Visit Mexico — Cancún",
+      "linkedPanoramaId": "pano-cancun-playa-delfines",
+      "ambientProfile": "waves"
+    },
+    {
+      "id": "can-elrey",
+      "title": "Ruinas Mayas El Rey",
+      "subtitle": "Patrimonio costero",
+      "kind": "arquitectura",
+      "imageSrc": "/media/galeria/cancun/cancun-04.jpg",
+      "credit": "Dennis G. Jarvis",
+      "license": "CC BY-SA 2.0",
+      "description": "Antiguo asentamiento comercial maya integrado junto a la laguna Nichupté.",
+      "source": "INAH — El Rey",
+      "linkedPanoramaId": "pano-cancun-el-rey"
+    },
+    {
+      "id": "can-submarina",
+      "title": "Exploración Submarina",
+      "subtitle": "Gran Arrecife Mesoamericano",
+      "kind": "submarina",
+      "imageSrc": "/media/galeria/cancun/cancun-07.jpg",
+      "credit": "NPS staff",
+      "license": "Public domain",
+      "description": "Sumérgete visualmente en el segundo sistema arrecifal más extenso del planeta, hogar de corales y tortugas marinas.",
+      "source": "CONANP / Visit Mexico",
+      "secondaryImageSrc": "/media/galeria/cancun/cancun-10.jpg",
+      "secondaryLabel": "Fauna marina",
+      "ambientProfile": "waves"
+    }
+  ]
 }

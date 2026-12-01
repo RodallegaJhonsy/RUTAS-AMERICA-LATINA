@@ -36,7 +36,10 @@
       "alt": "Palacio de Bellas Artes en la Ciudad de México",
       "caption": "Palacio de Bellas Artes, Ciudad de México, México, 2015-07-18, DD 10",
       "credit": "Diego Delso",
-      "license": "CC BY-SA 4.0"
+      "license": "CC BY-SA 4.0",
+      "category": "Paisajes",
+      "attraction": "Ciudad de México",
+      "location": "Ciudad de México"
     },
     {
       "resourceId": "me-ciu-foto-03",
@@ -44,7 +47,175 @@
       "alt": "Fotografía real de Ciudad de México — vista 3",
       "caption": "Palaco de Bellas Artes, Mexico City, from across Eje Central Lazaro Cardenas in evening",
       "credit": "Daniel Case",
-      "license": "CC BY-SA 3.0"
+      "license": "CC BY-SA 3.0",
+      "category": "Monumentos",
+      "attraction": "Ciudad de México",
+      "location": "Ciudad de México"
+    },
+    {
+      "resourceId": "gal-ciudad-de-mexico-01",
+      "src": "/media/galeria/ciudad-de-mexico/ciudad-de-mexico-01.jpg",
+      "alt": "Palacio de Bellas Artes — Mexico City Palacio de bellas artes",
+      "caption": "Palacio de Bellas Artes: Mexico City Palacio de bellas artes",
+      "credit": "Jeses",
+      "license": "CC BY-SA 2.5",
+      "category": "Arquitectura",
+      "attraction": "Palacio de Bellas Artes",
+      "location": "ciudad-de-mexico"
+    },
+    {
+      "resourceId": "gal-ciudad-de-mexico-02",
+      "src": "/media/galeria/ciudad-de-mexico/ciudad-de-mexico-02.jpg",
+      "alt": "Palacio de Bellas Artes — Palacio de Bellas Artes, México D.F., México, 2014-10-13, DD 37",
+      "caption": "Palacio de Bellas Artes: Palacio de Bellas Artes, México D.F., México, 2014-10-13, DD 37",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 3.0",
+      "category": "Arquitectura",
+      "attraction": "Palacio de Bellas Artes",
+      "location": "ciudad-de-mexico"
+    },
+    {
+      "resourceId": "gal-ciudad-de-mexico-03",
+      "src": "/media/galeria/ciudad-de-mexico/ciudad-de-mexico-03.jpg",
+      "alt": "Palacio de Bellas Artes — Palacio de Bellas Artes, México D.F., México, 2013-10-13, DD 40",
+      "caption": "Palacio de Bellas Artes: Palacio de Bellas Artes, México D.F., México, 2013-10-13, DD 40",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 3.0",
+      "category": "Arquitectura",
+      "attraction": "Palacio de Bellas Artes",
+      "location": "ciudad-de-mexico"
+    },
+    {
+      "resourceId": "gal-ciudad-de-mexico-04",
+      "src": "/media/galeria/ciudad-de-mexico/ciudad-de-mexico-04.jpg",
+      "alt": "Zócalo y Catedral — Catedral Metropolitana Mexico City - Zocalo square - 1",
+      "caption": "Zócalo y Catedral: Catedral Metropolitana Mexico City - Zocalo square - 1",
+      "credit": "ProtoplasmaKid",
+      "license": "CC BY-SA 3.0",
+      "category": "Monumentos",
+      "attraction": "Zócalo y Catedral",
+      "location": "ciudad-de-mexico"
+    },
+    {
+      "resourceId": "gal-ciudad-de-mexico-05",
+      "src": "/media/galeria/ciudad-de-mexico/ciudad-de-mexico-05.jpg",
+      "alt": "Zócalo y Catedral — El Catedral Metropolitana y Plaza de la Constitución de Zocalo DF Vintage Postca",
+      "caption": "Zócalo y Catedral: El Catedral Metropolitana y Plaza de la Constitución de Zocalo DF Vintage Postca",
+      "credit": "Guadalupe el Tricolor",
+      "license": "CC BY-SA 4.0",
+      "category": "Monumentos",
+      "attraction": "Zócalo y Catedral",
+      "location": "ciudad-de-mexico"
+    },
+    {
+      "resourceId": "gal-ciudad-de-mexico-06",
+      "src": "/media/galeria/ciudad-de-mexico/ciudad-de-mexico-06.jpg",
+      "alt": "Zócalo y Catedral — Catedral Metropolitana de la Ciudad de México 1",
+      "caption": "Zócalo y Catedral: Catedral Metropolitana de la Ciudad de México 1",
+      "credit": "ProtoplasmaKid",
+      "license": "CC BY-SA 4.0",
+      "category": "Monumentos",
+      "attraction": "Zócalo y Catedral",
+      "location": "ciudad-de-mexico"
+    },
+    {
+      "resourceId": "gal-ciudad-de-mexico-07",
+      "src": "/media/galeria/ciudad-de-mexico/ciudad-de-mexico-07.jpg",
+      "alt": "Bosque y Castillo de Chapultepec — Jardín Lateral - Chapultepec Castle - Mexico 2024",
+      "caption": "Bosque y Castillo de Chapultepec: Jardín Lateral - Chapultepec Castle - Mexico 2024",
+      "credit": "José Luiz",
+      "license": "CC BY-SA 4.0",
+      "category": "Paisajes",
+      "attraction": "Bosque y Castillo de Chapultepec",
+      "location": "ciudad-de-mexico"
+    },
+    {
+      "resourceId": "gal-ciudad-de-mexico-08",
+      "src": "/media/galeria/ciudad-de-mexico/ciudad-de-mexico-08.jpg",
+      "alt": "Bosque y Castillo de Chapultepec — Southwest facade - Chapultepec Castle - Mexico 2024",
+      "caption": "Bosque y Castillo de Chapultepec: Southwest facade - Chapultepec Castle - Mexico 2024",
+      "credit": "José Luiz",
+      "license": "CC BY-SA 4.0",
+      "category": "Paisajes",
+      "attraction": "Bosque y Castillo de Chapultepec",
+      "location": "ciudad-de-mexico"
+    },
+    {
+      "resourceId": "gal-ciudad-de-mexico-09",
+      "src": "/media/galeria/ciudad-de-mexico/ciudad-de-mexico-09.jpg",
+      "alt": "Bosque y Castillo de Chapultepec — Main Building - Chapultepec Castle - Mexico 2024",
+      "caption": "Bosque y Castillo de Chapultepec: Main Building - Chapultepec Castle - Mexico 2024",
+      "credit": "José Luiz",
+      "license": "CC BY-SA 4.0",
+      "category": "Paisajes",
+      "attraction": "Bosque y Castillo de Chapultepec",
+      "location": "ciudad-de-mexico"
+    },
+    {
+      "resourceId": "gal-ciudad-de-mexico-10",
+      "src": "/media/galeria/ciudad-de-mexico/ciudad-de-mexico-10.jpg",
+      "alt": "Templo Mayor — Templo Mayor 2015 006",
+      "caption": "Templo Mayor: Templo Mayor 2015 006",
+      "credit": "Photograph by Mike Peel (www.mikepeel.net).",
+      "license": "CC BY-SA 4.0",
+      "category": "Historia",
+      "attraction": "Templo Mayor",
+      "location": "ciudad-de-mexico"
+    },
+    {
+      "resourceId": "gal-ciudad-de-mexico-11",
+      "src": "/media/galeria/ciudad-de-mexico/ciudad-de-mexico-11.jpg",
+      "alt": "Templo Mayor — Templo Mayor 2015 230",
+      "caption": "Templo Mayor: Templo Mayor 2015 230",
+      "credit": "Photograph by Mike Peel (www.mikepeel.net).",
+      "license": "CC BY-SA 4.0",
+      "category": "Historia",
+      "attraction": "Templo Mayor",
+      "location": "ciudad-de-mexico"
+    },
+    {
+      "resourceId": "gal-ciudad-de-mexico-12",
+      "src": "/media/galeria/ciudad-de-mexico/ciudad-de-mexico-12.jpg",
+      "alt": "Templo Mayor — Templo Mayor 2015 231",
+      "caption": "Templo Mayor: Templo Mayor 2015 231",
+      "credit": "Photograph by Mike Peel (www.mikepeel.net).",
+      "license": "CC BY-SA 4.0",
+      "category": "Historia",
+      "attraction": "Templo Mayor",
+      "location": "ciudad-de-mexico"
+    },
+    {
+      "resourceId": "gal-ciudad-de-mexico-13",
+      "src": "/media/galeria/ciudad-de-mexico/ciudad-de-mexico-13.jpg",
+      "alt": "Xochimilco — Trajineras en el embarcadero nuevo de Nativitas",
+      "caption": "Xochimilco: Trajineras en el embarcadero nuevo de Nativitas",
+      "credit": "ProtoplasmaKid",
+      "license": "CC BY-SA 4.0",
+      "category": "Cultura",
+      "attraction": "Xochimilco",
+      "location": "ciudad-de-mexico"
+    },
+    {
+      "resourceId": "gal-ciudad-de-mexico-14",
+      "src": "/media/galeria/ciudad-de-mexico/ciudad-de-mexico-14.jpg",
+      "alt": "Xochimilco — Trajinera de Xochimilco - Ciudad de México",
+      "caption": "Xochimilco: Trajinera de Xochimilco - Ciudad de México",
+      "credit": "Juan Carlos Fonseca Mata",
+      "license": "CC BY-SA 3.0",
+      "category": "Cultura",
+      "attraction": "Xochimilco",
+      "location": "ciudad-de-mexico"
+    },
+    {
+      "resourceId": "gal-ciudad-de-mexico-15",
+      "src": "/media/galeria/ciudad-de-mexico/ciudad-de-mexico-15.jpg",
+      "alt": "Xochimilco — Trajineras en canal de Xochimilco 04",
+      "caption": "Xochimilco: Trajineras en canal de Xochimilco 04",
+      "credit": "Luis Alvaz",
+      "license": "CC BY-SA 4.0",
+      "category": "Cultura",
+      "attraction": "Xochimilco",
+      "location": "ciudad-de-mexico"
     }
   ],
   "panorama": {
@@ -179,6 +350,30 @@
   "arrivalTransition": "urban",
   "panoramas": [
     {
+      "resourceId": "pano-cdmx-bellas-artes-aerea",
+      "kind": "embed-360cities",
+      "src": "/media/mexico/ciudad-de-mexico/hero.jpg",
+      "embedUrl": "https://www.360cities.net/embed_iframe/aerial-view-from-the-palacio-de-bellas-artes-mexico-city",
+      "title": "Palacio de Bellas Artes (vista aérea)",
+      "credit": "360Cities",
+      "license": "360Cities Embed oficial",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0
+    },
+    {
+      "resourceId": "pano-cdmx-bellas-artes-interior",
+      "kind": "embed-360cities",
+      "src": "/media/mexico/ciudad-de-mexico/gallery-1.jpg",
+      "embedUrl": "https://www.360cities.net/embed_iframe/palace-of-fine-arts-museum-in-mexico-city",
+      "title": "Interior del Palacio de Bellas Artes",
+      "credit": "360Cities",
+      "license": "360Cities Embed oficial",
+      "verifiedAs360": true,
+      "defaultYaw": 0,
+      "defaultPitch": 0
+    },
+    {
       "resourceId": "pano-cdmx-360",
       "src": "/media/panoramas/ciudad-de-mexico-360.jpg",
       "title": "Plaza de la Constitución (Zócalo)",
@@ -198,7 +393,8 @@
           "pitch": -0.08,
           "label": "Hacia Calle Madero"
         }
-      ]
+      ],
+      "kind": "local-equirectangular"
     },
     {
       "resourceId": "pano-cdmx-madero-360",
@@ -226,7 +422,8 @@
           "pitch": -0.08,
           "label": "Regresar al Zócalo"
         }
-      ]
+      ],
+      "kind": "local-equirectangular"
     },
     {
       "resourceId": "pano-cdmx-alameda-360",
@@ -248,7 +445,68 @@
           "pitch": -0.08,
           "label": "Regresar a Calle Madero"
         }
-      ]
+      ],
+      "kind": "local-equirectangular"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cdmx-main",
+      "title": "Presentación",
+      "subtitle": "Ciudad de México",
+      "kind": "principal",
+      "imageSrc": "/media/mexico/ciudad-de-mexico/hero.jpg",
+      "credit": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "description": "Centro histórico monumental, Palacio de Bellas Artes, Zócalo y vibrante vida cultural que abren el recorrido México Mágico.",
+      "source": "Visit Mexico / UNESCO",
+      "ambientProfile": "urban"
+    },
+    {
+      "id": "cdmx-bellas",
+      "title": "Palacio de Bellas Artes",
+      "subtitle": "Arquitectura y muralismo",
+      "kind": "arquitectura",
+      "imageSrc": "/media/galeria/ciudad-de-mexico/ciudad-de-mexico-01.jpg",
+      "credit": "Jeses",
+      "license": "CC BY-SA 2.5",
+      "description": "Máximo recinto cultural de México, célebre por su cúpula art nouveau, fachada de mármol de Carrara y murales históricos.",
+      "source": "INBAL / Visit Mexico",
+      "linkedPanoramaId": "pano-cdmx-bellas-artes-aerea"
+    },
+    {
+      "id": "cdmx-zocalo",
+      "title": "Zócalo y Catedral",
+      "subtitle": "Corazón histórico",
+      "kind": "atractivo",
+      "imageSrc": "/media/galeria/ciudad-de-mexico/ciudad-de-mexico-04.jpg",
+      "credit": "ProtoplasmaKid",
+      "license": "CC BY-SA 3.0",
+      "description": "La Plaza de la Constitución reúne la Catedral Metropolitana, el Palacio Nacional y el legado urbano de Tenochtitlán.",
+      "source": "UNESCO — Centro Histórico",
+      "linkedPanoramaId": "pano-cdmx-360"
+    },
+    {
+      "id": "cdmx-templo",
+      "title": "Templo Mayor",
+      "subtitle": "Raíces mexicas",
+      "kind": "cultura",
+      "imageSrc": "/media/galeria/ciudad-de-mexico/ciudad-de-mexico-10.jpg",
+      "credit": "Photograph by Mike Peel (www.mikepeel.net).",
+      "license": "CC BY-SA 4.0",
+      "description": "Vestigios del recinto sagrado de México-Tenochtitlán descubiertos a pasos de la Catedral Metropolitana.",
+      "source": "INAH — Templo Mayor"
+    },
+    {
+      "id": "cdmx-xochi",
+      "title": "Xochimilco",
+      "subtitle": "Tradición y canales",
+      "kind": "cultura",
+      "imageSrc": "/media/galeria/ciudad-de-mexico/ciudad-de-mexico-13.jpg",
+      "credit": "ProtoplasmaKid",
+      "license": "CC BY-SA 4.0",
+      "description": "Antiguo sistema lacustre de chinampas recorrido por coloridas trajineras, Patrimonio Mundial de la UNESCO.",
+      "source": "UNESCO — Xochimilco"
     }
   ]
 }

@@ -75,6 +75,19 @@ export const ResourceSlotSchema = z
   });
 export type ResourceSlot = z.infer<typeof ResourceSlotSchema>;
 
+export const GalleryCategorySchema = z.enum([
+  'Paisajes',
+  'Monumentos',
+  'Arquitectura',
+  'Gastronomía',
+  'Cultura',
+  'Historia',
+  'Naturaleza',
+  'Vistas aéreas',
+  'Detalles',
+]);
+export type GalleryCategory = z.infer<typeof GalleryCategorySchema>;
+
 export const VerifiedPhotoSchema = z.object({
   resourceId: z.string().min(1),
   src: z.string().min(1),
@@ -82,6 +95,9 @@ export const VerifiedPhotoSchema = z.object({
   caption: z.string().min(1),
   credit: z.string().min(1),
   license: z.string().min(1),
+  category: GalleryCategorySchema.optional(),
+  location: z.string().optional(),
+  attraction: z.string().optional(),
 });
 export type VerifiedPhoto = z.infer<typeof VerifiedPhotoSchema>;
 
@@ -95,7 +111,13 @@ export type PanoramaLink = z.infer<typeof PanoramaLinkSchema>;
 
 export const VerifiedPanoramaSchema = z.object({
   resourceId: z.string().min(1),
+  kind: z
+    .enum(['local-equirectangular', 'embed-360cities'])
+    .default('local-equirectangular'),
   src: z.string().min(1),
+  embedUrl: z.string().optional(),
+  thumbnailSrc: z.string().optional(),
+  attraction: z.string().optional(),
   title: z.string().min(1),
   credit: z.string().min(1),
   license: z.string().min(1),
@@ -111,6 +133,32 @@ export const VerifiedPanoramaSchema = z.object({
     .optional(),
 });
 export type VerifiedPanorama = z.infer<typeof VerifiedPanoramaSchema>;
+
+export const StationSceneSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  subtitle: z.string().min(1),
+  kind: z.enum([
+    'principal',
+    'atractivo',
+    'aerea',
+    'submarina',
+    'gastronomia',
+    'cultura',
+    'arquitectura',
+  ]),
+  imageSrc: z.string().min(1),
+  secondaryImageSrc: z.string().optional(),
+  secondaryLabel: z.string().optional(),
+  credit: z.string().min(1),
+  license: z.string().min(1),
+  description: z.string().min(1),
+  source: z.string().min(1),
+  ambientProfile: AmbientProfileSchema.optional(),
+  linkedPanoramaId: z.string().optional(),
+  linkedMode: z.enum(['360', '3d', 'galeria']).optional(),
+});
+export type StationScene = z.infer<typeof StationSceneSchema>;
 
 export const VerifiedModel3DSchema = z.object({
   resourceId: z.string().min(1),
@@ -254,6 +302,7 @@ export const StationSchema = z.object({
   panoramas: z.array(VerifiedPanoramaSchema).optional(),
   model3d: VerifiedModel3DSchema.nullable().default(null),
   hotspots: z.array(HotspotSchema).min(1),
+  scenes: z.array(StationSceneSchema).optional(),
   facts: z.array(CuriousFactSchema).min(1),
   narration: z.object({
     status: z.enum(['PENDIENTE', 'BORRADOR', 'VERIFICADO']),
