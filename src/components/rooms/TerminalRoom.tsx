@@ -11,7 +11,6 @@ import { Sparkles } from 'lucide-react';
 import { GLOBE_DESTINATIONS, detectWebGLSupport } from '@/lib/geo';
 import { audioService } from '@/experience/audioService';
 import { useExperienceStore } from '@/stores/experienceStore';
-import { FlightSimulationOverlay } from '@/components/travel/FlightSimulationOverlay';
 import {
   AudioControls,
   BrandLogo,
@@ -19,6 +18,11 @@ import {
 } from '@/components/ui';
 
 const EarthScene = lazy(() => import('@/components/globe/EarthScene'));
+const FlightSimulationOverlay = lazy(() =>
+  import('@/components/travel/FlightSimulationOverlay').then((m) => ({
+    default: m.FlightSimulationOverlay,
+  })),
+);
 
 export interface TerminalRoomProps {
   onNavigate: (path: string) => void;
@@ -278,13 +282,15 @@ export default function TerminalRoom({
         )}
       </div>
 
-      {/* Simulación completa dentro del avión comercial (Embarque -> Despegue -> Vuelo -> Descenso -> Llegada) */}
+      {/* Simulación completa dentro del avión comercial (carga diferida bajo demanda) */}
       {flyingTo && cabinActive && (
-        <FlightSimulationOverlay
-          destinationId={flyingTo}
-          reducedMotion={reducedMotion}
-          onComplete={handleFinishCabin}
-        />
+        <Suspense fallback={null}>
+          <FlightSimulationOverlay
+            destinationId={flyingTo}
+            reducedMotion={reducedMotion}
+            onComplete={handleFinishCabin}
+          />
+        </Suspense>
       )}
 
       {flyingTo && !cabinActive && (

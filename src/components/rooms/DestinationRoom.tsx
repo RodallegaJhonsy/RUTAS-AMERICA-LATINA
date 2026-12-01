@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
+import {
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactElement,
+} from 'react';
 import {
   getDestinationById,
   getStationBySlug,
@@ -6,14 +14,16 @@ import {
 } from '@/content';
 import type { RoomId, StationTransitionKind } from '@/content/schemas';
 import { DestinationWelcome } from '@/components/destination/DestinationWelcome';
-import { InteractiveRouteMap } from '@/components/destination/InteractiveRouteMap';
 import { StationExperienceEngine } from '@/components/station/StationExperienceEngine';
 import { StationTransitionOverlay } from '@/components/station/StationTransitionOverlay';
-import { FlightSimulationOverlay } from '@/components/travel/FlightSimulationOverlay';
-import { GuidedTourController } from '@/components/experience/GuidedTourController';
 import { audioService } from '@/experience/audioService';
 import { useExperienceStore } from '@/stores/experienceStore';
-import { useGuidedTourStore } from '@/stores/guidedTourStore';
+
+const FlightSimulationOverlay = lazy(() =>
+  import('@/components/travel/FlightSimulationOverlay').then((m) => ({
+    default: m.FlightSimulationOverlay,
+  })),
+);
 
 export interface DestinationRoomProps {
   destinationId: 'mexico' | 'peru';
@@ -40,13 +50,11 @@ export default function DestinationRoom({
   onMenuOpenChange,
   onNavigate,
 }: DestinationRoomProps): ReactElement {
-  const [mapOpen, setMapOpen] = useState(false);
   const [replayFlightOpen, setReplayFlightOpen] = useState(false);
   const [pendingTransition, setPendingTransition] =
     useState<PendingTransition | null>(null);
 
   const reducedMotion = useExperienceStore((s) => s.reducedMotion);
-  const startTour = useGuidedTourStore((s) => s.startTour);
   const timerRef = useRef<number | null>(null);
 
   const destination = getDestinationById(destinationId);
@@ -54,7 +62,6 @@ export default function DestinationRoom({
   const activeStation = stationSlug ? getStationBySlug(stationSlug) : undefined;
 
   useEffect(() => {
-    setMapOpen(false);
     setReplayFlightOpen(false);
     if (!stationSlug) {
       audioService.stopNarration();
@@ -78,7 +85,6 @@ export default function DestinationRoom({
 
   const handleNavigateWithTransition = useCallback(
     (nextPath: string) => {
-      // Interceptar solo desplazamientos hacia otra estación del destino cuando el movimiento no está reducido
       const match = nextPath.match(/^\/sala\/(mexico|peru)\/([a-z0-9-]+)$/);
       if (match && !reducedMotion && match[2] !== stationSlug) {
         const targetStation = getStationBySlug(match[2]!);
@@ -87,7 +93,6 @@ export default function DestinationRoom({
             targetStation.arrivalTransition ?? 'road';
           audioService.stopNarration();
           audioService.playTransitionCue(kind);
-          setMapOpen(false);
           setPendingTransition({
             targetPath: nextPath,
             targetName: targetStation.name,
@@ -133,7 +138,6 @@ export default function DestinationRoom({
           menuOpen={menuOpen}
           onMenuOpenChange={onMenuOpenChange}
           onNavigate={handleNavigateWithTransition}
-          onOpenMap={() => setMapOpen(true)}
         />
       ) : (
         <DestinationWelcome
@@ -144,33 +148,18 @@ export default function DestinationRoom({
           menuOpen={menuOpen}
           onMenuOpenChange={onMenuOpenChange}
           onNavigate={handleNavigateWithTransition}
-          onOpenMap={() => setMapOpen(true)}
           onReplayFlight={() => setReplayFlightOpen(true)}
-          onStartGuidedTour={(projectionMode = false) => {
-            const firstStop = startTour(destinationId, projectionMode);
-            handleNavigateWithTransition(firstStop.path);
-          }}
         />
       )}
 
-      <InteractiveRouteMap
-        open={mapOpen}
-        destination={destination}
-        stations={stations}
-        activeStationSlug={stationSlug}
-        onClose={() => setMapOpen(false)}
-        onSelectStation={(slug) =>
-          handleNavigateWithTransition(`/sala/${destinationId}/${slug}`)
-        }
-        onReturnToEarth={() => onNavigate('/')}
-      />
-
       {replayFlightOpen && (
-        <FlightSimulationOverlay
-          destinationId={destinationId}
-          reducedMotion={reducedMotion}
-          onComplete={() => setReplayFlightOpen(false)}
-        />
+        <Suspense fallback={null}>
+          <FlightSimulationOverlay
+            destinationId={destinationId}
+            reducedMotion={reducedMotion}
+            onComplete={() => setReplayFlightOpen(false)}
+          />
+        </Suspense>
       )}
 
       <StationTransitionOverlay
@@ -179,13 +168,6 @@ export default function DestinationRoom({
         destinationTitle={destination.title}
         targetStationName={pendingTransition?.targetName ?? ''}
         onSkip={handleSkipTransition}
-      />
-
-      <GuidedTourController
-        onNavigate={handleNavigateWithTransition}
-        suspendAutoAdvance={
-          mapOpen || replayFlightOpen || Boolean(pendingTransition)
-        }
       />
     </>
   );

@@ -2,10 +2,7 @@ import type { ReactElement } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
-  Map as MapIcon,
   Plane,
-  Play,
-  Presentation,
 } from 'lucide-react';
 import type { Destination, RoomId, Station } from '@/content/schemas';
 import { useExperienceStore } from '@/stores/experienceStore';
@@ -24,9 +21,7 @@ export interface DestinationWelcomeProps {
   menuOpen: boolean;
   onMenuOpenChange: (open: boolean) => void;
   onNavigate: (path: string) => void;
-  onOpenMap: () => void;
   onReplayFlight?: () => void;
-  onStartGuidedTour?: (projectionMode?: boolean) => void;
 }
 
 /**
@@ -41,9 +36,7 @@ export function DestinationWelcome({
   menuOpen,
   onMenuOpenChange,
   onNavigate,
-  onOpenMap,
   onReplayFlight,
-  onStartGuidedTour,
 }: DestinationWelcomeProps): ReactElement {
   const reducedMotion = useExperienceStore((s) => s.reducedMotion);
   const visitedStations = useExperienceStore((s) => s.visitedStations);
@@ -138,41 +131,11 @@ export function DestinationWelcome({
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
 
-            {onStartGuidedTour && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => onStartGuidedTour(false)}
-                  className="inline-flex items-center gap-2 rounded-full border border-emerald-400/55 bg-[#050E17]/75 px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-300 backdrop-blur-md transition-colors hover:bg-[#059669] hover:text-white cursor-pointer"
-                >
-                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Visita guiada</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onStartGuidedTour(true)}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#050E17]/65 px-4 py-3 text-xs font-medium uppercase tracking-[0.14em] text-slate-100 backdrop-blur-md transition-colors hover:border-emerald-400 hover:text-emerald-300 cursor-pointer"
-                >
-                  <Presentation className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-                  <span>Proyección</span>
-                </button>
-              </>
-            )}
-
-            <button
-              type="button"
-              onClick={onOpenMap}
-              className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-[#050E17]/60 px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] text-white backdrop-blur-md transition-colors hover:border-emerald-400 hover:text-emerald-300 cursor-pointer"
-            >
-              <MapIcon className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-              <span>Explorar mapa</span>
-            </button>
-
             {onReplayFlight && (
               <button
                 type="button"
                 onClick={onReplayFlight}
-                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2.5 text-xs tracking-[0.14em] uppercase text-slate-200/85 hover:text-emerald-300 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#050E17]/65 px-4 py-3 text-xs tracking-[0.14em] uppercase text-slate-100 backdrop-blur-md transition-colors hover:border-emerald-400 hover:text-emerald-300 cursor-pointer"
               >
                 <Plane className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
                 <span>Repetir vuelo</span>

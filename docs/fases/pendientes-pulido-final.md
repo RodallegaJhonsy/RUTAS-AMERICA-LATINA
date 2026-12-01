@@ -27,8 +27,8 @@ Este registro organiza los pendientes posteriores a la **Fase 4 (Auditoría de C
 
 | Código | Módulo / Alcance | Descripción | Estado | Notas |
 | --- | --- | --- | --- | --- |
-| **OPT-001** | Code splitting de chunks Vite | Revisar advertencia de chunks > 500 kB (Three.js / MapLibre) mediante carga diferida adicional si aporta mejora real en tiempo de carga inicial. | **Pendiente (Pulido final)** | Mantener compatibilidad con compilación estática Astro. |
-| **OPT-002** | Auditoría de pesos multimedia | Verificar compresión de fotografías locales y videos WebM para asegurar fluidez en red móvil y modo offline. | **Pendiente (Pulido final)** | Conservar calidad visual cinematográfica. |
+| **OPT-001** | Code splitting de chunks Vite | Revisar advertencia de chunks > 500 kB mediante carga diferida. | **RESUELTO (Fase 6)** | Retirado `maplibre-gl`, carga diferida de `FlightSimulationOverlay` y los 13 módulos del Centro SIT; build sin advertencias > 500 kB. |
+| **OPT-002** | Auditoría de pesos multimedia | Comprimir fotografías locales sobredimensionadas y optimizar videos WebM/MP4. | **RESUELTO (Fases 5–6)** | `public/media` reducido de 106,91 MB → 71,90 MB (-35,01 MB acumulados) conservando las 16 panorámicas intactas. |
 
 ---
 

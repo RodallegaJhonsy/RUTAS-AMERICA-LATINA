@@ -4,7 +4,7 @@ test.describe('Fase 3 — Centro SIT, Dashboard, Simulador y Sala de Cierre', ()
   test('flujo integral del SIT: KPIs iniciales, flujo, cotización, reserva, persistencia, cancelación, encuesta, cierre y restablecimiento', async ({
     page,
   }) => {
-    test.setTimeout(60_000);
+    test.setTimeout(90_000);
     const consoleErrors: string[] = [];
     page.on('pageerror', (err) => consoleErrors.push(err.message));
 

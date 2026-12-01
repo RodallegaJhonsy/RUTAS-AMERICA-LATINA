@@ -22,6 +22,7 @@ import {
   Modal,
   ProgressIndicator,
 } from '@/components/ui';
+import { AppErrorBoundary } from '@/components/ui/AppErrorBoundary';
 
 const TerminalRoom = lazy(() => import('@/components/rooms/TerminalRoom'));
 const DestinationRoom = lazy(() => import('@/components/rooms/DestinationRoom'));
@@ -113,33 +114,35 @@ export function ExperienceApp({
           Saltar al contenido principal
         </a>
         <main id="contenido-principal" className="h-dvh w-screen overflow-hidden">
-          <Suspense fallback={<div className="h-dvh w-screen bg-[#02060D]" />}>
-            {parsed.roomId === 'terminal' && (
-              <TerminalRoom onNavigate={navigate} />
-            )}
-            {parsed.roomId === 'mexico' && (
-              <DestinationRoom
-                destinationId="mexico"
-                stationSlug={parsed.stationSlug}
-                activeRoomId={parsed.roomId}
-                visitedRooms={visitedRooms}
-                menuOpen={menuOpen}
-                onMenuOpenChange={setMenuOpen}
-                onNavigate={navigate}
-              />
-            )}
-            {parsed.roomId === 'peru' && (
-              <DestinationRoom
-                destinationId="peru"
-                stationSlug={parsed.stationSlug}
-                activeRoomId={parsed.roomId}
-                visitedRooms={visitedRooms}
-                menuOpen={menuOpen}
-                onMenuOpenChange={setMenuOpen}
-                onNavigate={navigate}
-              />
-            )}
-          </Suspense>
+          <AppErrorBoundary fallbackTitle="Error al cargar la experiencia inmersiva">
+            <Suspense fallback={<div className="h-dvh w-screen bg-[#02060D]" />}>
+              {parsed.roomId === 'terminal' && (
+                <TerminalRoom onNavigate={navigate} />
+              )}
+              {parsed.roomId === 'mexico' && (
+                <DestinationRoom
+                  destinationId="mexico"
+                  stationSlug={parsed.stationSlug}
+                  activeRoomId={parsed.roomId}
+                  visitedRooms={visitedRooms}
+                  menuOpen={menuOpen}
+                  onMenuOpenChange={setMenuOpen}
+                  onNavigate={navigate}
+                />
+              )}
+              {parsed.roomId === 'peru' && (
+                <DestinationRoom
+                  destinationId="peru"
+                  stationSlug={parsed.stationSlug}
+                  activeRoomId={parsed.roomId}
+                  visitedRooms={visitedRooms}
+                  menuOpen={menuOpen}
+                  onMenuOpenChange={setMenuOpen}
+                  onNavigate={navigate}
+                />
+              )}
+            </Suspense>
+          </AppErrorBoundary>
         </main>
       </div>
     );
@@ -152,23 +155,25 @@ export function ExperienceApp({
           Saltar al contenido principal
         </a>
         <main id="contenido-principal" className="min-h-dvh w-full">
-          <Suspense
-            fallback={
-              <div className="flex min-h-dvh items-center justify-center bg-[#F8FAFC] text-sm text-[#64748B]">
-                Cargando Centro SIT…
-              </div>
-            }
-          >
-            {parsed.roomId === 'centro-sit' && (
-              <SitCenterRoom onNavigate={navigate} />
-            )}
-            {parsed.roomId === 'dashboard' && (
-              <DashboardRoom onNavigate={navigate} />
-            )}
-            {parsed.roomId === 'simulador' && (
-              <SimulatorRoom onNavigate={navigate} />
-            )}
-          </Suspense>
+          <AppErrorBoundary fallbackTitle="Error al cargar el Centro SIT">
+            <Suspense
+              fallback={
+                <div className="flex min-h-dvh items-center justify-center bg-[#F8FAFC] text-sm text-[#64748B]">
+                  Cargando Centro SIT…
+                </div>
+              }
+            >
+              {parsed.roomId === 'centro-sit' && (
+                <SitCenterRoom onNavigate={navigate} />
+              )}
+              {parsed.roomId === 'dashboard' && (
+                <DashboardRoom onNavigate={navigate} />
+              )}
+              {parsed.roomId === 'simulador' && (
+                <SimulatorRoom onNavigate={navigate} />
+              )}
+            </Suspense>
+          </AppErrorBoundary>
         </main>
       </div>
     );

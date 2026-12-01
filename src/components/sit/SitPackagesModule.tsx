@@ -149,6 +149,35 @@ export function SitPackagesModule({
                   </div>
                 </div>
 
+                {/* Secuencia esquemática ligera de atractivos (sin MapLibre, requisito académico) */}
+                <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-[11px] font-semibold uppercase tracking-wide text-[#064E3B]">
+                      Esquema ilustrativo de atractivos
+                    </p>
+                    <span className="text-[10px] text-[#64748B]">
+                      No a escala · Sujeto a logística
+                    </span>
+                  </div>
+                  <ol className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px]">
+                    {(pkg.countryCode === 'MX'
+                      ? ['Ciudad de México', 'Teotihuacán', 'Oaxaca', 'Chichén Itzá', 'Cancún (opc.)']
+                      : ['Lima', 'Cusco', 'Valle Sagrado', 'Ollantaytambo', 'Machu Picchu']
+                    ).map((stop, idx, arr) => (
+                      <li key={stop} className="inline-flex items-center gap-1.5">
+                        <span className="rounded-full border border-emerald-200 bg-white px-2.5 py-0.5 font-medium text-[#0F172A]">
+                          {idx + 1}. {stop}
+                        </span>
+                        {idx < arr.length - 1 && (
+                          <span className="text-[#94A3B8]" aria-hidden="true">
+                            →
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
                 {/* Incluye / No incluye alineados */}
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-2 rounded-xl border border-emerald-100 bg-emerald-50/40 p-3.5">

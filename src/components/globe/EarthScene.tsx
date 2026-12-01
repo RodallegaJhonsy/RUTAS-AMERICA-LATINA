@@ -3,6 +3,7 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
   type ComponentRef,
   type ReactElement,
 } from 'react';
@@ -398,11 +399,20 @@ export default function EarthScene({
   onFlightComplete,
   onContextLost,
 }: EarthSceneProps): ReactElement {
-  const maxDpr = quality === 'bajo' ? 1 : quality === 'medio' ? 1.5 : 2;
+  const [tabVisible, setTabVisible] = useState(true);
+
+  useEffect(() => {
+    const onVisibility = () => setTabVisible(!document.hidden);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, []);
+
+  const maxDpr = quality === 'bajo' ? 1 : quality === 'medio' ? 1.25 : 1.5;
 
   return (
     <Canvas
       dpr={[1, maxDpr]}
+      frameloop={tabVisible ? 'always' : 'demand'}
       camera={{ position: [0.35, 0.28, 6.75], fov: 38, near: 0.1, far: 160 }}
       gl={{
         antialias: quality !== 'bajo',

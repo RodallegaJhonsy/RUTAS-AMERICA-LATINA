@@ -22,7 +22,6 @@ import {
   Headphones,
   Image as ImageIcon,
   Lightbulb,
-  Map as MapIcon,
   SlidersHorizontal,
   Sparkles,
   Square,
@@ -60,7 +59,6 @@ export interface StationExperienceEngineProps {
   menuOpen: boolean;
   onMenuOpenChange: (open: boolean) => void;
   onNavigate: (path: string) => void;
-  onOpenMap: () => void;
 }
 
 export function StationExperienceEngine({
@@ -72,7 +70,6 @@ export function StationExperienceEngine({
   menuOpen,
   onMenuOpenChange,
   onNavigate,
-  onOpenMap,
 }: StationExperienceEngineProps): ReactElement {
   const [mode, setMode] = useState<StationMode>('experiencia');
   const [hudHidden, setHudHidden] = useState(false);
@@ -724,14 +721,6 @@ export function StationExperienceEngine({
                 {Math.max(1, exploredScenes.length)}/{stationScenes.length} escenas
               </span>
             )}
-            <button
-              type="button"
-              onClick={onOpenMap}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#F5F0E6]/25 bg-[#050E17]/75 px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] text-[#F5F0E6] backdrop-blur-md hover:border-[#D9B77D] hover:text-[#D9B77D] cursor-pointer"
-            >
-              <MapIcon className="h-3.5 w-3.5 text-[#D9B77D]" aria-hidden="true" />
-              <span>Mapa</span>
-            </button>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"

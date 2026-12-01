@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactElement } from 'react';
+import { Suspense, lazy, useEffect, useState, type ReactElement } from 'react';
 import {
   BedDouble,
   Building2,
@@ -22,19 +22,46 @@ import {
   X,
 } from 'lucide-react';
 import { useSitStore } from '@/stores/sitStore';
-import { SitAccommodationModule } from './SitAccommodationModule';
-import { SitDashboardModule } from './SitDashboardModule';
-import { SitFinanceModule } from './SitFinanceModule';
-import { SitFlowModule } from './SitFlowModule';
-import { SitMarketingModule } from './SitMarketingModule';
-import { SitPackagesModule } from './SitPackagesModule';
-import { SitPassengersModule } from './SitPassengersModule';
-import { SitProvidersModule } from './SitProvidersModule';
-import { SitQuotationsModule } from './SitQuotationsModule';
-import { SitReportsModule } from './SitReportsModule';
-import { SitReservationsModule } from './SitReservationsModule';
-import { SitSettingsModule } from './SitSettingsModule';
-import { SitSurveysModule } from './SitSurveysModule';
+
+const SitAccommodationModule = lazy(() =>
+  import('./SitAccommodationModule').then((m) => ({ default: m.SitAccommodationModule })),
+);
+const SitDashboardModule = lazy(() =>
+  import('./SitDashboardModule').then((m) => ({ default: m.SitDashboardModule })),
+);
+const SitFinanceModule = lazy(() =>
+  import('./SitFinanceModule').then((m) => ({ default: m.SitFinanceModule })),
+);
+const SitFlowModule = lazy(() =>
+  import('./SitFlowModule').then((m) => ({ default: m.SitFlowModule })),
+);
+const SitMarketingModule = lazy(() =>
+  import('./SitMarketingModule').then((m) => ({ default: m.SitMarketingModule })),
+);
+const SitPackagesModule = lazy(() =>
+  import('./SitPackagesModule').then((m) => ({ default: m.SitPackagesModule })),
+);
+const SitPassengersModule = lazy(() =>
+  import('./SitPassengersModule').then((m) => ({ default: m.SitPassengersModule })),
+);
+const SitProvidersModule = lazy(() =>
+  import('./SitProvidersModule').then((m) => ({ default: m.SitProvidersModule })),
+);
+const SitQuotationsModule = lazy(() =>
+  import('./SitQuotationsModule').then((m) => ({ default: m.SitQuotationsModule })),
+);
+const SitReportsModule = lazy(() =>
+  import('./SitReportsModule').then((m) => ({ default: m.SitReportsModule })),
+);
+const SitReservationsModule = lazy(() =>
+  import('./SitReservationsModule').then((m) => ({ default: m.SitReservationsModule })),
+);
+const SitSettingsModule = lazy(() =>
+  import('./SitSettingsModule').then((m) => ({ default: m.SitSettingsModule })),
+);
+const SitSurveysModule = lazy(() =>
+  import('./SitSurveysModule').then((m) => ({ default: m.SitSurveysModule })),
+);
 
 export type SitModuleId =
   | 'resumen'
@@ -418,38 +445,46 @@ export function SitCenterApp({
           <p className="mb-5 text-sm text-[#64748B]">{currentNav.subtitle}</p>
 
           <div className="flex-1">
-            {activeModule === 'resumen' && <SitDashboardModule />}
-            {activeModule === 'flujo' && <SitFlowModule />}
-            {activeModule === 'paquetes' && (
-              <SitPackagesModule
-                onSelectForQuotation={(pkgId) => {
-                  setQuotePackageId(pkgId);
-                  setActiveModule('cotizaciones');
-                }}
-              />
-            )}
-            {activeModule === 'cotizaciones' && (
-              <SitQuotationsModule
-                initialPackageId={quotePackageId}
-                onConvertSuccess={() => setActiveModule('reservas')}
-              />
-            )}
-            {activeModule === 'reservas' && <SitReservationsModule />}
-            {activeModule === 'pasajeros' && <SitPassengersModule />}
-            {activeModule === 'alojamiento' && <SitAccommodationModule />}
-            {activeModule === 'proveedores' && <SitProvidersModule />}
-            {activeModule === 'finanzas' && <SitFinanceModule />}
-            {activeModule === 'marketing' && (
-              <SitMarketingModule
-                onGoToQuotation={(pkgId) => {
-                  setQuotePackageId(pkgId);
-                  setActiveModule('cotizaciones');
-                }}
-              />
-            )}
-            {activeModule === 'encuestas' && <SitSurveysModule />}
-            {activeModule === 'reportes' && <SitReportsModule />}
-            {activeModule === 'configuracion' && <SitSettingsModule />}
+            <Suspense
+              fallback={
+                <div className="flex h-48 items-center justify-center rounded-xl border border-[#E2E8F0] bg-white text-xs text-[#64748B]">
+                  Cargando módulo…
+                </div>
+              }
+            >
+              {activeModule === 'resumen' && <SitDashboardModule />}
+              {activeModule === 'flujo' && <SitFlowModule />}
+              {activeModule === 'paquetes' && (
+                <SitPackagesModule
+                  onSelectForQuotation={(pkgId) => {
+                    setQuotePackageId(pkgId);
+                    setActiveModule('cotizaciones');
+                  }}
+                />
+              )}
+              {activeModule === 'cotizaciones' && (
+                <SitQuotationsModule
+                  initialPackageId={quotePackageId}
+                  onConvertSuccess={() => setActiveModule('reservas')}
+                />
+              )}
+              {activeModule === 'reservas' && <SitReservationsModule />}
+              {activeModule === 'pasajeros' && <SitPassengersModule />}
+              {activeModule === 'alojamiento' && <SitAccommodationModule />}
+              {activeModule === 'proveedores' && <SitProvidersModule />}
+              {activeModule === 'finanzas' && <SitFinanceModule />}
+              {activeModule === 'marketing' && (
+                <SitMarketingModule
+                  onGoToQuotation={(pkgId) => {
+                    setQuotePackageId(pkgId);
+                    setActiveModule('cotizaciones');
+                  }}
+                />
+              )}
+              {activeModule === 'encuestas' && <SitSurveysModule />}
+              {activeModule === 'reportes' && <SitReportsModule />}
+              {activeModule === 'configuracion' && <SitSettingsModule />}
+            </Suspense>
           </div>
 
           <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] pt-4 text-xs text-[#64748B]">
