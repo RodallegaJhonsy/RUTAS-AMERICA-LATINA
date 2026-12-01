@@ -76,7 +76,7 @@
       "xPercent": 46,
       "yPercent": 50,
       "yaw": 0.1,
-      "pitch": 0.0,
+      "pitch": 0,
       "images": [
         {
           "src": "/media/peru/valle-sagrado/hero.jpg",
@@ -100,7 +100,7 @@
       "source": "Perú Travel",
       "xPercent": 72,
       "yPercent": 62,
-      "yaw": -1.0,
+      "yaw": -1,
       "pitch": -0.05,
       "images": [
         {
@@ -110,6 +110,20 @@
           "credit": "McKay Savage from London, UK (CC BY 2.0)"
         }
       ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact-val-1",
+      "title": "Microclima agrícola privilegiado",
+      "text": "El Valle Sagrado de los Incas, recorrido por el río Urubamba, posee un clima más templado que Cusco, lo que permitió desarrollar terrazas agrícolas de alta productividad.",
+      "source": "Perú Travel — Valle Sagrado"
+    },
+    {
+      "id": "fact-val-2",
+      "title": "Salineras de origen ancestral",
+      "text": "En Maras, miles de pozas escalonadas aprovechan un manantial subterráneo de agua salada que los habitantes andinos han cosechado artesanalmente desde época prehispánica.",
+      "source": "Perú Travel — Maras y Valle Sagrado"
     }
   ],
   "narration": {

@@ -1,30 +1,36 @@
 import { useEffect, useRef, useState, type ReactElement } from 'react';
-import { Compass, Loader2, ZoomIn, ZoomOut } from 'lucide-react';
-import type { StationHotspot, VerifiedPanorama } from '@/content/schemas';
+import { Compass, Loader2, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
+import type { VerifiedPanorama } from '@/content/schemas';
 import '@photo-sphere-viewer/core/index.css';
-import '@photo-sphere-viewer/markers-plugin/index.css';
 
 export interface PanoramaViewerProps {
-  panorama: VerifiedPanorama;
-  hotspots: StationHotspot[];
-  showHotspots?: boolean;
-  onSelectHotspot: (hotspot: StationHotspot) => void;
+  panoramas: VerifiedPanorama[];
 }
 
 export default function PanoramaViewer({
-  panorama,
-  hotspots,
-  showHotspots = true,
-  onSelectHotspot,
+  panoramas,
 }: PanoramaViewerProps): ReactElement {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const panorama = panoramas[activeIndex] ?? panoramas[0]!;
+
   const containerRef = useRef<HTMLDivElement | null>(null);
   const viewerRef = useRef<{
     destroy: () => void;
     zoom: (level: number) => void;
     getZoomLevel: () => number;
+    animate: (options: {
+      yaw: number;
+      pitch: number;
+      zoom?: number;
+      speed: string | number;
+    }) => void;
   } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [panoramas]);
 
   useEffect(() => {
     let destroyed = false;
@@ -35,25 +41,9 @@ export default function PanoramaViewer({
       setError(null);
 
       try {
-        const [{ Viewer }, { MarkersPlugin }] = await Promise.all([
-          import('@photo-sphere-viewer/core'),
-          import('@photo-sphere-viewer/markers-plugin'),
-        ]);
+        const { Viewer } = await import('@photo-sphere-viewer/core');
 
         if (destroyed || !containerRef.current) return;
-
-        const markers = showHotspots
-          ? hotspots.map((h, idx) => ({
-              id: h.id,
-              position: {
-                yaw: typeof h.yaw === 'number' ? h.yaw : idx * 1.1 - 0.5,
-                pitch: typeof h.pitch === 'number' ? h.pitch : 0.04,
-              },
-              html: `<button type="button" class="psv-custom-pin" aria-label="Punto de interés ${idx + 1}: ${h.title}"><span></span></button>`,
-              tooltip: h.title,
-              size: { width: 30, height: 30 },
-            }))
-          : [];
 
         const viewer = new Viewer({
           container: containerRef.current,
@@ -61,7 +51,6 @@ export default function PanoramaViewer({
           defaultYaw: panorama.defaultYaw,
           defaultPitch: panorama.defaultPitch,
           navbar: false,
-          plugins: [[MarkersPlugin, { markers }]],
           loadingTxt: '',
         });
 
@@ -70,14 +59,6 @@ export default function PanoramaViewer({
         viewer.addEventListener('ready', () => {
           if (!destroyed) setLoading(false);
         });
-
-        const markersPlugin = viewer.getPlugin(MarkersPlugin);
-        if (markersPlugin && showHotspots) {
-          markersPlugin.addEventListener('select-marker', (e) => {
-            const match = hotspots.find((h) => h.id === e.marker.id);
-            if (match) onSelectHotspot(match);
-          });
-        }
       } catch (err) {
         if (!destroyed) {
           setError(
@@ -104,7 +85,7 @@ export default function PanoramaViewer({
         }
       }
     };
-  }, [panorama, hotspots, showHotspots, onSelectHotspot]);
+  }, [panorama]);
 
   const handleZoom = (delta: number) => {
     const v = viewerRef.current;
@@ -113,11 +94,23 @@ export default function PanoramaViewer({
     v.zoom(next);
   };
 
+  const handleResetView = () => {
+    const v = viewerRef.current;
+    if (!v) return;
+    v.animate({
+      yaw: panorama.defaultYaw,
+      pitch: panorama.defaultPitch,
+      zoom: 50,
+      speed: '4rpm',
+    });
+  };
+
   return (
     <div
+      data-testid="panorama-360-viewer"
       className="relative h-full w-full bg-[#050E17]"
       role="region"
-      aria-label={`Visor panorámico 360° — ${panorama.title}`}
+      aria-label={`Vista panorámica 360° libre — ${panorama.title}`}
     >
       <div ref={containerRef} className="h-full w-full" />
 
@@ -143,13 +136,39 @@ export default function PanoramaViewer({
         </div>
       )}
 
-      {/* Controles discretos de zoom 360° */}
+      {/* Selector de panorámicas si la estación cuenta con varias vistas 360° verificadas */}
+      {panoramas.length > 1 && !loading && !error && (
+        <div
+          role="group"
+          aria-label="Cambiar panorámica 360°"
+          className="absolute left-5 top-20 z-20 flex flex-wrap gap-1.5 sm:left-8"
+        >
+          {panoramas.map((p, idx) => (
+            <button
+              key={p.resourceId}
+              type="button"
+              onClick={() => setActiveIndex(idx)}
+              aria-pressed={idx === activeIndex}
+              className={`rounded-full border px-3 py-1 text-[11px] font-medium backdrop-blur-md transition-colors cursor-pointer ${
+                idx === activeIndex
+                  ? 'border-[#D9B77D] bg-[#D9B77D] text-[#081522]'
+                  : 'border-[#F5F0E6]/25 bg-[#050E17]/70 text-[#F5F0E6] hover:border-[#D9B77D]'
+              }`}
+            >
+              {p.title}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Controles minimalistas de exploración 360° libre */}
       {!loading && !error && (
         <div className="absolute right-5 top-1/2 z-20 -translate-y-1/2 flex flex-col gap-1.5">
           <button
             type="button"
             onClick={() => handleZoom(18)}
             aria-label="Acercar vista panorámica"
+            title="Acercar"
             className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#F5F0E6]/25 bg-[#050E17]/75 text-[#F5F0E6] backdrop-blur-md hover:border-[#D9B77D] hover:text-[#D9B77D] cursor-pointer"
           >
             <ZoomIn className="h-4 w-4" aria-hidden="true" />
@@ -158,15 +177,25 @@ export default function PanoramaViewer({
             type="button"
             onClick={() => handleZoom(-18)}
             aria-label="Alejar vista panorámica"
+            title="Alejar"
             className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#F5F0E6]/25 bg-[#050E17]/75 text-[#F5F0E6] backdrop-blur-md hover:border-[#D9B77D] hover:text-[#D9B77D] cursor-pointer"
           >
             <ZoomOut className="h-4 w-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={handleResetView}
+            aria-label="Restablecer vista 360°"
+            title="Restablecer vista"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#F5F0E6]/25 bg-[#050E17]/75 text-[#F5F0E6] backdrop-blur-md hover:border-[#D9B77D] hover:text-[#D9B77D] cursor-pointer"
+          >
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
       )}
 
       <div className="pointer-events-none absolute top-20 right-6 z-10 hidden sm:block rounded-full border border-[#F5F0E6]/20 bg-[#050E17]/70 px-3 py-1 text-[10px] tracking-wide text-[#C8C1B4] backdrop-blur-md">
-        360° equirectangular · {panorama.credit} ({panorama.license})
+        360° libre · Arrastra para rotar · {panorama.credit} ({panorama.license})
       </div>
     </div>
   );

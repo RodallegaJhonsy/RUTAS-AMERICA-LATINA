@@ -129,6 +129,20 @@
       ]
     }
   ],
+  "facts": [
+    {
+      "id": "fact-lim-1",
+      "title": "Ceviche: Patrimonio Cultural Inmaterial",
+      "text": "En 2023 la UNESCO inscribió las prácticas y significados asociados a la preparación y consumo del ceviche peruano en la Lista del Patrimonio Cultural Inmaterial.",
+      "source": "UNESCO / Perú Travel"
+    },
+    {
+      "id": "fact-lim-2",
+      "title": "Capital frente al océano Pacífico",
+      "text": "Lima es la única capital de América del Sur ubicada directamente sobre la costa del Pacífico, con malecones que se elevan sobre acantilados frente al mar.",
+      "source": "Perú Travel — Destino Lima"
+    }
+  ],
   "narration": {
     "status": "VERIFICADO",
     "transcript": "Bienvenido a Lima, la puerta de entrada al Perú ancestral. Entre los balcones de madera de su Plaza Mayor y la brisa del Pacífico en Miraflores, la ciudad anticipa la diversidad geográfica y gastronómica que acompañará toda la expedición.",

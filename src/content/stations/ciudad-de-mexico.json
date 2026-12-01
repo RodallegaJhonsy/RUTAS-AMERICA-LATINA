@@ -87,7 +87,7 @@
       "xPercent": 74,
       "yPercent": 58,
       "yaw": -1.1,
-      "pitch": 0.0,
+      "pitch": 0,
       "images": [
         {
           "src": "/media/mexico/ciudad-de-mexico/gallery-2.jpg",
@@ -96,6 +96,20 @@
           "credit": "Daniel Case (CC BY-SA 3.0)"
         }
       ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact-cdmx-1",
+      "title": "Ciudad sobre un antiguo lago",
+      "text": "El Centro Histórico de la Ciudad de México se asienta sobre la antigua isla mexica de Tenochtitlán, fundada en 1325 en medio del lago de Texcoco.",
+      "source": "UNESCO — Centro Histórico de México y Xochimilco"
+    },
+    {
+      "id": "fact-cdmx-2",
+      "title": "Más de dos siglos de memoria mural",
+      "text": "El Palacio de Bellas Artes alberga murales originales de Diego Rivera, José Clemente Orozco, David Alfaro Siqueiros y Rufino Tamayo.",
+      "source": "INBAL / Visit Mexico"
     }
   ],
   "narration": {

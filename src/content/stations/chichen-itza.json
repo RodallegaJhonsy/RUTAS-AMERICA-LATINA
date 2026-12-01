@@ -111,6 +111,20 @@
       ]
     }
   ],
+  "facts": [
+    {
+      "id": "fact-chi-1",
+      "title": "Calendario maya tallado en piedra",
+      "text": "El Templo de Kukulcán posee cuatro escalinatas de 91 peldaños cada una; sumadas a la plataforma superior totalizan 365 escalones, equivalentes a los días del año solar.",
+      "source": "UNESCO / INAH — Chichén Itzá"
+    },
+    {
+      "id": "fact-chi-2",
+      "title": "Fenómeno de luz en los equinoccios",
+      "text": "Durante los equinoccios de primavera y otoño, la luz solar proyecta triángulos de sombra sobre la alfarda norte que simulan el descenso de la serpiente emplumada.",
+      "source": "INAH — Zona Arqueológica de Chichén Itzá"
+    }
+  ],
   "narration": {
     "status": "VERIFICADO",
     "transcript": "En la península de Yucatán se alza Chichén Itzá. Su pirámide principal, El Castillo o Templo de Kukulkán, funciona como un calendario solar tridimensional: durante los equinoccios, la luz proyecta sobre su alfarda el descenso simbólico de la serpiente emplumada.",

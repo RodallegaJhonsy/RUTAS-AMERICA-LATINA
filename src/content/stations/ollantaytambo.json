@@ -111,6 +111,20 @@
       ]
     }
   ],
+  "facts": [
+    {
+      "id": "fact-oll-1",
+      "title": "Pueblo inca viviente",
+      "text": "Ollantaytambo conserva su trazado urbano original inca con calles empedradas, canales de agua en funcionamiento y viviendas que siguen habitadas hoy.",
+      "source": "Perú Travel — Ollantaytambo"
+    },
+    {
+      "id": "fact-oll-2",
+      "title": "Monolitos trasladados desde canteras lejanas",
+      "text": "Las colosales piedras de pórfido rosa del Templo del Sol fueron extraídas de canteras situadas al otro lado del río Urubamba y subidas por rampas de piedra.",
+      "source": "Ministerio de Cultura Perú / Perú Travel"
+    }
+  ],
   "narration": {
     "status": "VERIFICADO",
     "transcript": "Ollantaytambo conserva el trazado urbano inca original habitado de forma continua. Sus terrazas monumentales, bloques megalíticos tallados en pórfido rosa y canales de agua demuestran cómo los incas diseñaban sistemas precisos para organizar sus ciudades.",

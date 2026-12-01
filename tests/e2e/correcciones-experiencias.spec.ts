@@ -228,23 +228,25 @@ test.describe('Sprint de Correcciones — Planeta Tierra y 10 Estaciones', () =>
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.keyboard.press('Escape');
 
-    // 2. Cusco: Experiencia 360° interactiva + Hotspot Qorikancha con foto real y enlace a 3D
+    // 2. Cusco: Experiencia interactiva + Hotspot Qorikancha con foto real y enlace a 3D + Vista 360° libre
     await page.goto('/sala/peru/cusco');
     await expect(
       page.getByRole('heading', { name: 'Cusco', level: 1 }),
     ).toBeVisible({ timeout: 15_000 });
-    await expect(page.locator('.psv-container')).toBeVisible({ timeout: 15_000 });
-    await page.waitForTimeout(1200);
-    await page.screenshot({
-      path: resolve(EVIDENCE_DIR, '07-cusco-experiencia-360.png'),
-      animations: 'disabled',
-    });
 
     await page.getByRole('button', { name: /Punto de interés 2/i }).click();
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole('button', { name: /Ver en 3D/i })).toBeVisible();
     await page.screenshot({
       path: resolve(EVIDENCE_DIR, '08-cusco-hotspot-qorikancha.png'),
+      animations: 'disabled',
+    });
+
+    await page.getByRole('tab', { name: 'Vista 360°' }).click();
+    await expect(page.locator('.psv-container')).toBeVisible({ timeout: 15_000 });
+    await page.waitForTimeout(800);
+    await page.screenshot({
+      path: resolve(EVIDENCE_DIR, '07-cusco-experiencia-360.png'),
       animations: 'disabled',
     });
 
@@ -288,11 +290,12 @@ test.describe('Sprint de Correcciones — Planeta Tierra y 10 Estaciones', () =>
       '/sala/peru/machu-picchu',
     ];
     for (const url of allUrls) {
-      await page.goto(url);
-      await expect(page.getByRole('tab').first()).toBeVisible({
+      await page.goto(url, { waitUntil: 'load' });
+      const tabLocator = page.locator('main [role="tab"]');
+      await expect(tabLocator.first()).toBeVisible({
         timeout: 15_000,
       });
-      const tabs = await page.getByRole('tab').allInnerTexts();
+      const tabs = await tabLocator.allInnerTexts();
       expect(tabs[0]).toMatch(/Experiencia/i);
       expect(tabs[tabs.length - 1]).toMatch(/Galería/i);
     }

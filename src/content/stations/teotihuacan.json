@@ -86,7 +86,7 @@
       "source": "Visit Mexico / UNESCO — Ciudad Prehispánica de Teotihuacán",
       "xPercent": 52,
       "yPercent": 42,
-      "yaw": 0.0,
+      "yaw": 0,
       "pitch": 0.1,
       "images": [
         {
@@ -122,6 +122,20 @@
         }
       ],
       "linkedMode": "3d"
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact-teo-1",
+      "title": "Una metrópoli de escala monumental",
+      "text": "En su apogeo entre los siglos III y VI d. C., Teotihuacán fue una de las ciudades más pobladas del mundo antiguo y su eje principal supera los 2 km de longitud.",
+      "source": "UNESCO — Ciudad Prehispánica de Teotihuacán"
+    },
+    {
+      "id": "fact-teo-2",
+      "title": "Orientación astronómica",
+      "text": "La traza urbana de Teotihuacán está desviada aproximadamente 15,5 grados al este del norte astronómico, alineada con eventos solares y el entorno montañoso.",
+      "source": "INAH — Zona Arqueológica de Teotihuacán"
     }
   ],
   "narration": {

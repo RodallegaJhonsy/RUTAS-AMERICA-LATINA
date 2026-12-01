@@ -136,6 +136,14 @@ export const HotspotSchema = z.object({
 });
 export type StationHotspot = z.infer<typeof HotspotSchema>;
 
+export const CuriousFactSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  text: z.string().min(1),
+  source: z.string().min(1),
+});
+export type CuriousFact = z.infer<typeof CuriousFactSchema>;
+
 export const TriviaSchema = z.object({
   id: z.string().min(1),
   question: z.string().min(1),
@@ -202,8 +210,10 @@ export const StationSchema = z.object({
   hero: VerifiedPhotoSchema,
   gallery: z.array(VerifiedPhotoSchema).min(1),
   panorama: VerifiedPanoramaSchema.nullable().default(null),
+  panoramas: z.array(VerifiedPanoramaSchema).optional(),
   model3d: VerifiedModel3DSchema.nullable().default(null),
   hotspots: z.array(HotspotSchema).min(1),
+  facts: z.array(CuriousFactSchema).min(1),
   narration: z.object({
     status: z.enum(['PENDIENTE', 'BORRADOR', 'VERIFICADO']),
     transcript: z.string().min(1),

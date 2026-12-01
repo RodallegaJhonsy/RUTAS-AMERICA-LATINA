@@ -86,7 +86,7 @@
       "source": "Perú Travel — Destino Cusco",
       "xPercent": 48,
       "yPercent": 46,
-      "yaw": 0.0,
+      "yaw": 0,
       "pitch": 0.05,
       "images": [
         {
@@ -118,7 +118,7 @@
       "xPercent": 72,
       "yPercent": 58,
       "yaw": 1.2,
-      "pitch": 0.0,
+      "pitch": 0,
       "images": [
         {
           "src": "/media/hotspots/cusco-qorikancha.jpg",
@@ -128,6 +128,20 @@
         }
       ],
       "linkedMode": "3d"
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact-cus-1",
+      "title": "Muros incas antisísmicos sin argamasa",
+      "text": "Los bloques de piedra inca en Cusco fueron tallados con tal precisión poligonal que encajan sin mortero y han resistido terremotos severos durante siglos.",
+      "source": "UNESCO — Ciudad del Cusco"
+    },
+    {
+      "id": "fact-cus-2",
+      "title": "El ombligo del Tahuantinsuyo",
+      "text": "Cusco fue el centro administrativo, político y ceremonial del Imperio inca, desde donde partía la red vial andina conocida como Qhapaq Ñan.",
+      "source": "Ministerio de Cultura Perú / Perú Travel"
     }
   ],
   "narration": {

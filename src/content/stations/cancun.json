@@ -99,6 +99,20 @@
       ]
     }
   ],
+  "facts": [
+    {
+      "id": "fact-can-1",
+      "title": "Arena coralina que se mantiene fresca",
+      "text": "La arena blanca de Cancún está compuesta mayoritariamente por diminutos fragmentos de coral y conchas marinas, por lo que absorbe menos calor que la arena silícea común.",
+      "source": "Visit Mexico — Caribe Mexicano"
+    },
+    {
+      "id": "fact-can-2",
+      "title": "Puerta al Gran Arrecife Maya",
+      "text": "Frente a las costas de Quintana Roo se extiende el Sistema Arrecifal Mesoamericano, la segunda barrera arrecifal más extensa del planeta.",
+      "source": "CONANP / Visit Mexico"
+    }
+  ],
   "narration": {
     "status": "VERIFICADO",
     "transcript": "Tras sumergirte en siglos de historia y cultura, Cancún ofrece un cierre recreativo opcional frente a las aguas turquesa del mar Caribe. Sus playas de arena coralina y el contraste con la laguna Nichupté coronan el viaje con descanso y paisaje costero.",

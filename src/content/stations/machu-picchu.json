@@ -128,6 +128,20 @@
       ]
     }
   ],
+  "facts": [
+    {
+      "id": "fact-mac-1",
+      "title": "Ingeniería hidráulica oculta bajo el suelo",
+      "text": "Gran parte del trabajo constructivo de Machu Picchu se encuentra bajo tierra: profundos sistemas de drenaje con capas de grava y arena evitan deslizamientos por lluvias.",
+      "source": "UNESCO — Santuario Histórico de Machu Picchu"
+    },
+    {
+      "id": "fact-mac-2",
+      "title": "Patrimonio Mixto de la Humanidad",
+      "text": "Machu Picchu es reconocido por la UNESCO tanto por su valor cultural como por su biodiversidad natural en la transición entre los Andes y la selva amazónica.",
+      "source": "UNESCO / Perú Travel"
+    }
+  ],
   "narration": {
     "status": "VERIFICADO",
     "transcript": "Has llegado al punto culminante de la expedición: Machu Picchu. Entre el bosque nuboso y la silueta del Huayna Picchu se eleva la ciudadela construida en el siglo XV, armonizando templos, terrazas y observatorios solares con el relieve sagrado de los Andes.",

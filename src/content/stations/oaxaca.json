@@ -75,7 +75,7 @@
       "source": "Visit Mexico — Oaxaca",
       "xPercent": 50,
       "yPercent": 40,
-      "yaw": 0.0,
+      "yaw": 0,
       "pitch": 0.08,
       "images": [
         {
@@ -116,6 +116,20 @@
           "credit": "Roberto Galland (CC BY-SA 4.0)"
         }
       ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact-oax-1",
+      "title": "Tierra de los siete moles",
+      "text": "La cocina oaxaqueña es célebre por sus siete variedades tradicionales de mole, entre ellas el mole negro, elaborado con chiles secos, especias y cacao.",
+      "source": "Visit Mexico — Gastronomía de Oaxaca"
+    },
+    {
+      "id": "fact-oax-2",
+      "title": "Patrimonio arquitectónico en cantera verde",
+      "text": "Gran parte del Centro Histórico de Oaxaca fue edificado con piedra de cantera verde local, cuyo tono cambia sutilmente con la luz del día y la lluvia.",
+      "source": "UNESCO — Centro Histórico de Oaxaca y Monte Albán"
     }
   ],
   "narration": {
