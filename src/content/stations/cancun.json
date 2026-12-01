@@ -175,16 +175,24 @@
     }
   ],
   "panorama": {
-    "resourceId": "pano-cancun-playa-delfines",
-    "kind": "embed-360cities",
-    "src": "/media/mexico/cancun/hero.jpg",
-    "embedUrl": "https://www.360cities.net/embed_iframe/cancun-playa-delfines-mexico",
-    "title": "Playa Delfines",
-    "credit": "360Cities",
-    "license": "360Cities Embed oficial",
+    "resourceId": "pano-cancun-delfines-local",
+    "kind": "local-equirectangular",
+    "projection": "partial",
+    "src": "/media/panoramas/cancun-playa-delfines-pano.jpg",
+    "title": "Playa Delfines (Panorama parcial)",
+    "credit": "Capmo",
+    "license": "CC BY-SA 4.0",
     "verifiedAs360": true,
     "defaultYaw": 0,
-    "defaultPitch": 0
+    "defaultPitch": 0,
+    "panoData": {
+      "fullWidth": 8192,
+      "fullHeight": 4096,
+      "croppedWidth": 4096,
+      "croppedHeight": 1319,
+      "croppedX": 2048,
+      "croppedY": 1389
+    }
   },
   "model3d": null,
   "hotspots": [
@@ -310,40 +318,24 @@
   "arrivalTransition": "coastal",
   "panoramas": [
     {
-      "resourceId": "pano-cancun-playa-delfines",
-      "kind": "embed-360cities",
-      "src": "/media/mexico/cancun/hero.jpg",
-      "embedUrl": "https://www.360cities.net/embed_iframe/cancun-playa-delfines-mexico",
-      "title": "Playa Delfines",
-      "credit": "360Cities",
-      "license": "360Cities Embed oficial",
+      "resourceId": "pano-cancun-delfines-local",
+      "kind": "local-equirectangular",
+      "projection": "partial",
+      "src": "/media/panoramas/cancun-playa-delfines-pano.jpg",
+      "title": "Playa Delfines (Panorama parcial)",
+      "credit": "Capmo",
+      "license": "CC BY-SA 4.0",
       "verifiedAs360": true,
       "defaultYaw": 0,
-      "defaultPitch": 0
-    },
-    {
-      "resourceId": "pano-cancun-el-rey",
-      "kind": "embed-360cities",
-      "src": "/media/mexico/cancun/gallery-1.jpg",
-      "embedUrl": "https://www.360cities.net/embed_iframe/el-rey-ruinas-mayas-en-cancun",
-      "title": "Ruinas Mayas El Rey",
-      "credit": "360Cities",
-      "license": "360Cities Embed oficial",
-      "verifiedAs360": true,
-      "defaultYaw": 0,
-      "defaultPitch": 0
-    },
-    {
-      "resourceId": "pano-cancun-muelle",
-      "kind": "embed-360cities",
-      "src": "/media/mexico/cancun/gallery-2.jpg",
-      "embedUrl": "https://www.360cities.net/embed_iframe/caribbean-carnaval-pier-cancun",
-      "title": "Muelle del Caribe",
-      "credit": "360Cities",
-      "license": "360Cities Embed oficial",
-      "verifiedAs360": true,
-      "defaultYaw": 0,
-      "defaultPitch": 0
+      "defaultPitch": 0,
+      "panoData": {
+        "fullWidth": 8192,
+        "fullHeight": 4096,
+        "croppedWidth": 4096,
+        "croppedHeight": 1319,
+        "croppedX": 2048,
+        "croppedY": 1389
+      }
     }
   ],
   "scenes": [
@@ -369,7 +361,7 @@
       "license": "CC BY-SA 3.0",
       "description": "Arena blanca coralina y aguas turquesas abiertas frente al mar Caribe.",
       "source": "Visit Mexico — Cancún",
-      "linkedPanoramaId": "pano-cancun-playa-delfines",
+      "linkedPanoramaId": "pano-cancun-delfines-local",
       "ambientProfile": "waves"
     },
     {
@@ -381,8 +373,7 @@
       "credit": "Dennis G. Jarvis",
       "license": "CC BY-SA 2.0",
       "description": "Antiguo asentamiento comercial maya integrado junto a la laguna Nichupté.",
-      "source": "INAH — El Rey",
-      "linkedPanoramaId": "pano-cancun-el-rey"
+      "source": "INAH — El Rey"
     },
     {
       "id": "can-submarina",

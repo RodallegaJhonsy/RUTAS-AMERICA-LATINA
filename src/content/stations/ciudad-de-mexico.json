@@ -219,14 +219,24 @@
     }
   ],
   "panorama": {
-    "resourceId": "pano-ciudad-de-mexico-360",
-    "src": "/media/panoramas/ciudad-de-mexico-360.jpg",
-    "title": "Panorama esférico de la Plaza de la Constitución de la Ciudad de México",
-    "credit": "ProtoplasmaKid",
-    "license": "CC BY-SA 4.0",
+    "resourceId": "pano-cdmx-bellas-artes-local",
+    "kind": "local-equirectangular",
+    "projection": "horizontal-360",
+    "src": "/media/panoramas/cdmx-bellas-artes-pano.jpg",
+    "title": "Palacio de Bellas Artes (Panorama 360° horizontal)",
+    "credit": "Uwebart",
+    "license": "CC BY-SA 3.0",
     "verifiedAs360": true,
     "defaultYaw": 0,
-    "defaultPitch": 0
+    "defaultPitch": 0,
+    "panoData": {
+      "fullWidth": 4096,
+      "fullHeight": 2048,
+      "croppedWidth": 4096,
+      "croppedHeight": 468,
+      "croppedX": 0,
+      "croppedY": 790
+    }
   },
   "model3d": null,
   "hotspots": [
@@ -350,28 +360,24 @@
   "arrivalTransition": "urban",
   "panoramas": [
     {
-      "resourceId": "pano-cdmx-bellas-artes-aerea",
-      "kind": "embed-360cities",
-      "src": "/media/mexico/ciudad-de-mexico/hero.jpg",
-      "embedUrl": "https://www.360cities.net/embed_iframe/aerial-view-from-the-palacio-de-bellas-artes-mexico-city",
-      "title": "Palacio de Bellas Artes (vista aérea)",
-      "credit": "360Cities",
-      "license": "360Cities Embed oficial",
+      "resourceId": "pano-cdmx-bellas-artes-local",
+      "kind": "local-equirectangular",
+      "projection": "horizontal-360",
+      "src": "/media/panoramas/cdmx-bellas-artes-pano.jpg",
+      "title": "Palacio de Bellas Artes (Panorama 360° horizontal)",
+      "credit": "Uwebart",
+      "license": "CC BY-SA 3.0",
       "verifiedAs360": true,
       "defaultYaw": 0,
-      "defaultPitch": 0
-    },
-    {
-      "resourceId": "pano-cdmx-bellas-artes-interior",
-      "kind": "embed-360cities",
-      "src": "/media/mexico/ciudad-de-mexico/gallery-1.jpg",
-      "embedUrl": "https://www.360cities.net/embed_iframe/palace-of-fine-arts-museum-in-mexico-city",
-      "title": "Interior del Palacio de Bellas Artes",
-      "credit": "360Cities",
-      "license": "360Cities Embed oficial",
-      "verifiedAs360": true,
-      "defaultYaw": 0,
-      "defaultPitch": 0
+      "defaultPitch": 0,
+      "panoData": {
+        "fullWidth": 4096,
+        "fullHeight": 2048,
+        "croppedWidth": 4096,
+        "croppedHeight": 468,
+        "croppedX": 0,
+        "croppedY": 790
+      }
     },
     {
       "resourceId": "pano-cdmx-360",
@@ -394,7 +400,8 @@
           "label": "Hacia Calle Madero"
         }
       ],
-      "kind": "local-equirectangular"
+      "kind": "local-equirectangular",
+      "projection": "spherical-360"
     },
     {
       "resourceId": "pano-cdmx-madero-360",
@@ -423,7 +430,8 @@
           "label": "Regresar al Zócalo"
         }
       ],
-      "kind": "local-equirectangular"
+      "kind": "local-equirectangular",
+      "projection": "spherical-360"
     },
     {
       "resourceId": "pano-cdmx-alameda-360",
@@ -446,7 +454,8 @@
           "label": "Regresar a Calle Madero"
         }
       ],
-      "kind": "local-equirectangular"
+      "kind": "local-equirectangular",
+      "projection": "spherical-360"
     }
   ],
   "scenes": [
@@ -472,7 +481,7 @@
       "license": "CC BY-SA 2.5",
       "description": "Máximo recinto cultural de México, célebre por su cúpula art nouveau, fachada de mármol de Carrara y murales históricos.",
       "source": "INBAL / Visit Mexico",
-      "linkedPanoramaId": "pano-cdmx-bellas-artes-aerea"
+      "linkedPanoramaId": "pano-cdmx-bellas-artes-local"
     },
     {
       "id": "cdmx-zocalo",

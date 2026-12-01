@@ -193,7 +193,9 @@
     "license": "CC BY-SA 4.0",
     "verifiedAs360": true,
     "defaultYaw": 0,
-    "defaultPitch": 0
+    "defaultPitch": 0,
+    "kind": "local-equirectangular",
+    "projection": "spherical-360"
   },
   "model3d": null,
   "hotspots": [
@@ -345,7 +347,8 @@
       "verifiedAs360": true,
       "defaultYaw": 0,
       "defaultPitch": 0,
-      "kind": "local-equirectangular"
+      "kind": "local-equirectangular",
+      "projection": "spherical-360"
     }
   ],
   "scenes": [

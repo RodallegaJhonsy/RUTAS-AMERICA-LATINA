@@ -16,8 +16,11 @@ import {
   PlaneTakeoff,
   Play,
   SkipForward,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 import { audioService } from '@/experience/audioService';
+import { useExperienceStore } from '@/stores/experienceStore';
 
 export interface FlightSimulationOverlayProps {
   destinationId: 'mexico' | 'peru';
@@ -26,17 +29,26 @@ export interface FlightSimulationOverlayProps {
 }
 
 interface FlightStage {
-  id: 'boarding' | 'takeoff' | 'cruise' | 'descent' | 'arrival';
-  step: number;
+  id: 'boarding' | 'takeoff' | 'cruise' | 'landing';
   label: string;
   headline: string;
   caption: string;
-  durationMs: number;
-  imageSrc: string;
-  isWindowView: boolean;
-  interactivePan: boolean;
+  mediaKind: 'cabin-panorama' | 'video';
+  src: string;
+  posterSrc: string;
+  credit: string;
+  maxSeconds: number;
+  /** True si el clip exterior no tiene marco propio y se integra dentro de la ventanilla de cabina */
+  frameInWindow: boolean;
 }
 
+/**
+ * Simulación turística de vuelo comercial basada en:
+ * 1. Interior panorámico interactivo de cabina Boeing 787 (mouse/táctil, sin WASD).
+ * 2. Videos reales en movimiento continuo (Despegue, Vuelo sobre nubes, Descenso y aterrizaje)
+ *    sincronizados mediante eventos reales de reproducción (`onTimeUpdate` / `onEnded`)
+ *    y carga bajo demanda (nunca descargados en la vista del planeta Tierra).
+ */
 export function FlightSimulationOverlay({
   destinationId,
   reducedMotion,
@@ -44,103 +56,142 @@ export function FlightSimulationOverlay({
 }: FlightSimulationOverlayProps): ReactElement {
   const isPeru = destinationId === 'peru';
   const destinationTitle = isPeru ? 'Perú Ancestral' : 'México Mágico';
-  const destinationTagline = isPeru
-    ? 'Rumbo a Lima, Cusco y la cordillera de los Andes'
-    : 'Rumbo a Ciudad de México, Teotihuacán y el mundo maya';
-  const arrivalPhoto = isPeru
-    ? '/media/peru/machu-picchu/hero.jpg'
-    : '/media/mexico/ciudad-de-mexico/hero.jpg';
+  const muted = useExperienceStore((s) => s.muted);
+  const toggleMuted = useExperienceStore((s) => s.toggleMuted);
 
   const stages: FlightStage[] = [
     {
       id: 'boarding',
-      step: 1,
-      label: 'Escena 1 · Embarque',
+      label: 'Escena 1 · Embarque en cabina',
       headline: `Bienvenidos a bordo — Vuelo hacia ${destinationTitle}`,
       caption:
-        'Arrastra horizontalmente para observar la cabina comercial Boeing 787 antes del despegue.',
-      durationMs: 3600,
-      imageSrc: '/media/viaje/cabina-b787.jpg',
-      isWindowView: false,
-      interactivePan: true,
+        'Arrastra horizontalmente para observar el interior del Boeing 787 antes de iniciar el despegue.',
+      mediaKind: 'cabin-panorama',
+      src: '/media/viaje/cabina-b787.jpg',
+      posterSrc: '/media/viaje/cabina-b787.jpg',
+      credit: 'Wikimedia Commons (CC BY 2.0)',
+      maxSeconds: 4.5,
+      frameInWindow: false,
     },
     {
       id: 'takeoff',
-      step: 2,
-      label: 'Escena 2 · Despegue',
+      label: 'Escena 2 · Despegue y ascenso',
       headline: 'Aceleración en pista y ascenso inicial',
       caption:
-        'Vista desde la ventanilla mientras la aeronave gana altitud rumbo a América Latina.',
-      durationMs: 2800,
-      imageSrc: '/media/viaje/despegue-pista.jpg',
-      isWindowView: true,
-      interactivePan: false,
+        'Secuencia de video real de despegue. La aeronave gana altitud rumbo a América Latina.',
+      mediaKind: 'video',
+      src: '/media/viaje/videos/despegue.webm',
+      posterSrc: '/media/viaje/despegue-pista.jpg',
+      credit: 'Wikimedia Commons (CC BY-SA 4.0)',
+      maxSeconds: 7,
+      frameInWindow: true,
     },
     {
       id: 'cruise',
-      step: 3,
-      label: 'Escena 3 · Vuelo de crucero',
-      headline: 'Sobre el mar de nubes',
-      caption: destinationTagline,
-      durationMs: 3200,
-      imageSrc: '/media/viaje/vuelo-nubes-ala.jpg',
-      isWindowView: true,
-      interactivePan: false,
+      label: 'Escena 3 · Vuelo sobre las nubes',
+      headline: 'Altitud de crucero',
+      caption: isPeru
+        ? 'Travesía aérea hacia Lima, Cusco y la cordillera de los Andes.'
+        : 'Travesía aérea hacia Ciudad de México, Teotihuacán y el Caribe mexicano.',
+      mediaKind: 'video',
+      src: '/media/viaje/videos/vuelo-nubes.webm',
+      posterSrc: '/media/viaje/vuelo-nubes-ala.jpg',
+      credit: 'Wikimedia Commons (CC BY 3.0)',
+      maxSeconds: 7,
+      frameInWindow: true,
     },
     {
-      id: 'descent',
-      step: 4,
-      label: 'Escena 4 · Descenso',
-      headline: `Aproximación visual hacia ${destinationTitle}`,
+      id: 'landing',
+      label: 'Escena 4 · Descenso y aterrizaje',
+      headline: `Aproximación y llegada a ${destinationTitle}`,
       caption:
-        'Tripulación preparando cabina para el aterrizaje. Próxima parada: tu expedición virtual.',
-      durationMs: 2600,
-      imageSrc: arrivalPhoto,
-      isWindowView: true,
-      interactivePan: false,
+        'Tripulación preparando cabina para el aterrizaje. Simulación turística académica.',
+      mediaKind: 'video',
+      src: '/media/viaje/videos/aterrizaje.webm',
+      posterSrc: isPeru
+        ? '/media/peru/machu-picchu/hero.jpg'
+        : '/media/mexico/ciudad-de-mexico/hero.jpg',
+      credit: 'Wikimedia Commons (CC BY-SA 4.0)',
+      maxSeconds: 7,
+      frameInWindow: true,
     },
   ];
 
   const [stageIdx, setStageIdx] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
   const [cabinPanX, setCabinPanX] = useState(0);
+
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const dragRef = useRef({ active: false, startX: 0, originX: 0 });
-  const timerRef = useRef<number | null>(null);
+  const boardingTimerRef = useRef<number | null>(null);
 
   const stage = stages[stageIdx] ?? stages[0]!;
+  const nextStage = stages[stageIdx + 1];
 
-  useEffect(() => {
-    audioService.playTransitionCue('flight');
-  }, [stageIdx]);
-
-  useEffect(() => {
-    if (paused) return;
-    const ms = reducedMotion ? 1100 : stage.durationMs;
-    timerRef.current = window.setTimeout(() => {
-      if (stageIdx < stages.length - 1) {
-        setStageIdx((i) => i + 1);
-      } else {
-        onComplete();
-      }
-    }, ms);
-
-    return () => {
-      if (timerRef.current !== null) {
-        window.clearTimeout(timerRef.current);
-      }
-    };
-  }, [stageIdx, paused, reducedMotion, stage.durationMs, stages.length, onComplete]);
-
-  const handleNext = useCallback(() => {
+  const advanceStage = useCallback(() => {
     if (stageIdx < stages.length - 1) {
+      setVideoFailed(false);
       setStageIdx((i) => i + 1);
     } else {
       onComplete();
     }
   }, [stageIdx, stages.length, onComplete]);
 
+  // Sincronizar audio de transición al cambiar de etapa
+  useEffect(() => {
+    audioService.playTransitionCue('flight');
+  }, [stageIdx]);
+
+  // Temporizador únicamente para la escena panorámica de embarque (las escenas de video avanzan por eventos de reproducción)
+  useEffect(() => {
+    if (stage.mediaKind !== 'cabin-panorama' || paused) return;
+    const ms = reducedMotion ? 1800 : stage.maxSeconds * 1000;
+    boardingTimerRef.current = window.setTimeout(advanceStage, ms);
+    return () => {
+      if (boardingTimerRef.current !== null) {
+        window.clearTimeout(boardingTimerRef.current);
+        boardingTimerRef.current = null;
+      }
+    };
+  }, [stage, paused, reducedMotion, advanceStage]);
+
+  // Control real de reproducción/pausa del elemento <video>
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el || stage.mediaKind !== 'video') return;
+    if (paused) {
+      el.pause();
+    } else {
+      const playPromise = el.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          // Si el navegador bloquea reproducción automática con audio, garantizar inicio silenciado
+          el.muted = true;
+          void el.play().catch(() => setVideoFailed(true));
+        });
+      }
+    }
+  }, [paused, stageIdx, stage.mediaKind]);
+
+  // Fallback seguro si un video no puede reproducirse en el dispositivo
+  useEffect(() => {
+    if (!videoFailed || paused) return;
+    const t = window.setTimeout(advanceStage, 2600);
+    return () => window.clearTimeout(t);
+  }, [videoFailed, paused, advanceStage]);
+
+  const handleVideoTimeUpdate = () => {
+    const el = videoRef.current;
+    if (!el || paused) return;
+    const limit = reducedMotion ? 2.5 : stage.maxSeconds;
+    if (el.currentTime >= limit) {
+      advanceStage();
+    }
+  };
+
   const handlePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (!stage.interactivePan) return;
+    if (stage.mediaKind !== 'cabin-panorama') return;
     if ((e.target as HTMLElement).closest('button')) return;
     dragRef.current = { active: true, startX: e.clientX, originX: cabinPanX };
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -169,43 +220,25 @@ export function FlightSimulationOverlay({
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
     >
-      {/* Fondo audiovisual según etapa del vuelo */}
+      {/* Precarga controlada únicamente del siguiente clip de video */}
+      {nextStage?.mediaKind === 'video' && (
+        <video
+          key={`preload-${nextStage.id}`}
+          src={nextStage.src}
+          preload="metadata"
+          muted
+          playsInline
+          aria-hidden="true"
+          className="hidden"
+        />
+      )}
+
+      {/* Escenario visual: cabina panorámica real o ventanilla con video real en movimiento */}
       <div className="absolute inset-0 overflow-hidden">
-        {stage.isWindowView ? (
-          /* Vista interior de cabina con ventanilla panorámica real de avión comercial */
-          <div className="relative flex h-full w-full items-center justify-center bg-[radial-gradient(ellipse_at_center,#101d2d_0%,#050b13_78%)]">
-            <div className="relative h-[68vh] w-[84vw] max-w-2xl overflow-hidden rounded-[44%_44%_40%_40%/34%_34%_30%_30%] border-[14px] border-[#1f2c3d] bg-[#081522] shadow-[inset_0_0_55px_rgba(0,0,0,0.75),0_20px_70px_rgba(0,0,0,0.85)]">
-              <img
-                key={stage.id}
-                src={stage.imageSrc}
-                alt={stage.headline}
-                className={`h-full w-full object-cover transition-transform duration-[2600ms] ease-out ${
-                  reducedMotion
-                    ? ''
-                    : stage.id === 'takeoff'
-                      ? 'scale-115 -rotate-2'
-                      : stage.id === 'cruise'
-                        ? 'scale-110'
-                        : 'scale-105'
-                }`}
-              />
-              {!reducedMotion && stage.id === 'cruise' && (
-                <div
-                  aria-hidden="true"
-                  className="flight-clouds pointer-events-none absolute inset-0"
-                />
-              )}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#02060D]/50 via-transparent to-[#02060D]/25"
-              />
-            </div>
-          </div>
-        ) : (
-          /* Escena 1: Interior panorámico interactivo de la cabina Boeing 787 */
+        {stage.mediaKind === 'cabin-panorama' ? (
           <div className="relative h-full w-full cursor-grab active:cursor-grabbing">
             <img
-              src={stage.imageSrc}
+              src={stage.src}
               alt="Interior panorámico de cabina comercial Boeing 787"
               draggable={false}
               className="h-full w-full object-cover transition-transform duration-150 ease-out"
@@ -218,15 +251,55 @@ export function FlightSimulationOverlay({
               className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#02060D]/70 via-transparent to-[#02060D]/90"
             />
           </div>
+        ) : (
+          /* Composición de pasajero junto a la ventanilla con video real reproduciéndose detrás */
+          <div className="relative flex h-full w-full items-center justify-center bg-[radial-gradient(ellipse_at_center,#142234_0%,#060c14_78%)]">
+            {/* Paredes interiores sutiles de cabina */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(5,10,18,0.88)_0%,rgba(22,34,50,0.25)_24%,rgba(22,34,50,0.25)_76%,rgba(5,10,18,0.88)_100%)]"
+            />
+
+            {/* Marco de ventanilla comercial con video real en su interior */}
+            <div className="relative h-[70vh] w-[86vw] max-w-3xl overflow-hidden rounded-[38%_38%_34%_34%/28%_28%_24%_24%] border-[14px] border-[#1f2c3d] bg-[#040a12] shadow-[inset_0_0_55px_rgba(0,0,0,0.72),0_24px_80px_rgba(0,0,0,0.9)]">
+              {videoFailed ? (
+                <img
+                  src={stage.posterSrc}
+                  alt={stage.headline}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <video
+                  ref={videoRef}
+                  key={stage.src}
+                  data-testid="flight-stage-video"
+                  src={stage.src}
+                  poster={stage.posterSrc}
+                  autoPlay
+                  playsInline
+                  muted={muted}
+                  preload="auto"
+                  onTimeUpdate={handleVideoTimeUpdate}
+                  onEnded={advanceStage}
+                  onError={() => setVideoFailed(true)}
+                  className="h-full w-full object-cover"
+                />
+              )}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#02060D]/40 via-transparent to-[#02060D]/20"
+              />
+            </div>
+          </div>
         )}
       </div>
 
       {/* Barra superior del vuelo */}
       <div className="relative z-20 flex items-center justify-between gap-3 px-5 py-4 sm:px-8 sm:py-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#D9B77D]/50 bg-[#050E17]/82 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D9B77D] backdrop-blur-md">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#D9B77D]/50 bg-[#050E17]/84 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D9B77D] backdrop-blur-md">
           {stage.id === 'takeoff' ? (
             <PlaneTakeoff className="h-3.5 w-3.5" aria-hidden="true" />
-          ) : stage.id === 'descent' ? (
+          ) : stage.id === 'landing' ? (
             <PlaneLanding className="h-3.5 w-3.5" aria-hidden="true" />
           ) : (
             <Plane className="h-3.5 w-3.5" aria-hidden="true" />
@@ -235,12 +308,24 @@ export function FlightSimulationOverlay({
         </div>
 
         <div className="flex items-center gap-2">
-          {stage.interactivePan && (
+          {stage.mediaKind === 'cabin-panorama' && (
             <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#F5F0E6]/25 bg-[#050E17]/78 px-3 py-1 text-[10px] text-[#C8C1B4] backdrop-blur-md">
               <MoveHorizontal className="h-3 w-3 text-[#D9B77D]" aria-hidden="true" />
               <span>Arrastra para mirar la cabina</span>
             </span>
           )}
+          <button
+            type="button"
+            onClick={toggleMuted}
+            aria-label={muted ? 'Activar sonido del vuelo' : 'Silenciar sonido del vuelo'}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#F5F0E6]/25 bg-[#050E17]/80 text-[#F5F0E6] backdrop-blur-md hover:border-[#D9B77D] cursor-pointer"
+          >
+            {muted ? (
+              <VolumeX className="h-3.5 w-3.5 text-[#C8C1B4]" aria-hidden="true" />
+            ) : (
+              <Volume2 className="h-3.5 w-3.5 text-[#D9B77D]" aria-hidden="true" />
+            )}
+          </button>
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
@@ -266,18 +351,19 @@ export function FlightSimulationOverlay({
 
       {/* Información y navegación inferior de etapas */}
       <div className="relative z-20 flex flex-col gap-4 px-5 pb-6 sm:px-8 sm:pb-8 lg:flex-row lg:items-end lg:justify-between">
-        <div className="max-w-xl space-y-2 rounded-[8px] border border-[#D9B77D]/30 bg-[#050E17]/82 p-4 backdrop-blur-md">
+        <div className="max-w-xl space-y-1.5 rounded-[8px] border border-[#D9B77D]/30 bg-[#050E17]/84 p-4 backdrop-blur-md">
           <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-[#D9B77D]">
             <Compass className="h-3.5 w-3.5" aria-hidden="true" />
             <span>
               Vuelo panorámico · {isPeru ? 'Rumbo Andino (PE)' : 'Rumbo Norte (MX)'} ·
-              Simulación académica
+              Simulación turística
             </span>
           </div>
           <h2 className="font-display text-xl text-[#F5F0E6] sm:text-2xl">
             {stage.headline}
           </h2>
           <p className="text-xs leading-relaxed text-[#C8C1B4]">{stage.caption}</p>
+          <p className="text-[9px] text-[#C8C1B4]/70">Recurso: {stage.credit}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -290,7 +376,10 @@ export function FlightSimulationOverlay({
               <button
                 key={s.id}
                 type="button"
-                onClick={() => setStageIdx(idx)}
+                onClick={() => {
+                  setVideoFailed(false);
+                  setStageIdx(idx);
+                }}
                 aria-label={s.label}
                 aria-pressed={idx === stageIdx}
                 className={`h-2 rounded-full transition-all cursor-pointer ${
@@ -306,7 +395,7 @@ export function FlightSimulationOverlay({
 
           <button
             type="button"
-            onClick={handleNext}
+            onClick={advanceStage}
             className="inline-flex items-center gap-1.5 rounded-full bg-[#D9B77D] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#081522] hover:bg-[#E7CCA0] cursor-pointer"
           >
             <span>

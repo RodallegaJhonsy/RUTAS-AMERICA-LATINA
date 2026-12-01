@@ -208,16 +208,24 @@
     }
   ],
   "panorama": {
-    "resourceId": "pano-lima-plaza-mayor",
-    "kind": "embed-360cities",
-    "src": "/media/peru/lima/hero.jpg",
-    "embedUrl": "https://www.360cities.net/embed_iframe/lima-plaza-de-armas-plaza-mayor-peru",
-    "title": "Plaza Mayor de Lima",
-    "credit": "360Cities",
-    "license": "360Cities Embed oficial",
+    "resourceId": "pano-lima-plaza-local",
+    "kind": "local-equirectangular",
+    "projection": "horizontal-360",
+    "src": "/media/panoramas/lima-plaza-mayor-pano.jpg",
+    "title": "Plaza Mayor de Lima (Panorama 360° horizontal)",
+    "credit": "Uwebart",
+    "license": "CC BY-SA 3.0",
     "verifiedAs360": true,
     "defaultYaw": 0,
-    "defaultPitch": 0
+    "defaultPitch": 0,
+    "panoData": {
+      "fullWidth": 4096,
+      "fullHeight": 2048,
+      "croppedWidth": 4096,
+      "croppedHeight": 400,
+      "croppedX": 0,
+      "croppedY": 824
+    }
   },
   "model3d": null,
   "hotspots": [
@@ -372,28 +380,24 @@
   "arrivalTransition": "coastal",
   "panoramas": [
     {
-      "resourceId": "pano-lima-plaza-mayor",
-      "kind": "embed-360cities",
-      "src": "/media/peru/lima/hero.jpg",
-      "embedUrl": "https://www.360cities.net/embed_iframe/lima-plaza-de-armas-plaza-mayor-peru",
-      "title": "Plaza Mayor de Lima",
-      "credit": "360Cities",
-      "license": "360Cities Embed oficial",
+      "resourceId": "pano-lima-plaza-local",
+      "kind": "local-equirectangular",
+      "projection": "horizontal-360",
+      "src": "/media/panoramas/lima-plaza-mayor-pano.jpg",
+      "title": "Plaza Mayor de Lima (Panorama 360° horizontal)",
+      "credit": "Uwebart",
+      "license": "CC BY-SA 3.0",
       "verifiedAs360": true,
       "defaultYaw": 0,
-      "defaultPitch": 0
-    },
-    {
-      "resourceId": "pano-lima-miraflores",
-      "kind": "embed-360cities",
-      "src": "/media/peru/lima/gallery-1.jpg",
-      "embedUrl": "https://www.360cities.net/embed_iframe/parque-antonio-raimondi-miraflores",
-      "title": "Miraflores y Costa Verde",
-      "credit": "360Cities",
-      "license": "360Cities Embed oficial",
-      "verifiedAs360": true,
-      "defaultYaw": 0,
-      "defaultPitch": 0
+      "defaultPitch": 0,
+      "panoData": {
+        "fullWidth": 4096,
+        "fullHeight": 2048,
+        "croppedWidth": 4096,
+        "croppedHeight": 400,
+        "croppedX": 0,
+        "croppedY": 824
+      }
     }
   ],
   "scenes": [
@@ -419,7 +423,7 @@
       "license": "CC BY 2.0",
       "description": "Balcones virreinales, Catedral de Lima y Palacio de Gobierno en el trazado fundacional de 1535.",
       "source": "UNESCO — Lima",
-      "linkedPanoramaId": "pano-lima-plaza-mayor",
+      "linkedPanoramaId": "pano-lima-plaza-local",
       "ambientProfile": "urban"
     },
     {
@@ -432,7 +436,6 @@
       "license": "CC BY 2.0",
       "description": "Malecones panorámicos, parques frente al mar y atardeceres sobre el océano Pacífico.",
       "source": "Perú Travel — Lima",
-      "linkedPanoramaId": "pano-lima-miraflores",
       "ambientProfile": "waves"
     },
     {

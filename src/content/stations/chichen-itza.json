@@ -164,16 +164,24 @@
     }
   ],
   "panorama": {
-    "resourceId": "pano-chichen-kukulcan",
-    "kind": "embed-360cities",
-    "src": "/media/mexico/chichen-itza/hero.jpg",
-    "embedUrl": "https://www.360cities.net/embed_iframe/temple-of-kukulkan-el-castillo-in-chichen-itza-mexico",
-    "title": "Templo de Kukulcán (El Castillo)",
-    "credit": "360Cities",
-    "license": "360Cities Embed oficial",
+    "resourceId": "pano-chichen-kukulcan-local",
+    "kind": "local-equirectangular",
+    "projection": "partial",
+    "src": "/media/panoramas/chichen-kukulcan-pano.jpg",
+    "title": "Templo de Kukulcán (Panorama parcial)",
+    "credit": "Adam Jones  Ph.D.",
+    "license": "CC BY-SA 3.0",
     "verifiedAs360": true,
     "defaultYaw": 0,
-    "defaultPitch": 0
+    "defaultPitch": 0,
+    "panoData": {
+      "fullWidth": 8192,
+      "fullHeight": 4096,
+      "croppedWidth": 4096,
+      "croppedHeight": 901,
+      "croppedX": 2048,
+      "croppedY": 1598
+    }
   },
   "model3d": {
     "resourceId": "skf-chichen-el-castillo",
@@ -318,28 +326,44 @@
   "arrivalTransition": "flight",
   "panoramas": [
     {
-      "resourceId": "pano-chichen-kukulcan",
-      "kind": "embed-360cities",
-      "src": "/media/mexico/chichen-itza/hero.jpg",
-      "embedUrl": "https://www.360cities.net/embed_iframe/temple-of-kukulkan-el-castillo-in-chichen-itza-mexico",
-      "title": "Templo de Kukulcán (El Castillo)",
-      "credit": "360Cities",
-      "license": "360Cities Embed oficial",
+      "resourceId": "pano-chichen-kukulcan-local",
+      "kind": "local-equirectangular",
+      "projection": "partial",
+      "src": "/media/panoramas/chichen-kukulcan-pano.jpg",
+      "title": "Templo de Kukulcán (Panorama parcial)",
+      "credit": "Adam Jones  Ph.D.",
+      "license": "CC BY-SA 3.0",
       "verifiedAs360": true,
       "defaultYaw": 0,
-      "defaultPitch": 0
+      "defaultPitch": 0,
+      "panoData": {
+        "fullWidth": 8192,
+        "fullHeight": 4096,
+        "croppedWidth": 4096,
+        "croppedHeight": 901,
+        "croppedX": 2048,
+        "croppedY": 1598
+      }
     },
     {
-      "resourceId": "pano-chichen-juego-pelota",
-      "kind": "embed-360cities",
-      "src": "/media/mexico/chichen-itza/gallery-1.jpg",
-      "embedUrl": "https://www.360cities.net/embed_iframe/ball-play-court-in-chichen-itza-mexico",
-      "title": "Gran Juego de Pelota",
-      "credit": "360Cities",
-      "license": "360Cities Embed oficial",
+      "resourceId": "pano-chichen-pelota-local",
+      "kind": "local-equirectangular",
+      "projection": "partial",
+      "src": "/media/panoramas/chichen-juego-pelota-pano.jpg",
+      "title": "Gran Juego de Pelota (Panorama parcial)",
+      "credit": "Luis Fernández García",
+      "license": "CC BY-SA 3.0",
       "verifiedAs360": true,
       "defaultYaw": 0,
-      "defaultPitch": 0
+      "defaultPitch": 0,
+      "panoData": {
+        "fullWidth": 8192,
+        "fullHeight": 4096,
+        "croppedWidth": 4096,
+        "croppedHeight": 1087,
+        "croppedX": 2048,
+        "croppedY": 1505
+      }
     }
   ],
   "scenes": [
@@ -365,7 +389,7 @@
       "license": "CC BY-SA 3.0",
       "description": "Sus 365 escalones representan el calendario solar; en los equinoccios la luz dibuja el descenso de la serpiente emplumada.",
       "source": "INAH / CyArk",
-      "linkedPanoramaId": "pano-chichen-kukulcan",
+      "linkedPanoramaId": "pano-chichen-kukulcan-local",
       "linkedMode": "3d"
     },
     {
@@ -378,7 +402,7 @@
       "license": "CC BY-SA 4.0",
       "description": "El campo de juego ritual más grande de Mesoamérica, célebre por su acústica singular.",
       "source": "INAH — Chichén Itzá",
-      "linkedPanoramaId": "pano-chichen-juego-pelota"
+      "linkedPanoramaId": "pano-chichen-pelota-local"
     },
     {
       "id": "chi-guerreros",

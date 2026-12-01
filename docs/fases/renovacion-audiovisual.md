@@ -73,3 +73,25 @@
 1. **Videos MP4 locales**: Pexels restringe la descarga automatizada sin clave API; se priorizaron secuencias fotográficas reales en alta resolución y panorámicas 360° verificadas para mantener el proyecto ligero y 100 % compatible con la cuota gratuita de Vercel Hobby.
 2. **Grabaciones de audio de campo**: el servicio de audio mantiene ambientación multicanal offline (sin archivos protegidos ni dependencias externas); se podrán sustituir pistas puntuales por grabaciones CC0 de Freesound cuando el usuario disponga de los archivos descargados.
 3. **Recorridos 360Cities**: requieren conexión a internet al ser embeds externos oficiales; en modo sin conexión las estaciones muestran aviso claro y conservan las 9 panorámicas equirectangulares locales.
+
+
+---
+
+## 7. Correcciones finales aplicadas (Panorámicas locales 100 % y Videos reales de vuelo)
+
+- **Eliminación total de 360Cities**: se retiraron las 15 integraciones de `360cities.net` que mostraban *"This embedded panorama from 360Cities is no longer supported"* en los JSON, en `PanoramaViewer.tsx`, en `schemas.ts` y en `registro-recursos.csv`.
+- **16 panorámicas 100 % locales en Photo Sphere Viewer** (cubriendo las 10 estaciones, sin iframes externos ni pantallas de pago):
+  - **9 esféricas 360° × 180° conservadas**: CDMX (3: Zócalo, Madero, Alameda), Teotihuacán (1), Oaxaca (1), Cusco (3: Catedral, Plaza Centro, Sagrada Familia) y Valle Sagrado (1).
+  - **7 nuevas panorámicas locales descargadas de Wikimedia Commons (6,11 MB en total)**:
+    - **Machu Picchu**: `machu-picchu-360.jpg` (4096×2048, *Panorama esférico 360° × 180°*, `jaderbavaresco`, CC BY-SA 4.0).
+    - **Palacio de Bellas Artes (CDMX)**: `cdmx-bellas-artes-pano.jpg` (4096×468, *Panorama horizontal 360°* con `panoData`, `Uwebart`, CC BY-SA 3.0).
+    - **Lima (Plaza Mayor)**: `lima-plaza-mayor-pano.jpg` (4096×400, *Panorama horizontal 360°* con `panoData`, `Uwebart`, CC BY-SA 3.0).
+    - **Ollantaytambo**: `ollantaytambo-ruinas-pano.jpg` (4096×649, *Panorama horizontal 360°* con `panoData`, `Ivan Mlinaric`, CC BY 2.0).
+    - **Chichén Itzá (2)**: `chichen-kukulcan-pano.jpg` (4096×901, `Adam Jones Ph.D.`, CC BY-SA 3.0) y `chichen-juego-pelota-pano.jpg` (4096×1087, `Luis Fernández García`, CC BY-SA 3.0), rotuladas como *Panorama parcial* con `panoData`.
+    - **Cancún (Playa Delfines)**: `cancun-playa-delfines-pano.jpg` (4096×1319, *Panorama parcial* con `panoData`, `Capmo`, CC BY-SA 4.0).
+- **Simulación aérea con videos reales ([FlightSimulationOverlay.tsx](../../src/components/travel/FlightSimulationOverlay.tsx))**:
+  - Conserva la cabina panorámica interactiva del Boeing 787 en la Escena 1 (*Embarque*).
+  - Sustituye las fotografías exteriores por **3 videos reales en formato WebM (20,36 MB en total)** cargados bajo demanda y controlados por eventos reales de reproducción (`onTimeUpdate` / `onEnded`) dentro de una ventanilla de cabina comercial:
+    - `despegue.webm` (7,53 MB, `Oyoyoy`, CC BY-SA 4.0)
+    - `vuelo-nubes.webm` (4,12 MB, `Biswarup Ganguly`, CC BY 3.0)
+    - `aterrizaje.webm` (8,71 MB, `Klapi`, CC BY-SA 4.0)

@@ -171,7 +171,9 @@
     "license": "CC BY-SA 4.0",
     "verifiedAs360": true,
     "defaultYaw": 0,
-    "defaultPitch": 0
+    "defaultPitch": 0,
+    "kind": "local-equirectangular",
+    "projection": "spherical-360"
   },
   "model3d": null,
   "hotspots": [
@@ -309,30 +311,6 @@
   "arrivalTransition": "road",
   "panoramas": [
     {
-      "resourceId": "pano-valle-pisac",
-      "kind": "embed-360cities",
-      "src": "/media/peru/valle-sagrado/hero.jpg",
-      "embedUrl": "https://www.360cities.net/embed_iframe/panoramic-view-over-pisac-valley-from-peru",
-      "title": "Vista aérea del Valle de Písac",
-      "credit": "360Cities",
-      "license": "360Cities Embed oficial",
-      "verifiedAs360": true,
-      "defaultYaw": 0,
-      "defaultPitch": 0
-    },
-    {
-      "resourceId": "pano-valle-moray",
-      "kind": "embed-360cities",
-      "src": "/media/peru/valle-sagrado/gallery-1.jpg",
-      "embedUrl": "https://www.360cities.net/embed_iframe/moray-2",
-      "title": "Terrazas circulares de Moray",
-      "credit": "360Cities",
-      "license": "360Cities Embed oficial",
-      "verifiedAs360": true,
-      "defaultYaw": 0,
-      "defaultPitch": 0
-    },
-    {
       "resourceId": "pano-valle-sagrado-360",
       "src": "/media/panoramas/valle-sagrado-360.jpg",
       "title": "Camino Inca desde el Cusco, antisuyu",
@@ -341,7 +319,8 @@
       "verifiedAs360": true,
       "defaultYaw": 0,
       "defaultPitch": 0,
-      "kind": "local-equirectangular"
+      "kind": "local-equirectangular",
+      "projection": "spherical-360"
     }
   ],
   "scenes": [
@@ -367,7 +346,7 @@
       "license": "CC BY 2.0",
       "description": "Terrazas agrícolas y recintos ceremoniales dominando el valle del río Vilcanota-Urubamba.",
       "source": "Perú Travel — Písac",
-      "linkedPanoramaId": "pano-valle-pisac"
+      "linkedPanoramaId": "pano-valle-sagrado-360"
     },
     {
       "id": "val-moray",
@@ -379,7 +358,7 @@
       "license": "CC BY 3.0",
       "description": "Anfiteatros circulares concéntricos capaces de generar gradientes térmicos entre niveles.",
       "source": "Perú Travel — Moray",
-      "linkedPanoramaId": "pano-valle-moray"
+      "linkedPanoramaId": "pano-valle-sagrado-360"
     },
     {
       "id": "val-maras",

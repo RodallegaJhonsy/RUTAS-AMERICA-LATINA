@@ -109,13 +109,28 @@ export const PanoramaLinkSchema = z.object({
 });
 export type PanoramaLink = z.infer<typeof PanoramaLinkSchema>;
 
+export const PanoramaProjectionSchema = z.enum([
+  'spherical-360',
+  'horizontal-360',
+  'partial',
+]);
+export type PanoramaProjection = z.infer<typeof PanoramaProjectionSchema>;
+
 export const VerifiedPanoramaSchema = z.object({
   resourceId: z.string().min(1),
-  kind: z
-    .enum(['local-equirectangular', 'embed-360cities'])
-    .default('local-equirectangular'),
+  kind: z.literal('local-equirectangular').default('local-equirectangular'),
+  projection: PanoramaProjectionSchema.default('spherical-360'),
   src: z.string().min(1),
-  embedUrl: z.string().optional(),
+  panoData: z
+    .object({
+      fullWidth: z.number().int().positive(),
+      fullHeight: z.number().int().positive(),
+      croppedWidth: z.number().int().positive(),
+      croppedHeight: z.number().int().positive(),
+      croppedX: z.number().int().min(0),
+      croppedY: z.number().int().min(0),
+    })
+    .optional(),
   thumbnailSrc: z.string().optional(),
   attraction: z.string().optional(),
   title: z.string().min(1),

@@ -237,7 +237,9 @@
     "license": "CC0",
     "verifiedAs360": true,
     "defaultYaw": 0,
-    "defaultPitch": 0
+    "defaultPitch": 0,
+    "kind": "local-equirectangular",
+    "projection": "spherical-360"
   },
   "model3d": {
     "resourceId": "skf-teotihuacan-quetzalcoatl",
@@ -403,7 +405,8 @@
       "verifiedAs360": true,
       "defaultYaw": 0,
       "defaultPitch": 0,
-      "kind": "local-equirectangular"
+      "kind": "local-equirectangular",
+      "projection": "spherical-360"
     }
   ],
   "scenes": [

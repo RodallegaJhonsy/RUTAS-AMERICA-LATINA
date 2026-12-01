@@ -153,16 +153,24 @@
     }
   ],
   "panorama": {
-    "resourceId": "pano-ollantaytambo-ruinas",
-    "kind": "embed-360cities",
-    "src": "/media/peru/ollantaytambo/hero.jpg",
-    "embedUrl": "https://www.360cities.net/embed_iframe/ollantaytambo-in-the-ruins-themselves-peru",
-    "title": "Interior de las ruinas de Ollantaytambo",
-    "credit": "360Cities",
-    "license": "360Cities Embed oficial",
+    "resourceId": "pano-ollantaytambo-local",
+    "kind": "local-equirectangular",
+    "projection": "horizontal-360",
+    "src": "/media/panoramas/ollantaytambo-ruinas-pano.jpg",
+    "title": "Ruinas de Ollantaytambo (Panorama 360° horizontal)",
+    "credit": "Ivan Mlinaric",
+    "license": "CC BY 2.0",
     "verifiedAs360": true,
     "defaultYaw": 0,
-    "defaultPitch": 0
+    "defaultPitch": 0,
+    "panoData": {
+      "fullWidth": 4096,
+      "fullHeight": 2048,
+      "croppedWidth": 4096,
+      "croppedHeight": 649,
+      "croppedX": 0,
+      "croppedY": 700
+    }
   },
   "model3d": null,
   "hotspots": [
@@ -296,28 +304,24 @@
   "arrivalTransition": "walk",
   "panoramas": [
     {
-      "resourceId": "pano-ollantaytambo-ruinas",
-      "kind": "embed-360cities",
-      "src": "/media/peru/ollantaytambo/hero.jpg",
-      "embedUrl": "https://www.360cities.net/embed_iframe/ollantaytambo-in-the-ruins-themselves-peru",
-      "title": "Interior de las ruinas de Ollantaytambo",
-      "credit": "360Cities",
-      "license": "360Cities Embed oficial",
+      "resourceId": "pano-ollantaytambo-local",
+      "kind": "local-equirectangular",
+      "projection": "horizontal-360",
+      "src": "/media/panoramas/ollantaytambo-ruinas-pano.jpg",
+      "title": "Ruinas de Ollantaytambo (Panorama 360° horizontal)",
+      "credit": "Ivan Mlinaric",
+      "license": "CC BY 2.0",
       "verifiedAs360": true,
       "defaultYaw": 0,
-      "defaultPitch": 0
-    },
-    {
-      "resourceId": "pano-ollantaytambo-terrazas",
-      "kind": "embed-360cities",
-      "src": "/media/peru/ollantaytambo/gallery-1.jpg",
-      "embedUrl": "https://www.360cities.net/embed_iframe/ollantaytambo-5",
-      "title": "Vista desde las terrazas",
-      "credit": "360Cities",
-      "license": "360Cities Embed oficial",
-      "verifiedAs360": true,
-      "defaultYaw": 0,
-      "defaultPitch": 0
+      "defaultPitch": 0,
+      "panoData": {
+        "fullWidth": 4096,
+        "fullHeight": 2048,
+        "croppedWidth": 4096,
+        "croppedHeight": 649,
+        "croppedX": 0,
+        "croppedY": 700
+      }
     }
   ],
   "scenes": [
@@ -343,7 +347,7 @@
       "license": "CC BY-SA 2.0",
       "description": "Andenes escalonados de piedra que ascienden hacia el sector ceremonial dominando el valle.",
       "source": "Perú Travel",
-      "linkedPanoramaId": "pano-ollantaytambo-terrazas"
+      "linkedPanoramaId": "pano-ollantaytambo-local"
     },
     {
       "id": "oll-sol",
@@ -355,7 +359,7 @@
       "license": "CC BY-SA 4.0",
       "description": "Bloques gigantescos transportados desde canteras al otro lado del río Urubamba.",
       "source": "Ministerio de Cultura Perú",
-      "linkedPanoramaId": "pano-ollantaytambo-ruinas"
+      "linkedPanoramaId": "pano-ollantaytambo-local"
     },
     {
       "id": "oll-pueblo",

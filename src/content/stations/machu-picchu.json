@@ -208,13 +208,13 @@
     }
   ],
   "panorama": {
-    "resourceId": "pano-machu-picchu-360",
-    "kind": "embed-360cities",
-    "src": "/media/peru/machu-picchu/hero.jpg",
-    "embedUrl": "https://www.360cities.net/embed_iframe/machu-picchu",
-    "title": "Santuario Histórico de Machu Picchu",
-    "credit": "360Cities",
-    "license": "360Cities Embed oficial",
+    "resourceId": "pano-machu-picchu-local",
+    "kind": "local-equirectangular",
+    "projection": "spherical-360",
+    "src": "/media/panoramas/machu-picchu-360.jpg",
+    "title": "Machu Picchu — Templo del Sol y Terrazas (360°)",
+    "credit": "jaderbavaresco",
+    "license": "CC BY-SA 4.0",
     "verifiedAs360": true,
     "defaultYaw": 0,
     "defaultPitch": 0
@@ -379,13 +379,13 @@
   "arrivalTransition": "train",
   "panoramas": [
     {
-      "resourceId": "pano-machu-picchu-360",
-      "kind": "embed-360cities",
-      "src": "/media/peru/machu-picchu/hero.jpg",
-      "embedUrl": "https://www.360cities.net/embed_iframe/machu-picchu",
-      "title": "Santuario Histórico de Machu Picchu",
-      "credit": "360Cities",
-      "license": "360Cities Embed oficial",
+      "resourceId": "pano-machu-picchu-local",
+      "kind": "local-equirectangular",
+      "projection": "spherical-360",
+      "src": "/media/panoramas/machu-picchu-360.jpg",
+      "title": "Machu Picchu — Templo del Sol y Terrazas (360°)",
+      "credit": "jaderbavaresco",
+      "license": "CC BY-SA 4.0",
       "verifiedAs360": true,
       "defaultYaw": 0,
       "defaultPitch": 0
@@ -403,7 +403,7 @@
       "description": "Santuario histórico y Patrimonio Mundial de la UNESCO. Punto culminante del recorrido Perú Ancestral; su visita exige coordinación anticipada de circuitos, horarios y cupos.",
       "source": "UNESCO / Perú Travel",
       "ambientProfile": "andean",
-      "linkedPanoramaId": "pano-machu-picchu-360",
+      "linkedPanoramaId": "pano-machu-picchu-local",
       "linkedMode": "3d"
     },
     {

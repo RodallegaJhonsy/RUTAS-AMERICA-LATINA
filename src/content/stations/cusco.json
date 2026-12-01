@@ -199,12 +199,32 @@
   "panorama": {
     "resourceId": "pano-cusco-360",
     "src": "/media/panoramas/cusco-360.jpg",
-    "title": "Actual catedraĺ del Cusco, Plaza de armas",
+    "title": "Catedral del Cusco (Plaza de Armas)",
     "credit": "Johnattan Rupire",
     "license": "CC BY-SA 4.0",
     "verifiedAs360": true,
     "defaultYaw": 0,
-    "defaultPitch": 0
+    "defaultPitch": 0,
+    "minimapPos": {
+      "x": 20,
+      "y": 35
+    },
+    "links": [
+      {
+        "nodeId": "pano-cusco-plaza-centro-360",
+        "yaw": 0.4,
+        "pitch": -0.08,
+        "label": "Centro de la Plaza de Armas"
+      },
+      {
+        "nodeId": "pano-cusco-sagrada-familia-360",
+        "yaw": -0.8,
+        "pitch": -0.08,
+        "label": "Templo de la Sagrada Familia"
+      }
+    ],
+    "kind": "local-equirectangular",
+    "projection": "spherical-360"
   },
   "model3d": null,
   "hotspots": [
@@ -357,18 +377,6 @@
   "arrivalTransition": "flight",
   "panoramas": [
     {
-      "resourceId": "pano-cusco-plaza-360cities",
-      "kind": "embed-360cities",
-      "src": "/media/peru/cusco/hero.jpg",
-      "embedUrl": "https://www.360cities.net/embed_iframe/cusco-plaza-de-armas-main-square-of-the-famous-city-of-cusco-with-the-cathedra-in-peru",
-      "title": "Plaza de Armas del Cusco (HD)",
-      "credit": "360Cities",
-      "license": "360Cities Embed oficial",
-      "verifiedAs360": true,
-      "defaultYaw": 0,
-      "defaultPitch": 0
-    },
-    {
       "resourceId": "pano-cusco-360",
       "src": "/media/panoramas/cusco-360.jpg",
       "title": "Catedral del Cusco (Plaza de Armas)",
@@ -395,7 +403,8 @@
           "label": "Templo de la Sagrada Familia"
         }
       ],
-      "kind": "local-equirectangular"
+      "kind": "local-equirectangular",
+      "projection": "spherical-360"
     },
     {
       "resourceId": "pano-cusco-plaza-centro-360",
@@ -424,7 +433,8 @@
           "label": "Templo de la Sagrada Familia"
         }
       ],
-      "kind": "local-equirectangular"
+      "kind": "local-equirectangular",
+      "projection": "spherical-360"
     },
     {
       "resourceId": "pano-cusco-sagrada-familia-360",
@@ -453,7 +463,8 @@
           "label": "Atrio de la Catedral"
         }
       ],
-      "kind": "local-equirectangular"
+      "kind": "local-equirectangular",
+      "projection": "spherical-360"
     }
   ],
   "scenes": [
@@ -483,7 +494,7 @@
       "source": "Perú Travel — Cusco",
       "secondaryImageSrc": "/media/galeria/cusco/cusco-04.jpg",
       "secondaryLabel": "Vista nocturna",
-      "linkedPanoramaId": "pano-cusco-plaza-360cities"
+      "linkedPanoramaId": "pano-cusco-plaza-centro-360"
     },
     {
       "id": "cus-qori",
