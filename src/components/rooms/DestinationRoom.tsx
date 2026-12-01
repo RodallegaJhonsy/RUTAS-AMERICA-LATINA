@@ -10,8 +10,10 @@ import { InteractiveRouteMap } from '@/components/destination/InteractiveRouteMa
 import { StationExperienceEngine } from '@/components/station/StationExperienceEngine';
 import { StationTransitionOverlay } from '@/components/station/StationTransitionOverlay';
 import { FlightSimulationOverlay } from '@/components/travel/FlightSimulationOverlay';
+import { GuidedTourController } from '@/components/experience/GuidedTourController';
 import { audioService } from '@/experience/audioService';
 import { useExperienceStore } from '@/stores/experienceStore';
+import { useGuidedTourStore } from '@/stores/guidedTourStore';
 
 export interface DestinationRoomProps {
   destinationId: 'mexico' | 'peru';
@@ -44,6 +46,7 @@ export default function DestinationRoom({
     useState<PendingTransition | null>(null);
 
   const reducedMotion = useExperienceStore((s) => s.reducedMotion);
+  const startTour = useGuidedTourStore((s) => s.startTour);
   const timerRef = useRef<number | null>(null);
 
   const destination = getDestinationById(destinationId);
@@ -143,6 +146,10 @@ export default function DestinationRoom({
           onNavigate={handleNavigateWithTransition}
           onOpenMap={() => setMapOpen(true)}
           onReplayFlight={() => setReplayFlightOpen(true)}
+          onStartGuidedTour={(projectionMode = false) => {
+            const firstStop = startTour(destinationId, projectionMode);
+            handleNavigateWithTransition(firstStop.path);
+          }}
         />
       )}
 
@@ -172,6 +179,13 @@ export default function DestinationRoom({
         destinationTitle={destination.title}
         targetStationName={pendingTransition?.targetName ?? ''}
         onSkip={handleSkipTransition}
+      />
+
+      <GuidedTourController
+        onNavigate={handleNavigateWithTransition}
+        suspendAutoAdvance={
+          mapOpen || replayFlightOpen || Boolean(pendingTransition)
+        }
       />
     </>
   );

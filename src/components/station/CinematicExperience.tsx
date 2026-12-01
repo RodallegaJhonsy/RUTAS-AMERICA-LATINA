@@ -1,16 +1,19 @@
-import { useEffect, useState, type ReactElement } from 'react';
+import { useEffect, useRef, useState, type ReactElement } from 'react';
 import {
   ArrowLeft,
   Box,
+  Compass,
   Expand,
   Headphones,
   Moon,
+  Pause,
+  Play,
   Sparkles,
   Sun,
   Waves,
 } from 'lucide-react';
 import type { Station, StationScene } from '@/content/schemas';
-import type { GraphicsQuality } from '@/stores/experienceStore';
+import { useExperienceStore, type GraphicsQuality } from '@/stores/experienceStore';
 import { audioService } from '@/experience/audioService';
 import { AmbientEffectsLayer } from './AmbientEffectsLayer';
 
@@ -35,9 +38,9 @@ export interface CinematicExperienceProps {
 
 /**
  * Motor reutilizable de experiencias audiovisuales multi-escena.
- * Al seleccionar un atractivo o miniatura, se produce un cambio completo de escenario
- * (fotografía real propia, perspectiva, ambiente sonoro, comparación día/noche o
- * vista submarina/aérea), sin limitarse a un cuadro de texto sobre la misma foto.
+ * Soporta video local optimizado (`videoSrc`) con póster y fallback fotográfico automático,
+ * comparación día/noche, ambientaciones diferenciadas (aérea/globo, submarina, andina)
+ * y controles cinematográficos modernos (80 % visual / 20 % HUD contextual).
  */
 export function CinematicExperience({
   station,
@@ -52,19 +55,48 @@ export function CinematicExperience({
   onOpen3D,
   onOpenLightbox,
 }: CinematicExperienceProps): ReactElement {
+  const muted = useExperienceStore((s) => s.muted);
   const activeScene =
     scenes.find((s) => s.id === activeSceneId) ?? scenes[0]!;
   const isMainScene = activeScene.id === scenes[0]?.id;
+
   const [useSecondaryView, setUseSecondaryView] = useState(false);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const [videoPaused, setVideoPaused] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
     setUseSecondaryView(false);
+    setVideoFailed(false);
+    setVideoPaused(false);
     if (activeScene.ambientProfile) {
       audioService.setAmbientProfile(activeScene.ambientProfile);
     } else {
       audioService.setAmbientProfile(station.ambientProfile);
     }
+
+    return () => {
+      const v = videoRef.current;
+      if (v) {
+        v.pause();
+      }
+    };
   }, [activeScene, station.ambientProfile]);
+
+  const hasPlayableVideo = Boolean(activeScene.videoSrc) && !videoFailed;
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v || !hasPlayableVideo) return;
+    if (videoPaused || reducedMotion) {
+      v.pause();
+    } else {
+      void v.play().catch(() => {
+        v.muted = true;
+        void v.play().catch(() => setVideoFailed(true));
+      });
+    }
+  }, [videoPaused, reducedMotion, hasPlayableVideo, activeScene.videoSrc]);
 
   const displayedSrc =
     useSecondaryView && activeScene.secondaryImageSrc
@@ -77,23 +109,39 @@ export function CinematicExperience({
       data-active-scene={activeScene.id}
       className="relative h-full w-full overflow-hidden bg-[#030912]"
     >
-      {/* Escenario audiovisual principal a pantalla completa con transición suave */}
-      <img
-        ref={heroImgRef}
-        key={displayedSrc}
-        src={displayedSrc}
-        alt={`${station.name} — ${activeScene.title}`}
-        draggable={false}
-        className={`h-full w-full object-cover transition-opacity duration-700 ${
-          reducedMotion ? '' : 'ken-burns-slow'
-        }`}
-      />
+      {/* Escenario audiovisual principal: video real optimizado o fotografía cinematográfica */}
+      {hasPlayableVideo && activeScene.videoSrc ? (
+        <video
+          ref={videoRef}
+          key={activeScene.videoSrc}
+          src={activeScene.videoSrc}
+          poster={activeScene.videoPosterSrc ?? activeScene.imageSrc}
+          autoPlay={!reducedMotion}
+          loop
+          playsInline
+          muted={muted}
+          preload="metadata"
+          onError={() => setVideoFailed(true)}
+          className="h-full w-full object-cover"
+        />
+      ) : (
+        <img
+          ref={heroImgRef}
+          key={displayedSrc}
+          src={displayedSrc}
+          alt={`${station.name} — ${activeScene.title}`}
+          draggable={false}
+          className={`h-full w-full object-cover transition-opacity duration-700 ${
+            reducedMotion ? '' : 'ken-burns-slow'
+          }`}
+        />
+      )}
 
       {/* Ambientación visual contextual (submarina, aérea o propia de la estación) */}
       {activeScene.kind === 'submarina' ? (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(14,165,233,0.18),rgba(2,24,42,0.42)_75%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(13,148,136,0.22),rgba(2,24,42,0.46)_75%)]"
         />
       ) : (
         <AmbientEffectsLayer
@@ -109,18 +157,21 @@ export function CinematicExperience({
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#030912]/65 via-transparent via-42% to-[#030912]/92"
       />
 
-      {/* Tarjeta contextual discreta de la escena activa (solo cuando se selecciona un atractivo) */}
+      {/* Tarjeta contextual discreta de la escena activa */}
       {!isMainScene && !hudHidden && (
         <aside
           data-testid="scene-detail-card"
           aria-label={activeScene.title}
-          className="fixed right-4 top-20 z-30 w-[calc(100vw-2rem)] max-w-sm rounded-[8px] border border-[#D9B77D]/45 bg-[#050E17]/90 p-4 backdrop-blur-md shadow-2xl sm:right-8 sm:top-22"
+          className="fixed right-4 top-20 z-30 w-[calc(100vw-2rem)] max-w-sm rounded-xl border border-white/15 bg-[#050E17]/88 p-4 backdrop-blur-md shadow-2xl sm:right-8 sm:top-22"
         >
           <div className="flex items-start justify-between gap-2">
             <div>
-              <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D9B77D]">
+              <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-400">
                 {activeScene.kind === 'submarina' && (
                   <Waves className="h-3 w-3" aria-hidden="true" />
+                )}
+                {activeScene.kind === 'aerea' && (
+                  <Compass className="h-3 w-3" aria-hidden="true" />
                 )}
                 <span>{activeScene.subtitle}</span>
               </p>
@@ -131,23 +182,38 @@ export function CinematicExperience({
             <button
               type="button"
               onClick={() => onSelectScene(scenes[0]!.id)}
-              className="inline-flex items-center gap-1 rounded-full border border-[#F5F0E6]/25 px-2.5 py-1 text-[10px] uppercase tracking-wider text-[#C8C1B4] hover:border-[#D9B77D] hover:text-[#F5F0E6] cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full border border-white/20 px-2.5 py-1 text-[10px] uppercase tracking-wider text-slate-300 hover:border-emerald-400 hover:text-white cursor-pointer"
             >
               <ArrowLeft className="h-3 w-3" aria-hidden="true" />
               <span>Principal</span>
             </button>
           </div>
 
-          <p className="mt-2 text-xs leading-relaxed text-[#F5F0E6]/92">
+          <p className="mt-2 text-xs leading-relaxed text-slate-200/95">
             {activeScene.description}
           </p>
 
-          <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[#D9B77D]/20 pt-2.5">
+          <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-white/15 pt-2.5">
+            {hasPlayableVideo && (
+              <button
+                type="button"
+                onClick={() => setVideoPaused((p) => !p)}
+                className="inline-flex items-center gap-1 rounded-full border border-emerald-400/45 bg-emerald-950/60 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-emerald-300 hover:bg-[#059669] hover:text-white cursor-pointer"
+              >
+                {videoPaused ? (
+                  <Play className="h-3 w-3" aria-hidden="true" />
+                ) : (
+                  <Pause className="h-3 w-3" aria-hidden="true" />
+                )}
+                <span>{videoPaused ? 'Reproducir' : 'Pausar video'}</span>
+              </button>
+            )}
+
             {activeScene.secondaryImageSrc && (
               <button
                 type="button"
                 onClick={() => setUseSecondaryView((v) => !v)}
-                className="inline-flex items-center gap-1 rounded-full border border-[#D9B77D]/55 bg-[#081522]/85 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-[#D9B77D] hover:bg-[#D9B77D] hover:text-[#081522] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full border border-emerald-400/45 bg-emerald-950/60 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-emerald-300 hover:bg-[#059669] hover:text-white cursor-pointer"
               >
                 {useSecondaryView ? (
                   <Sun className="h-3 w-3" aria-hidden="true" />
@@ -167,9 +233,9 @@ export function CinematicExperience({
               onClick={() =>
                 audioService.speak(`${activeScene.title}. ${activeScene.description}`)
               }
-              className="inline-flex items-center gap-1 rounded-full border border-[#F5F0E6]/25 px-2.5 py-1 text-[10px] uppercase tracking-wider text-[#F5F0E6] hover:border-[#D9B77D] cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full border border-white/20 px-2.5 py-1 text-[10px] uppercase tracking-wider text-slate-100 hover:border-emerald-400 cursor-pointer"
             >
-              <Headphones className="h-3 w-3 text-[#D9B77D]" aria-hidden="true" />
+              <Headphones className="h-3 w-3 text-emerald-400" aria-hidden="true" />
               <span>Escuchar</span>
             </button>
 
@@ -183,9 +249,9 @@ export function CinematicExperience({
                   credit: `${activeScene.credit} (${activeScene.license})`,
                 })
               }
-              className="inline-flex items-center gap-1 rounded-full border border-[#F5F0E6]/25 px-2.5 py-1 text-[10px] uppercase tracking-wider text-[#F5F0E6] hover:border-[#D9B77D] cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full border border-white/20 px-2.5 py-1 text-[10px] uppercase tracking-wider text-slate-100 hover:border-emerald-400 cursor-pointer"
             >
-              <Expand className="h-3 w-3 text-[#D9B77D]" aria-hidden="true" />
+              <Expand className="h-3 w-3 text-emerald-400" aria-hidden="true" />
               <span>Ampliar</span>
             </button>
 
@@ -193,7 +259,7 @@ export function CinematicExperience({
               <button
                 type="button"
                 onClick={() => onOpenPanorama(activeScene.linkedPanoramaId)}
-                className="inline-flex items-center gap-1 rounded-full bg-[#D9B77D] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#081522] hover:bg-[#E7CCA0] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full bg-[#059669] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white hover:bg-[#047857] cursor-pointer"
               >
                 <Sparkles className="h-3 w-3" aria-hidden="true" />
                 <span>Ver 360°</span>
@@ -204,7 +270,7 @@ export function CinematicExperience({
               <button
                 type="button"
                 onClick={onOpen3D}
-                className="inline-flex items-center gap-1 rounded-full bg-[#D9B77D] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#081522] hover:bg-[#E7CCA0] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full bg-[#059669] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white hover:bg-[#047857] cursor-pointer"
               >
                 <Box className="h-3 w-3" aria-hidden="true" />
                 <span>Ver 3D</span>
@@ -212,13 +278,13 @@ export function CinematicExperience({
             )}
           </div>
 
-          <p className="mt-2 text-[9px] text-[#C8C1B4]/80">
-            Foto: {activeScene.credit} ({activeScene.license}) · {activeScene.source}
+          <p className="mt-2 text-[10px] text-slate-400">
+            Recurso: {activeScene.credit} ({activeScene.license}) · {activeScene.source}
           </p>
         </aside>
       )}
 
-      {/* Navegador visual de escenas audiovisuales (miniaturas discretas) */}
+      {/* Navegador visual de escenas audiovisuales */}
       {scenes.length > 1 && !hudHidden && (
         <div
           data-testid="scene-selector-strip"
@@ -240,14 +306,14 @@ export function CinematicExperience({
                 aria-pressed={active}
                 className={`group flex shrink-0 items-center gap-2 rounded-full border p-1 pr-3 text-left backdrop-blur-md transition-all cursor-pointer ${
                   active
-                    ? 'border-[#D9B77D] bg-[#050E17]/92 text-[#D9B77D] shadow-lg'
-                    : 'border-[#F5F0E6]/25 bg-[#050E17]/68 text-[#F5F0E6] hover:border-[#D9B77D]'
+                    ? 'border-emerald-400 bg-[#059669]/90 text-white shadow-lg'
+                    : 'border-white/20 bg-[#050E17]/70 text-slate-100 hover:border-emerald-400'
                 }`}
               >
                 <img
                   src={sc.imageSrc}
                   alt=""
-                  className="h-7 w-7 rounded-full object-cover border border-[#D9B77D]/45 shrink-0"
+                  className="h-7 w-7 rounded-full object-cover border border-white/35 shrink-0"
                 />
                 <span className="text-[11px] font-medium whitespace-nowrap">
                   {sc.title}
@@ -256,13 +322,6 @@ export function CinematicExperience({
             );
           })}
         </div>
-      )}
-
-      {/* Crédito discreto en la esquina superior derecha cuando se muestra la escena principal */}
-      {isMainScene && !hudHidden && (
-        <p className="pointer-events-none fixed right-6 top-20 z-10 hidden lg:block text-[10px] tracking-wide text-[#F5F0E6]/75 drop-shadow">
-          Foto: {activeScene.credit} ({activeScene.license})
-        </p>
       )}
     </div>
   );

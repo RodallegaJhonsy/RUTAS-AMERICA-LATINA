@@ -15,6 +15,7 @@ import {
   PlaneLanding,
   PlaneTakeoff,
   Play,
+  RotateCcw,
   SkipForward,
   Volume2,
   VolumeX,
@@ -64,13 +65,14 @@ export function FlightSimulationOverlay({
       id: 'boarding',
       label: 'Escena 1 · Embarque en cabina',
       headline: `Bienvenidos a bordo — Vuelo hacia ${destinationTitle}`,
-      caption:
-        'Arrastra horizontalmente para observar el interior del Boeing 787 antes de iniciar el despegue.',
+      caption: isPeru
+        ? '«Bienvenidos a bordo de Rutas de América Latina. Nuestro próximo destino es Perú. Una experiencia que nos llevará a descubrir la historia ancestral de los Andes».'
+        : '«Bienvenidos a bordo de Rutas de América Latina. Nuestro próximo destino es México. Prepárense para descubrir su historia, sus tradiciones y sus paisajes».',
       mediaKind: 'cabin-panorama',
       src: '/media/viaje/cabina-b787.jpg',
       posterSrc: '/media/viaje/cabina-b787.jpg',
       credit: 'Wikimedia Commons (CC BY 2.0)',
-      maxSeconds: 4.5,
+      maxSeconds: 5,
       frameInWindow: false,
     },
     {
@@ -78,12 +80,12 @@ export function FlightSimulationOverlay({
       label: 'Escena 2 · Despegue y ascenso',
       headline: 'Aceleración en pista y ascenso inicial',
       caption:
-        'Secuencia de video real de despegue. La aeronave gana altitud rumbo a América Latina.',
+        'Secuencia de video real de despegue optimizada con FFmpeg. La aeronave gana altitud rumbo a América Latina.',
       mediaKind: 'video',
-      src: '/media/viaje/videos/despegue.webm',
+      src: '/media/viaje/videos/despegue.mp4',
       posterSrc: '/media/viaje/despegue-pista.jpg',
       credit: 'Wikimedia Commons (CC BY-SA 4.0)',
-      maxSeconds: 7,
+      maxSeconds: 7.5,
       frameInWindow: true,
     },
     {
@@ -91,28 +93,29 @@ export function FlightSimulationOverlay({
       label: 'Escena 3 · Vuelo sobre las nubes',
       headline: 'Altitud de crucero',
       caption: isPeru
-        ? 'Travesía aérea hacia Lima, Cusco y la cordillera de los Andes.'
-        : 'Travesía aérea hacia Ciudad de México, Teotihuacán y el Caribe mexicano.',
+        ? 'Travesía aérea ilustrativa hacia Lima, Cusco y la cordillera de los Andes.'
+        : 'Travesía aérea ilustrativa hacia Ciudad de México, Teotihuacán y el Caribe mexicano.',
       mediaKind: 'video',
-      src: '/media/viaje/videos/vuelo-nubes.webm',
+      src: '/media/viaje/videos/vuelo-nubes.mp4',
       posterSrc: '/media/viaje/vuelo-nubes-ala.jpg',
       credit: 'Wikimedia Commons (CC BY 3.0)',
-      maxSeconds: 7,
+      maxSeconds: 7.5,
       frameInWindow: true,
     },
     {
       id: 'landing',
       label: 'Escena 4 · Descenso y aterrizaje',
-      headline: `Aproximación y llegada a ${destinationTitle}`,
-      caption:
-        'Tripulación preparando cabina para el aterrizaje. Simulación turística académica.',
+      headline: `Llegada a ${destinationTitle}`,
+      caption: isPeru
+        ? '«Hemos iniciado el descenso hacia el Perú. Gracias por viajar con Rutas de América Latina — Experiencias que inspiran».'
+        : '«Hemos iniciado el descenso hacia México. Gracias por viajar con Rutas de América Latina — Experiencias que inspiran».',
       mediaKind: 'video',
-      src: '/media/viaje/videos/aterrizaje.webm',
+      src: '/media/viaje/videos/aterrizaje.mp4',
       posterSrc: isPeru
         ? '/media/peru/machu-picchu/hero.jpg'
         : '/media/mexico/ciudad-de-mexico/hero.jpg',
       credit: 'Wikimedia Commons (CC BY-SA 4.0)',
-      maxSeconds: 7,
+      maxSeconds: 7.5,
       frameInWindow: true,
     },
   ];
@@ -138,10 +141,22 @@ export function FlightSimulationOverlay({
     }
   }, [stageIdx, stages.length, onComplete]);
 
-  // Sincronizar audio de transición al cambiar de etapa
+  // Sincronizar audio de transición y narración de embarque/llegada si no está silenciado
   useEffect(() => {
     audioService.playTransitionCue('flight');
-  }, [stageIdx]);
+    if (!muted && (stage.id === 'boarding' || stage.id === 'landing')) {
+      audioService.speak(stage.caption.replace(/[«»]/g, ''));
+    }
+    return () => {
+      audioService.stopNarration();
+    };
+  }, [stageIdx, stage.id, stage.caption, muted]);
+
+  const handleRestartFlight = () => {
+    setVideoFailed(false);
+    setPaused(false);
+    setStageIdx(0);
+  };
 
   // Temporizador únicamente para la escena panorámica de embarque (las escenas de video avanzan por eventos de reproducción)
   useEffect(() => {
@@ -340,8 +355,17 @@ export function FlightSimulationOverlay({
           </button>
           <button
             type="button"
+            onClick={handleRestartFlight}
+            aria-label="Repetir simulación de vuelo"
+            title="Repetir vuelo"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-[#050E17]/80 text-white backdrop-blur-md hover:border-emerald-400 cursor-pointer"
+          >
+            <RotateCcw className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
             onClick={onComplete}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#F5F0E6]/35 bg-[#050E17]/82 px-4 py-1.5 text-[11px] uppercase tracking-[0.16em] text-[#F5F0E6] backdrop-blur-md hover:border-[#D9B77D] hover:text-[#D9B77D] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-[#050E17]/82 px-4 py-1.5 text-[11px] uppercase tracking-[0.16em] text-white backdrop-blur-md hover:border-emerald-400 hover:text-emerald-300 cursor-pointer"
           >
             <SkipForward className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Omitir vuelo</span>
@@ -351,19 +375,36 @@ export function FlightSimulationOverlay({
 
       {/* Información y navegación inferior de etapas */}
       <div className="relative z-20 flex flex-col gap-4 px-5 pb-6 sm:px-8 sm:pb-8 lg:flex-row lg:items-end lg:justify-between">
-        <div className="max-w-xl space-y-1.5 rounded-[8px] border border-[#D9B77D]/30 bg-[#050E17]/84 p-4 backdrop-blur-md">
-          <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-[#D9B77D]">
-            <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>
-              Vuelo panorámico · {isPeru ? 'Rumbo Andino (PE)' : 'Rumbo Norte (MX)'} ·
-              Simulación turística
+        <div className="max-w-xl space-y-2 rounded-xl border border-white/15 bg-[#050E17]/86 p-4 backdrop-blur-md">
+          <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.18em] text-emerald-400">
+            <span className="inline-flex items-center gap-1.5">
+              <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+              Ruta ilustrativa · {isPeru ? 'Rumbo Andino (PE)' : 'Rumbo Norte (MX)'}
+            </span>
+            <span className="text-slate-300">
+              {Math.round(((stageIdx + 1) / stages.length) * 100)} %
+            </span>
+          </div>
+          {/* Pantalla ilustrativa de progreso de vuelo */}
+          <div className="flex items-center gap-2 text-[10px] text-slate-300">
+            <span>Origen</span>
+            <div className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-white/15">
+              <div
+                className="h-full rounded-full bg-emerald-400 transition-all duration-500"
+                style={{ width: `${Math.round(((stageIdx + 1) / stages.length) * 100)}%` }}
+              />
+            </div>
+            <span className="font-semibold text-emerald-300">
+              {isPeru ? 'Perú' : 'México'}
             </span>
           </div>
           <h2 className="font-display text-xl text-[#F5F0E6] sm:text-2xl">
             {stage.headline}
           </h2>
-          <p className="text-xs leading-relaxed text-[#C8C1B4]">{stage.caption}</p>
-          <p className="text-[9px] text-[#C8C1B4]/70">Recurso: {stage.credit}</p>
+          <p className="text-xs leading-relaxed text-slate-200">{stage.caption}</p>
+          <p className="text-[9px] text-slate-400">
+            Recurso: {stage.credit} · Simulación académica (sin datos operacionales comerciales)
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">

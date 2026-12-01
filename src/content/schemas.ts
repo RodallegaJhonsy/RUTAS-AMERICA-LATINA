@@ -169,6 +169,8 @@ export const StationSceneSchema = z.object({
   license: z.string().min(1),
   description: z.string().min(1),
   source: z.string().min(1),
+  videoSrc: z.string().optional(),
+  videoPosterSrc: z.string().optional(),
   ambientProfile: AmbientProfileSchema.optional(),
   linkedPanoramaId: z.string().optional(),
   linkedMode: z.enum(['360', '3d', 'galeria']).optional(),

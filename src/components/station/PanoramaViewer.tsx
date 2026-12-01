@@ -8,11 +8,14 @@ import {
   Compass,
   Loader2,
   MapPin,
+  Maximize2,
+  Minimize2,
   RotateCcw,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
 import type { PanoramaProjection, VerifiedPanorama } from '@/content/schemas';
+import { HorizontalPanoramaViewer } from './HorizontalPanoramaViewer';
 import '@photo-sphere-viewer/core/index.css';
 
 export interface PanoramaViewerProps {
@@ -22,14 +25,14 @@ export interface PanoramaViewerProps {
 
 const PROJECTION_LABELS: Record<PanoramaProjection, string> = {
   'spherical-360': 'Panorama esférico 360° × 180°',
-  'horizontal-360': 'Panorama horizontal 360°',
-  partial: 'Panorama parcial',
+  'horizontal-360': 'Panorámica horizontal amplia',
+  partial: 'Panorámica horizontal parcial',
 };
 
 /**
- * Visor panorámico local 100 % basado en Photo Sphere Viewer (ratón y pantalla táctil).
- * Soporta panorámicas esféricas 360° × 180°, panorámicas horizontales 360° y panorámicas
- * parciales mediante `panoData` oficial, sin deformar imágenes ni depender de iframes de 360Cities.
+ * Visor panorámico dual (COR-FINAL-001 resuelto):
+ * - Panorámicas esféricas 360° × 180° (2:1 verificadas) -> Photo Sphere Viewer WebGL.
+ * - Panorámicas horizontales amplias o parciales -> HorizontalPanoramaViewer (sin zonas negras ni deformación).
  */
 export default function PanoramaViewer({
   panoramas,
@@ -42,7 +45,9 @@ export default function PanoramaViewer({
   );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const viewerRef = useRef<{
     destroy: () => void;
@@ -67,12 +72,25 @@ export default function PanoramaViewer({
     }
   }, [panoramas, initialPanoramaId, activeId]);
 
+  useEffect(() => {
+    const onFs = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onFs);
+    return () => document.removeEventListener('fullscreenchange', onFs);
+  }, []);
+
   const activePanorama =
     panoramas.find((p) => p.resourceId === activeId) ?? panoramas[0]!;
   const projection: PanoramaProjection =
     activePanorama.projection ?? 'spherical-360';
+  const isSpherical = projection === 'spherical-360';
 
   useEffect(() => {
+    if (!isSpherical) {
+      setLoading(false);
+      setError(null);
+      return;
+    }
+
     let destroyed = false;
 
     async function mountLocalPsv(): Promise<void> {
@@ -87,10 +105,9 @@ export default function PanoramaViewer({
         const viewer = new Viewer({
           container: containerRef.current,
           panorama: activePanorama.src,
-          ...(activePanorama.panoData ? { panoData: activePanorama.panoData } : {}),
           defaultYaw: activePanorama.defaultYaw,
           defaultPitch: activePanorama.defaultPitch,
-          defaultZoomLvl: projection === 'spherical-360' ? 50 : 65,
+          defaultZoomLvl: 50,
           navbar: false,
           loadingTxt: '',
         });
@@ -126,7 +143,7 @@ export default function PanoramaViewer({
         }
       }
     };
-  }, [activePanorama, projection]);
+  }, [activePanorama, isSpherical]);
 
   const handleZoom = (delta: number) => {
     const v = viewerRef.current;
@@ -141,13 +158,24 @@ export default function PanoramaViewer({
     v.animate({
       yaw: activePanorama.defaultYaw,
       pitch: activePanorama.defaultPitch,
-      zoom: projection === 'spherical-360' ? 50 : 65,
+      zoom: 50,
       speed: '4rpm',
     });
   };
 
+  const toggleFullscreen = () => {
+    const el = rootRef.current;
+    if (!el) return;
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => {});
+    } else {
+      void el.requestFullscreen?.().catch(() => {});
+    }
+  };
+
   return (
     <div
+      ref={rootRef}
       data-testid="panorama-360-viewer"
       data-active-panorama={activePanorama.resourceId}
       data-panorama-projection={projection}
@@ -155,60 +183,82 @@ export default function PanoramaViewer({
       role="region"
       aria-label={`${PROJECTION_LABELS[projection]} — ${activePanorama.title}`}
     >
-      <div ref={containerRef} className="h-full w-full" />
+      {isSpherical ? (
+        <>
+          <div ref={containerRef} className="h-full w-full" />
 
-      {loading && (
-        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#050E17]/80">
-          <Loader2
-            className="h-7 w-7 animate-spin text-[#D9B77D]"
-            aria-hidden="true"
-          />
-          <p className="text-xs uppercase tracking-[0.2em] text-[#F5F0E6]">
-            Cargando {PROJECTION_LABELS[projection].toLowerCase()}…
-          </p>
-        </div>
-      )}
+          {loading && (
+            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#050E17]/80">
+              <Loader2
+                className="h-7 w-7 animate-spin text-emerald-400"
+                aria-hidden="true"
+              />
+              <p className="text-xs uppercase tracking-[0.2em] text-[#F5F0E6]">
+                Cargando {PROJECTION_LABELS[projection].toLowerCase()}…
+              </p>
+            </div>
+          )}
 
-      {error && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#050E17]/90 px-6 text-center">
-          <Compass className="h-7 w-7 text-[#D9B77D]" aria-hidden="true" />
-          <p className="font-display text-base text-[#F5F0E6]">
-            No fue posible cargar la panorámica
-          </p>
-          <p className="max-w-md text-xs text-[#C8C1B4]">{error}</p>
-        </div>
-      )}
+          {error && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#050E17]/90 px-6 text-center">
+              <Compass className="h-7 w-7 text-emerald-400" aria-hidden="true" />
+              <p className="font-display text-base text-[#F5F0E6]">
+                No fue posible cargar la panorámica
+              </p>
+              <p className="max-w-md text-xs text-slate-300">{error}</p>
+            </div>
+          )}
 
-      {!loading && !error && (
-        <div className="absolute right-5 top-1/2 z-20 -translate-y-1/2 flex flex-col gap-1.5">
-          <button
-            type="button"
-            onClick={() => handleZoom(18)}
-            aria-label="Acercar vista panorámica"
-            title="Acercar"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#F5F0E6]/25 bg-[#050E17]/75 text-[#F5F0E6] backdrop-blur-md hover:border-[#D9B77D] hover:text-[#D9B77D] cursor-pointer"
-          >
-            <ZoomIn className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => handleZoom(-18)}
-            aria-label="Alejar vista panorámica"
-            title="Alejar"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#F5F0E6]/25 bg-[#050E17]/75 text-[#F5F0E6] backdrop-blur-md hover:border-[#D9B77D] hover:text-[#D9B77D] cursor-pointer"
-          >
-            <ZoomOut className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={handleResetView}
-            aria-label="Restablecer vista 360°"
-            title="Restablecer vista"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#F5F0E6]/25 bg-[#050E17]/75 text-[#F5F0E6] backdrop-blur-md hover:border-[#D9B77D] hover:text-[#D9B77D] cursor-pointer"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        </div>
+          {!loading && !error && (
+            <div className="absolute right-5 top-1/2 z-20 -translate-y-1/2 flex flex-col gap-1.5">
+              <button
+                type="button"
+                onClick={() => handleZoom(18)}
+                aria-label="Acercar vista panorámica"
+                title="Acercar"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-[#050E17]/75 text-white backdrop-blur-md hover:border-emerald-400 hover:text-emerald-300 cursor-pointer"
+              >
+                <ZoomIn className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => handleZoom(-18)}
+                aria-label="Alejar vista panorámica"
+                title="Alejar"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-[#050E17]/75 text-white backdrop-blur-md hover:border-emerald-400 hover:text-emerald-300 cursor-pointer"
+              >
+                <ZoomOut className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={handleResetView}
+                aria-label="Restablecer vista 360°"
+                title="Restablecer vista"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-[#050E17]/75 text-white backdrop-blur-md hover:border-emerald-400 hover:text-emerald-300 cursor-pointer"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={toggleFullscreen}
+                aria-label={isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
+                title={isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-[#050E17]/75 text-white backdrop-blur-md hover:border-emerald-400 hover:text-emerald-300 cursor-pointer"
+              >
+                {isFullscreen ? (
+                  <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+              </button>
+            </div>
+          )}
+        </>
+      ) : (
+        <HorizontalPanoramaViewer
+          panorama={activePanorama}
+          projectionLabel={PROJECTION_LABELS[projection]}
+        />
       )}
 
       {/* Selector visual de perspectivas panorámicas locales */}
@@ -230,8 +280,8 @@ export default function PanoramaViewer({
                 aria-pressed={active}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium backdrop-blur-md transition-colors cursor-pointer ${
                   active
-                    ? 'border-[#D9B77D] bg-[#D9B77D] text-[#081522]'
-                    : 'border-[#F5F0E6]/25 bg-[#050E17]/78 text-[#F5F0E6] hover:border-[#D9B77D]'
+                    ? 'border-emerald-400 bg-[#059669] text-white'
+                    : 'border-white/25 bg-[#050E17]/78 text-slate-100 hover:border-emerald-400'
                 }`}
               >
                 <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -243,7 +293,7 @@ export default function PanoramaViewer({
       )}
 
       {/* Identificación clara del tipo de proyección y atribución */}
-      <div className="pointer-events-none absolute bottom-20 right-6 z-10 hidden lg:block rounded-full border border-[#F5F0E6]/20 bg-[#050E17]/78 px-3 py-1 text-[10px] tracking-wide text-[#C8C1B4] backdrop-blur-md">
+      <div className="pointer-events-none absolute bottom-20 right-6 z-10 hidden lg:block rounded-full border border-white/20 bg-[#050E17]/78 px-3 py-1 text-[10px] tracking-wide text-slate-300 backdrop-blur-md">
         {PROJECTION_LABELS[projection]} · {activePanorama.credit} (
         {activePanorama.license})
       </div>
