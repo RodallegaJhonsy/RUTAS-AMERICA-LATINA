@@ -1,0 +1,88 @@
+[
+  {
+    "id": "COST-MX-01",
+    "packageId": "MX-MAGICO",
+    "category": "ALOJAMIENTO",
+    "label": "Alojamiento (4 noches)",
+    "amountPerPassengerCop": 1200000,
+    "notes": "Base por pasajero en acomodación doble simulada"
+  },
+  {
+    "id": "COST-MX-02",
+    "packageId": "MX-MAGICO",
+    "category": "TRANSPORTE",
+    "label": "Transporte interno programado",
+    "amountPerPassengerCop": 850000
+  },
+  {
+    "id": "COST-MX-03",
+    "packageId": "MX-MAGICO",
+    "category": "ALIMENTACION",
+    "label": "Alimentación incluida",
+    "amountPerPassengerCop": 400000
+  },
+  {
+    "id": "COST-MX-04",
+    "packageId": "MX-MAGICO",
+    "category": "GUIA_ACTIVIDADES",
+    "label": "Guía y actividades culturales",
+    "amountPerPassengerCop": 550000
+  },
+  {
+    "id": "COST-MX-05",
+    "packageId": "MX-MAGICO",
+    "category": "ENTRADAS_COORDINACION",
+    "label": "Entradas y coordinación",
+    "amountPerPassengerCop": 350000
+  },
+  {
+    "id": "COST-MX-06",
+    "packageId": "MX-MAGICO",
+    "category": "ASISTENCIA_OPERACION",
+    "label": "Asistencia y operación",
+    "amountPerPassengerCop": 300000
+  },
+  {
+    "id": "COST-PE-01",
+    "packageId": "PE-ANCESTRAL",
+    "category": "ALOJAMIENTO",
+    "label": "Alojamiento (4 noches)",
+    "amountPerPassengerCop": 1300000,
+    "notes": "Base por pasajero en acomodación doble simulada"
+  },
+  {
+    "id": "COST-PE-02",
+    "packageId": "PE-ANCESTRAL",
+    "category": "TRANSPORTE",
+    "label": "Transporte interno y conexión ferroviaria",
+    "amountPerPassengerCop": 900000
+  },
+  {
+    "id": "COST-PE-03",
+    "packageId": "PE-ANCESTRAL",
+    "category": "ALIMENTACION",
+    "label": "Alimentación incluida",
+    "amountPerPassengerCop": 450000
+  },
+  {
+    "id": "COST-PE-04",
+    "packageId": "PE-ANCESTRAL",
+    "category": "GUIA_ACTIVIDADES",
+    "label": "Guía y actividades culturales",
+    "amountPerPassengerCop": 650000
+  },
+  {
+    "id": "COST-PE-05",
+    "packageId": "PE-ANCESTRAL",
+    "category": "ENTRADAS_COORDINACION",
+    "label": "Entradas y coordinación de visita",
+    "amountPerPassengerCop": 400000
+  },
+  {
+    "id": "COST-PE-06",
+    "packageId": "PE-ANCESTRAL",
+    "category": "ASISTENCIA_OPERACION",
+    "label": "Asistencia y operación",
+    "amountPerPassengerCop": 300000
+  }
+]

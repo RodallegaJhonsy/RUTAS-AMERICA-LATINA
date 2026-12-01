@@ -1,0 +1,110 @@
+[
+  {
+    "id": "P-01",
+    "code": "P-01",
+    "reservationId": "R-001",
+    "customerId": "CLI-01",
+    "displayLabel": "Pasajero simulado P-01",
+    "origin": "SEED",
+    "isFictitious": true
+  },
+  {
+    "id": "P-02",
+    "code": "P-02",
+    "reservationId": "R-001",
+    "customerId": "CLI-01",
+    "displayLabel": "Pasajero simulado P-02",
+    "origin": "SEED",
+    "isFictitious": true
+  },
+  {
+    "id": "P-03",
+    "code": "P-03",
+    "reservationId": "R-002",
+    "customerId": "CLI-02",
+    "displayLabel": "Pasajero simulado P-03",
+    "origin": "SEED",
+    "isFictitious": true
+  },
+  {
+    "id": "P-04",
+    "code": "P-04",
+    "reservationId": "R-002",
+    "customerId": "CLI-02",
+    "displayLabel": "Pasajero simulado P-04",
+    "origin": "SEED",
+    "isFictitious": true
+  },
+  {
+    "id": "P-05",
+    "code": "P-05",
+    "reservationId": "R-003",
+    "customerId": "CLI-03",
+    "displayLabel": "Pasajero simulado P-05",
+    "origin": "SEED",
+    "isFictitious": true
+  },
+  {
+    "id": "P-06",
+    "code": "P-06",
+    "reservationId": "R-003",
+    "customerId": "CLI-03",
+    "displayLabel": "Pasajero simulado P-06",
+    "origin": "SEED",
+    "isFictitious": true
+  },
+  {
+    "id": "P-07",
+    "code": "P-07",
+    "reservationId": "R-004",
+    "customerId": "CLI-04",
+    "displayLabel": "Pasajero simulado P-07",
+    "origin": "SEED",
+    "isFictitious": true
+  },
+  {
+    "id": "P-08",
+    "code": "P-08",
+    "reservationId": "R-004",
+    "customerId": "CLI-04",
+    "displayLabel": "Pasajero simulado P-08",
+    "origin": "SEED",
+    "isFictitious": true
+  },
+  {
+    "id": "P-09",
+    "code": "P-09",
+    "reservationId": "R-005",
+    "customerId": "CLI-05",
+    "displayLabel": "Pasajero simulado P-09",
+    "origin": "SEED",
+    "isFictitious": true
+  },
+  {
+    "id": "P-10",
+    "code": "P-10",
+    "reservationId": "R-005",
+    "customerId": "CLI-05",
+    "displayLabel": "Pasajero simulado P-10",
+    "origin": "SEED",
+    "isFictitious": true
+  },
+  {
+    "id": "P-11",
+    "code": "P-11",
+    "reservationId": "R-006",
+    "customerId": "CLI-06",
+    "displayLabel": "Pasajero simulado P-11",
+    "origin": "SEED",
+    "isFictitious": true
+  },
+  {
+    "id": "P-12",
+    "code": "P-12",
+    "reservationId": "R-006",
+    "customerId": "CLI-06",
+    "displayLabel": "Pasajero simulado P-12",
+    "origin": "SEED",
+    "isFictitious": true
+  }
+]

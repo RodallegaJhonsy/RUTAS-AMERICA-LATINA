@@ -1,0 +1,9 @@
+{
+  "currency": "COP",
+  "singleSupplementApplied": false,
+  "singleSupplementRuleDescription": "Supuesto de la simulación académica: no se aplica suplemento individual inicialmente. Un pasajero individual ocupa una habitación doble al precio unitario del paquete, respetando la capacidad física real del inventario.",
+  "roomBlockingPolicy": "CONFIRMADA_Y_PENDIENTE",
+  "financialRecognitionPolicy": "SOLO_CONFIRMADA",
+  "defaultPeriodLabel": "Salida de la simulación académica (fecha por definir)",
+  "academicDisclaimer": "Simulación académica. Todos los precios, cupos, proveedores, clientes, reservas y encuestas son ficticios y no representan transacciones comerciales reales."
+}

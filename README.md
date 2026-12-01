@@ -10,16 +10,18 @@ Plataforma turística web inmersiva y sistema de información turístico (SIT) f
 ## Estado actual
 
 - **Fase 0 — Análisis, arquitectura y planificación**: completada y aprobada (`4c11971`).
-- **Fase 1 — Cimientos técnicos, sistema de diseño y estructura navegable**: completada y validada (ver [docs/fases/fase-1.md](docs/fases/fase-1.md)). Pendiente de revisión y aprobación antes de iniciar la Fase 2.
+- **Fase 1 — Experiencias públicas inmersivas (Planeta 3D, México Mágico, Perú Ancestral y 10 estaciones)**: completada y aprobada provisionalmente (`c9d3e45`).
+- **Fase 2 — Sistema de Información Turístico (SIT), lógica de negocio y persistencia local**: completada (ver [docs/fases/fase-2-sistema-informacion-turistico.md](docs/fases/fase-2-sistema-informacion-turistico.md)). Pendiente de revisión antes de iniciar la Fase 3 (Dashboard e interfaces administrativas).
 
 ## Ejecución local
 
 ```bash
 npm install
 npm run dev       # Desarrollo en http://localhost:4321
-npm run build     # Compilación de producción (Astro + Node standalone)
-npm run start     # Servidor de producción en http://127.0.0.1:4321
-npm test          # astro check + tsc + vitest + build + playwright (E2E y axe)
+npm run build     # Compilación estática de producción (Astro output: 'static', compatible con Vercel Hobby)
+npm run preview   # Vista previa local de la compilación estática
+npm run test:unit # Pruebas unitarias (Vitest)
+npm test          # astro check + tsc + vitest + build + playwright
 ```
 
 ## Experiencia y módulos
@@ -34,11 +36,11 @@ La plataforma se organiza en **7 salas** y **10 estaciones**:
 6. **Sala 6 — Simulador de cotizaciones y reservas**: cálculo automático de habitaciones y tarifas simuladas, control de cupos y cotización imprimible.
 7. **Sala 7 — Pasaporte turístico, encuesta, votación y cierre**: sellos digitales por estación, formulario de satisfacción, votación México vs. Perú y cierre institucional.
 
-## Stack tecnológico propuesto
+## Stack tecnológico actual
 
-- **Frontend y servidor**: Astro 7 (`@astrojs/node` standalone), React 19, TypeScript 6, Tailwind CSS 4, Zustand, Lucide.
-- **3D, panoramas y multimedia**: Three.js (`~0.185.1`), React Three Fiber, `@react-three/drei`, Photo Sphere Viewer 5, Sketchfab Viewer API (embebido bajo demanda), GSAP, Howler.js (encapsulado).
-- **Datos y visualización**: Prisma 7 + SQLite (`@prisma/adapter-better-sqlite3`), Recharts.
+- **Frontend y generación estática**: Astro 7 (`output: 'static'`, compatible con Vercel Hobby gratuito), React 19, TypeScript 6, Tailwind CSS 4, Zustand, Lucide.
+- **3D, mapas, panoramas y multimedia**: Three.js (`~0.185.1`), React Three Fiber, `@react-three/drei`, MapLibre GL JS, Photo Sphere Viewer 5, GSAP, Web Audio API.
+- **Sistema de Información Turístico (SIT)**: modelos TypeScript + validación Zod 4, semilla académica inmutable en JSON (`src/data/sit/`), servicios de dominio en cliente (`src/services/sit/`), persistencia local en `localStorage` (`rutas-america-latina:sit:v1`) y exportación/importación CSV y JSON.
 - **Calidad y pruebas**: Vitest, Playwright, `@axe-core/playwright`.
 
 ## Documentación

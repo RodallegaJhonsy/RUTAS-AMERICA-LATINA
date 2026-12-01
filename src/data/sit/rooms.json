@@ -1,0 +1,82 @@
+[
+  {
+    "id": "HAB-MX-01",
+    "code": "MX-D1",
+    "hotelId": "HOT-MX-01",
+    "destinationId": "DEST-MX",
+    "packageId": "MX-MAGICO",
+    "roomType": "DOBLE",
+    "capacity": 2,
+    "status": "ACTIVA"
+  },
+  {
+    "id": "HAB-MX-02",
+    "code": "MX-D2",
+    "hotelId": "HOT-MX-01",
+    "destinationId": "DEST-MX",
+    "packageId": "MX-MAGICO",
+    "roomType": "DOBLE",
+    "capacity": 2,
+    "status": "ACTIVA"
+  },
+  {
+    "id": "HAB-MX-03",
+    "code": "MX-D3",
+    "hotelId": "HOT-MX-01",
+    "destinationId": "DEST-MX",
+    "packageId": "MX-MAGICO",
+    "roomType": "DOBLE",
+    "capacity": 2,
+    "status": "ACTIVA"
+  },
+  {
+    "id": "HAB-MX-04",
+    "code": "MX-D4",
+    "hotelId": "HOT-MX-01",
+    "destinationId": "DEST-MX",
+    "packageId": "MX-MAGICO",
+    "roomType": "DOBLE",
+    "capacity": 2,
+    "status": "ACTIVA"
+  },
+  {
+    "id": "HAB-PE-01",
+    "code": "PE-D1",
+    "hotelId": "HOT-PE-01",
+    "destinationId": "DEST-PE",
+    "packageId": "PE-ANCESTRAL",
+    "roomType": "DOBLE",
+    "capacity": 2,
+    "status": "ACTIVA"
+  },
+  {
+    "id": "HAB-PE-02",
+    "code": "PE-D2",
+    "hotelId": "HOT-PE-01",
+    "destinationId": "DEST-PE",
+    "packageId": "PE-ANCESTRAL",
+    "roomType": "DOBLE",
+    "capacity": 2,
+    "status": "ACTIVA"
+  },
+  {
+    "id": "HAB-PE-03",
+    "code": "PE-D3",
+    "hotelId": "HOT-PE-01",
+    "destinationId": "DEST-PE",
+    "packageId": "PE-ANCESTRAL",
+    "roomType": "DOBLE",
+    "capacity": 2,
+    "status": "ACTIVA"
+  },
+  {
+    "id": "HAB-PE-04",
+    "code": "PE-D4",
+    "hotelId": "HOT-PE-01",
+    "destinationId": "DEST-PE",
+    "packageId": "PE-ANCESTRAL",
+    "roomType": "DOBLE",
+    "capacity": 2,
+    "status": "ACTIVA"
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "MX-MAGICO",
+    "code": "PKG-MX-01",
+    "destinationId": "DEST-MX",
+    "countryCode": "MX",
+    "name": "México Mágico: Entre culturas y tradiciones",
+    "tagline": "Historia prehispánica, patrimonio vivo y tradiciones mexicanas",
+    "durationDays": 5,
+    "durationNights": 4,
+    "pricePerPassengerCop": 4800000,
+    "maxPassengersPerDeparture": 8,
+    "singleSupplementApplied": false,
+    "singleSupplementNote": "No se aplica suplemento individual en esta simulación académica; la asignación respeta la capacidad real de las 4 habitaciones dobles.",
+    "includes": [
+      "4 noches de alojamiento en acomodación doble (hotel simulado)",
+      "Desayunos incluidos durante la estancia",
+      "Traslados internos programados según itinerario",
+      "Guía turístico en actividades señaladas",
+      "Entradas y coordinación en atractivos del circuito",
+      "Asistencia durante el viaje"
+    ],
+    "excludes": [
+      "Tiquetes aéreos internacionales",
+      "Gastos personales",
+      "Alimentación no indicada en el programa",
+      "Propinas",
+      "Actividades opcionales y extensión a Cancún"
+    ],
+    "optionalExtensions": [
+      "Extensión opcional a Cancún y Riviera Maya (cotización aparte en simulación)"
+    ],
+    "active": true
+  },
+  {
+    "id": "PE-ANCESTRAL",
+    "code": "PKG-PE-01",
+    "destinationId": "DEST-PE",
+    "countryCode": "PE",
+    "name": "Perú Ancestral: Un viaje hacia la historia de los Incas",
+    "tagline": "Legado imperial, arquitectura andina y maravilla del mundo",
+    "durationDays": 5,
+    "durationNights": 4,
+    "pricePerPassengerCop": 5600000,
+    "maxPassengersPerDeparture": 8,
+    "singleSupplementApplied": false,
+    "singleSupplementNote": "No se aplica suplemento individual en esta simulación académica; la asignación respeta la capacidad real de las 4 habitaciones dobles.",
+    "includes": [
+      "4 noches de alojamiento en acomodación doble (hotel simulado)",
+      "Desayunos incluidos durante la estancia",
+      "Traslados terrestres y ferroviarios programados",
+      "Guía especializado y coordinación de visita a Machu Picchu",
+      "Entradas a atractivos del circuito andino",
+      "Asistencia durante el viaje"
+    ],
+    "excludes": [
+      "Tiquetes aéreos internacionales",
+      "Gastos personales",
+      "Alimentación no indicada en el programa",
+      "Propinas",
+      "Servicios opcionales no descritos"
+    ],
+    "optionalExtensions": [],
+    "active": true
+  }
+]

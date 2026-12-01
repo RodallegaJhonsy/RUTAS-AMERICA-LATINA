@@ -1,0 +1,56 @@
+[
+  {
+    "id": "CLI-01",
+    "code": "CLI-01",
+    "displayLabel": "Cliente simulado 01 (Estudio base)",
+    "countryOrigin": "Colombia (simulado)",
+    "origin": "SEED",
+    "isFictitious": true,
+    "createdAt": "2026-03-01T10:00:00.000Z"
+  },
+  {
+    "id": "CLI-02",
+    "code": "CLI-02",
+    "displayLabel": "Cliente simulado 02 (Estudio base)",
+    "countryOrigin": "Colombia (simulado)",
+    "origin": "SEED",
+    "isFictitious": true,
+    "createdAt": "2026-03-01T10:05:00.000Z"
+  },
+  {
+    "id": "CLI-03",
+    "code": "CLI-03",
+    "displayLabel": "Cliente simulado 03 (Estudio base)",
+    "countryOrigin": "Colombia (simulado)",
+    "origin": "SEED",
+    "isFictitious": true,
+    "createdAt": "2026-03-01T10:10:00.000Z"
+  },
+  {
+    "id": "CLI-04",
+    "code": "CLI-04",
+    "displayLabel": "Cliente simulado 04 (Estudio base)",
+    "countryOrigin": "Colombia (simulado)",
+    "origin": "SEED",
+    "isFictitious": true,
+    "createdAt": "2026-03-01T10:15:00.000Z"
+  },
+  {
+    "id": "CLI-05",
+    "code": "CLI-05",
+    "displayLabel": "Cliente simulado 05 (Estudio base)",
+    "countryOrigin": "Colombia (simulado)",
+    "origin": "SEED",
+    "isFictitious": true,
+    "createdAt": "2026-03-01T10:20:00.000Z"
+  },
+  {
+    "id": "CLI-06",
+    "code": "CLI-06",
+    "displayLabel": "Cliente simulado 06 (Estudio base)",
+    "countryOrigin": "Colombia (simulado)",
+    "origin": "SEED",
+    "isFictitious": true,
+    "createdAt": "2026-03-01T10:25:00.000Z"
+  }
+]

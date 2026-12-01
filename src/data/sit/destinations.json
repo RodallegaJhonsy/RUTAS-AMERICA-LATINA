@@ -1,0 +1,36 @@
+[
+  {
+    "id": "DEST-MX",
+    "code": "MX",
+    "slug": "mexico-magico",
+    "name": "México Mágico: Entre culturas y tradiciones",
+    "country": "México",
+    "subtitle": "Circuito cultural, arqueológico y gastronómico",
+    "summary": "Recorrido académico de 5 días y 4 noches por la riqueza cultural, histórica y arqueológica de México, con extensión opcional a Cancún.",
+    "stations": [
+      "ciudad-de-mexico",
+      "teotihuacan",
+      "oaxaca",
+      "chichen-itza",
+      "cancun"
+    ],
+    "optionalExtension": "Extensión opcional al Caribe mexicano (Cancún), no incluida en la tarifa base del circuito."
+  },
+  {
+    "id": "DEST-PE",
+    "code": "PE",
+    "slug": "peru-ancestral",
+    "name": "Perú Ancestral: Un viaje hacia la historia de los Incas",
+    "country": "Perú",
+    "subtitle": "Ruta histórica, andina y patrimonial",
+    "summary": "Recorrido académico de 5 días y 4 noches por el legado costero, colonial y andino del Perú, culminando en la ciudadela de Machu Picchu.",
+    "stations": [
+      "lima",
+      "cusco",
+      "valle-sagrado",
+      "ollantaytambo",
+      "machu-picchu"
+    ],
+    "optionalExtension": null
+  }
+]

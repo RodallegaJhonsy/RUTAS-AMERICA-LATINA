@@ -1,0 +1,74 @@
+[
+  {
+    "id": "PROV-MX-HOT",
+    "code": "PRV-MX-01",
+    "name": "Operador Hotelero Simulado — México",
+    "category": "HOTEL",
+    "destinationId": "DEST-MX",
+    "countryCode": "MX",
+    "city": "Ciudad de México",
+    "isFictitious": true,
+    "academicNote": "Proveedor ficticio para simulación académica; los costos se consolidan en operational-costs.json sin doble contabilización.",
+    "active": true
+  },
+  {
+    "id": "PROV-MX-TRN",
+    "code": "PRV-MX-02",
+    "name": "Operador de Transporte Terrestre Simulado — México",
+    "category": "TRANSPORTE",
+    "destinationId": "DEST-MX",
+    "countryCode": "MX",
+    "city": "Ciudad de México",
+    "isFictitious": true,
+    "academicNote": "Proveedor ficticio para simulación académica.",
+    "active": true
+  },
+  {
+    "id": "PROV-MX-GUI",
+    "code": "PRV-MX-03",
+    "name": "Servicio de Guianza Cultural Simulado — México",
+    "category": "GUIA",
+    "destinationId": "DEST-MX",
+    "countryCode": "MX",
+    "city": "Oaxaca / Yucatán",
+    "isFictitious": true,
+    "academicNote": "Proveedor ficticio para simulación académica.",
+    "active": true
+  },
+  {
+    "id": "PROV-PE-HOT",
+    "code": "PRV-PE-01",
+    "name": "Operador Hotelero Simulado — Perú",
+    "category": "HOTEL",
+    "destinationId": "DEST-PE",
+    "countryCode": "PE",
+    "city": "Cusco",
+    "isFictitious": true,
+    "academicNote": "Proveedor ficticio para simulación académica; los costos se consolidan en operational-costs.json sin doble contabilización.",
+    "active": true
+  },
+  {
+    "id": "PROV-PE-TRN",
+    "code": "PRV-PE-02",
+    "name": "Operador de Transporte y Tren Turístico Simulado — Perú",
+    "category": "TRANSPORTE",
+    "destinationId": "DEST-PE",
+    "countryCode": "PE",
+    "city": "Cusco / Ollantaytambo",
+    "isFictitious": true,
+    "academicNote": "Proveedor ficticio para simulación académica.",
+    "active": true
+  },
+  {
+    "id": "PROV-PE-GUI",
+    "code": "PRV-PE-03",
+    "name": "Servicio de Guianza Patrimonial Simulado — Perú",
+    "category": "GUIA",
+    "destinationId": "DEST-PE",
+    "countryCode": "PE",
+    "city": "Cusco / Machu Picchu",
+    "isFictitious": true,
+    "academicNote": "Proveedor ficticio para simulación académica.",
+    "active": true
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "ITIN-MX-D1",
+    "packageId": "MX-MAGICO",
+    "dayNumber": 1,
+    "title": "Llegada a Ciudad de México y Centro Histórico",
+    "location": "Ciudad de México",
+    "activities": [
+      "Recepción y traslado al hotel simulado en Ciudad de México",
+      "Recorrido guiado por el Zócalo, Catedral Metropolitana y Palacio de Bellas Artes",
+      "Introducción cultural al circuito México Mágico"
+    ],
+    "mealsIncluded": ["Cena de bienvenida simulada"],
+    "overnightLocation": "Ciudad de México"
+  },
+  {
+    "id": "ITIN-MX-D2",
+    "packageId": "MX-MAGICO",
+    "dayNumber": 2,
+    "title": "Zona Arqueológica de Teotihuacán",
+    "location": "Teotihuacán",
+    "activities": [
+      "Traslado matutino a la Calzada de los Muertos",
+      "Visita interpretativa a la Pirámide del Sol y la Pirámide de la Luna",
+      "Regreso a Ciudad de México"
+    ],
+    "mealsIncluded": ["Desayuno"],
+    "overnightLocation": "Ciudad de México"
+  },
+  {
+    "id": "ITIN-MX-D3",
+    "packageId": "MX-MAGICO",
+    "dayNumber": 3,
+    "title": "Patrimonio vivo y tradiciones de Oaxaca",
+    "location": "Oaxaca",
+    "activities": [
+      "Traslado al centro histórico de Oaxaca",
+      "Visita al Templo de Santo Domingo y talleres artesanales",
+      "Recorrido gastronómico por mercados tradicionales"
+    ],
+    "mealsIncluded": ["Desayuno"],
+    "overnightLocation": "Oaxaca"
+  },
+  {
+    "id": "ITIN-MX-D4",
+    "packageId": "MX-MAGICO",
+    "dayNumber": 4,
+    "title": "Maravilla Maya en Chichén Itzá",
+    "location": "Chichén Itzá",
+    "activities": [
+      "Recorrido arqueológico por el Templo de Kukulcán y el Gran Juego de Pelota",
+      "Visita a cenote de la región y contexto de la cosmología maya"
+    ],
+    "mealsIncluded": ["Desayuno"],
+    "overnightLocation": "Yucatán"
+  },
+  {
+    "id": "ITIN-MX-D5",
+    "packageId": "MX-MAGICO",
+    "dayNumber": 5,
+    "title": "Cierre del circuito y retorno (o extensión opcional a Cancún)",
+    "location": "Ciudad de México / Cancún (opcional)",
+    "activities": [
+      "Desayuno y cierre de actividades culturales",
+      "Traslado programado de salida o enlace a extensión opcional a Cancún"
+    ],
+    "mealsIncluded": ["Desayuno"],
+    "overnightLocation": null
+  },
+  {
+    "id": "ITIN-PE-D1",
+    "packageId": "PE-ANCESTRAL",
+    "dayNumber": 1,
+    "title": "Llegada a Lima y patrimonio costero",
+    "location": "Lima",
+    "activities": [
+      "Recepción y traslado al hotel simulado en Lima",
+      "Recorrido por el Centro Histórico de Lima y Plaza Mayor",
+      "Paseo panorámico por Miraflores y Barranco"
+    ],
+    "mealsIncluded": ["Cena de bienvenida simulada"],
+    "overnightLocation": "Lima"
+  },
+  {
+    "id": "ITIN-PE-D2",
+    "packageId": "PE-ANCESTRAL",
+    "dayNumber": 2,
+    "title": "Cusco, capital histórica del Tahuantinsuyo",
+    "location": "Cusco",
+    "activities": [
+      "Traslado interno a Cusco y aclimatación",
+      "Visita a la Plaza de Armas, Qorikancha y barrio de San Blas",
+      "Recorrido por Sacsayhuamán"
+    ],
+    "mealsIncluded": ["Desayuno"],
+    "overnightLocation": "Cusco"
+  },
+  {
+    "id": "ITIN-PE-D3",
+    "packageId": "PE-ANCESTRAL",
+    "dayNumber": 3,
+    "title": "Valle Sagrado de los Incas",
+    "location": "Valle Sagrado",
+    "activities": [
+      "Recorrido por Pisac y mercados artesanales andinos",
+      "Visita a las terrazas agrícolas de Moray y salineras de Maras"
+    ],
+    "mealsIncluded": ["Desayuno"],
+    "overnightLocation": "Valle Sagrado"
+  },
+  {
+    "id": "ITIN-PE-D4",
+    "packageId": "PE-ANCESTRAL",
+    "dayNumber": 4,
+    "title": "Fortaleza de Ollantaytambo y conexión ferroviaria",
+    "location": "Ollantaytambo",
+    "activities": [
+      "Visita guiada al parque arqueológico y pueblo vivo de Ollantaytambo",
+      "Traslado ferroviario hacia Aguas Calientes (Machu Picchu Pueblo)"
+    ],
+    "mealsIncluded": ["Desayuno"],
+    "overnightLocation": "Aguas Calientes"
+  },
+  {
+    "id": "ITIN-PE-D5",
+    "packageId": "PE-ANCESTRAL",
+    "dayNumber": 5,
+    "title": "Ciudadela de Machu Picchu y cierre del circuito",
+    "location": "Machu Picchu",
+    "activities": [
+      "Ascenso y recorrido guiado por la ciudadela inca de Machu Picchu",
+      "Retorno ferroviario a Cusco y traslado de salida"
+    ],
+    "mealsIncluded": ["Desayuno"],
+    "overnightLocation": null
+  }
+]

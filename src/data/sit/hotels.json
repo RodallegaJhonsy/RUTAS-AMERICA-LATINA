@@ -1,0 +1,26 @@
+[
+  {
+    "id": "HOT-MX-01",
+    "code": "HTL-MX-01",
+    "name": "Hotel Simulado — Circuito México Mágico",
+    "destinationId": "DEST-MX",
+    "countryCode": "MX",
+    "city": "Ciudad de México",
+    "providerId": "PROV-MX-HOT",
+    "categoryLabel": "Alojamiento simulado categoría turística (4 habitaciones dobles)",
+    "isFictitious": true,
+    "academicNote": "Establecimiento ficticio de referencia académica."
+  },
+  {
+    "id": "HOT-PE-01",
+    "code": "HTL-PE-01",
+    "name": "Hotel Simulado — Circuito Perú Ancestral",
+    "destinationId": "DEST-PE",
+    "countryCode": "PE",
+    "city": "Cusco",
+    "providerId": "PROV-PE-HOT",
+    "categoryLabel": "Alojamiento simulado categoría turística (4 habitaciones dobles)",
+    "isFictitious": true,
+    "academicNote": "Establecimiento ficticio de referencia académica."
+  }
+]

@@ -24,9 +24,10 @@ Este documento define las reglas obligatorias para cualquier agente o desarrolla
   - México (5 días / 4 noches): precio COP 4.800.000, costo COP 3.650.000, 6 viajeros (3 reservas de 2 pax, 3 habitaciones dobles de 4).
   - Perú (5 días / 4 noches): precio COP 5.600.000, costo COP 4.000.000, 6 viajeros (3 reservas de 2 pax, 3 habitaciones dobles de 4).
   - Indicadores semilla: 6 reservas, 12 pasajeros, 6/8 habitaciones (75 %), ingresos COP 62.400.000, costos COP 45.900.000, margen bruto COP 16.500.000, satisfacción 4,6/5 (92 %), recomendación 100 %.
-- **Indicadores siempre calculados**: nunca hardcodear KPIs; calcularlos desde la base de datos a través de los servicios de dominio.
+- **Indicadores siempre calculados**: nunca hardcodear KPIs; calcularlos dinámicamente desde el estado del SIT (semilla JSON + persistencia local) a través de los servicios de dominio.
 - **Separación de origen**: etiquetar los registros operativos con `origin` (`SEED`, `VISITOR`, `ADMIN`) para preservar la vista original del estudio.
-- **Versiones fijadas**: respetar las restricciones de compatibilidad documentadas en `docs/fase-0/03-arquitectura.md` (en especial `three ~0.185.1`, `typescript ~6.0.3`, `prisma 7.10.x`, `react <19.4`) y evitar duplicar `three`.
+- **Arquitectura estática (Vercel Hobby)**: la aplicación compila como sitio estático (`output: 'static'`) sin base de datos externa ni servidor Node permanente. El SIT utiliza archivos JSON semilla inmutables (`src/data/sit/`), validación con Zod, servicios de dominio en cliente (`src/services/sit/`), tienda Zustand (`src/stores/sitStore.ts`) y persistencia en `localStorage` bajo el espacio de nombres exclusivo `rutas-america-latina:sit:v1`.
+- **Versiones fijadas**: respetar las restricciones de compatibilidad documentadas en `docs/fase-0/03-arquitectura.md` (en especial `three ~0.185.1`, `typescript ~6.0.3`, `react <19.4`, `zod 4.x`) y evitar duplicar `three`. No instalar Prisma, SQLite ni bases de datos externas.
 
 ## 4. Diseño, accesibilidad y rendimiento
 
