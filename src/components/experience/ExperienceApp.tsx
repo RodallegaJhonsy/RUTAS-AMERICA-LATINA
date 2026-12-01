@@ -62,6 +62,12 @@ export function ExperienceApp({
       parsed.roomId === 'mexico' ||
       parsed.roomId === 'peru');
 
+  const isSitWorkspace =
+    parsed.isValid &&
+    (parsed.roomId === 'centro-sit' ||
+      parsed.roomId === 'dashboard' ||
+      parsed.roomId === 'simulador');
+
   useEffect(() => {
     hydrateFromEnvironment();
   }, [hydrateFromEnvironment]);
@@ -132,6 +138,35 @@ export function ExperienceApp({
                 onMenuOpenChange={setMenuOpen}
                 onNavigate={navigate}
               />
+            )}
+          </Suspense>
+        </main>
+      </div>
+    );
+  }
+
+  if (isSitWorkspace) {
+    return (
+      <div className="sit-theme min-h-dvh w-full bg-[#F8FAFC] text-[#0F172A]">
+        <a href="#contenido-principal" className="skip-link">
+          Saltar al contenido principal
+        </a>
+        <main id="contenido-principal" className="min-h-dvh w-full">
+          <Suspense
+            fallback={
+              <div className="flex min-h-dvh items-center justify-center bg-[#F8FAFC] text-sm text-[#64748B]">
+                Cargando Centro SIT…
+              </div>
+            }
+          >
+            {parsed.roomId === 'centro-sit' && (
+              <SitCenterRoom onNavigate={navigate} />
+            )}
+            {parsed.roomId === 'dashboard' && (
+              <DashboardRoom onNavigate={navigate} />
+            )}
+            {parsed.roomId === 'simulador' && (
+              <SimulatorRoom onNavigate={navigate} />
             )}
           </Suspense>
         </main>

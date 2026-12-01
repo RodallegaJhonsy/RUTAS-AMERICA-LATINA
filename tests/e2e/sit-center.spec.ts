@@ -33,6 +33,21 @@ test.describe('Fase 3 — Centro SIT, Dashboard, Simulador y Sala de Cierre', ()
     await expect(page.getByText(/4,6 \/ 5/)).toBeVisible();
     await expect(page.getByText(/100 %/).first()).toBeVisible();
 
+    // 3b. Paquetes — Ambos itinerarios visibles simultáneamente e independientes
+    await page.getByRole('button', { name: 'Paquetes', exact: true }).click();
+    const mxCard = page.locator('[data-package-card="MX-MAGICO"]');
+    const peCard = page.locator('[data-package-card="PE-ANCESTRAL"]');
+    await expect(mxCard.getByText(/Día 1:/)).toBeVisible();
+    await expect(peCard.getByText(/Día 1:/)).toBeVisible();
+    // Colapsar México no debe cerrar Perú
+    await mxCard.getByRole('button', { name: /Itinerario oficial/i }).click();
+    await expect(mxCard.getByText(/Día 1:/)).toBeHidden();
+    await expect(peCard.getByText(/Día 1:/)).toBeVisible();
+    // Volver a abrir México deja ambos abiertos simultáneamente
+    await mxCard.getByRole('button', { name: /Itinerario oficial/i }).click();
+    await expect(mxCard.getByText(/Día 1:/)).toBeVisible();
+    await expect(peCard.getByText(/Día 1:/)).toBeVisible();
+
     // 4. Simulador de cotizaciones -> crear reserva confirmada (MX, 2 pax, ocupa HAB-MX-04)
     await page.getByRole('button', { name: 'Cotizaciones', exact: true }).click();
     await page

@@ -24,18 +24,18 @@ export function SitProvidersModule(): ReactElement {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-[#D9B77D]/20 bg-[#0B1C2C]/85 p-4">
-        <div className="flex items-center gap-2 text-xs text-[#C8C1B4]">
-          <Building2 className="h-4 w-4 text-[#D9B77D]" aria-hidden="true" />
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-xs">
+        <div className="flex items-center gap-2 text-xs text-[#64748B]">
+          <Building2 className="h-4 w-4 text-[#059669]" aria-hidden="true" />
           <span>
             Directorio de proveedores ficticios del estudio académico (sin relaciones comerciales reales).
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5">
           <div className="relative">
             <Search
-              className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#C8C1B4]"
+              className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#94A3B8]"
               aria-hidden="true"
             />
             <input
@@ -44,7 +44,7 @@ export function SitProvidersModule(): ReactElement {
               placeholder="Buscar proveedor o ciudad…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-48 rounded-[3px] border border-[#D9B77D]/25 bg-[#050E17] py-1.5 pl-8 pr-3 text-xs text-[#F5F0E6]"
+              className="w-52 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-2 pl-9 pr-3 text-xs text-[#0F172A] placeholder:text-[#94A3B8]"
             />
           </div>
 
@@ -52,7 +52,7 @@ export function SitProvidersModule(): ReactElement {
             aria-label="Filtrar proveedores por país"
             value={countryFilter}
             onChange={(e) => setCountryFilter(e.target.value as 'ALL' | CountryCode)}
-            className="rounded-[3px] border border-[#D9B77D]/25 bg-[#050E17] px-2.5 py-1.5 text-xs text-[#F5F0E6]"
+            className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-medium text-[#0F172A]"
           >
             <option value="ALL">Todos los países</option>
             <option value="MX">México</option>
@@ -65,7 +65,7 @@ export function SitProvidersModule(): ReactElement {
             onChange={(e) =>
               setCategoryFilter(e.target.value as 'ALL' | ProviderCategory)
             }
-            className="rounded-[3px] border border-[#D9B77D]/25 bg-[#050E17] px-2.5 py-1.5 text-xs text-[#F5F0E6]"
+            className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-medium text-[#0F172A]"
           >
             <option value="ALL">Todas las categorías</option>
             <option value="HOTEL">Alojamiento</option>
@@ -79,26 +79,24 @@ export function SitProvidersModule(): ReactElement {
         {filtered.map((prov) => (
           <article
             key={prov.id}
-            className="flex flex-col justify-between gap-3 rounded-[4px] border border-[#D9B77D]/20 bg-[#0B1C2C]/85 p-4"
+            className="flex flex-col justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs transition-shadow hover:shadow-sm"
           >
             <div className="space-y-1.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-semibold text-[#D9B77D]">
+                <span className="font-mono text-xs font-semibold text-[#059669]">
                   {prov.code}
                 </span>
-                <span className="rounded-[2px] border border-[#7AB8E8]/35 bg-[#7AB8E8]/12 px-2 py-0.5 text-[10px] font-semibold uppercase text-[#9DD0F5]">
+                <span className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-teal-700">
                   {prov.category}
                 </span>
               </div>
-              <h3 className="font-display text-sm font-semibold text-[#F5F0E6]">
-                {prov.name}
-              </h3>
-              <p className="text-xs text-[#C8C1B4]">
+              <h3 className="text-sm font-bold text-[#0F172A]">{prov.name}</h3>
+              <p className="text-xs text-[#64748B]">
                 {prov.countryCode === 'MX' ? 'México' : 'Perú'} · {prov.city}
               </p>
             </div>
 
-            <p className="border-t border-[#D9B77D]/12 pt-2.5 text-[11px] text-[#C8C1B4]">
+            <p className="border-t border-[#E2E8F0] pt-3 text-xs leading-relaxed text-[#64748B]">
               {prov.academicNote}
             </p>
           </article>

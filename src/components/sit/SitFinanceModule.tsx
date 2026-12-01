@@ -22,110 +22,97 @@ export function SitFinanceModule(): ReactElement {
 
   return (
     <div className="space-y-6">
-      {/* Fórmula explícita del margen */}
-      <section className="rounded-[4px] border border-[#D9B77D]/25 bg-[#0B1C2C]/90 p-5">
+      <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Calculator className="h-4 w-4 text-[#D9B77D]" aria-hidden="true" />
-            <h2 className="font-display text-base font-semibold text-[#F5F0E6]">
+            <Calculator className="h-4 w-4 text-[#059669]" aria-hidden="true" />
+            <h2 className="text-base font-bold text-[#0F172A]">
               Estado de resultados de la simulación académica (COP)
             </h2>
           </div>
-          <span className="text-[11px] text-[#C8C1B4]">
+          <span className="rounded-full bg-[#F1F5F9] px-3 py-0.5 text-xs font-medium text-[#475569]">
             Solo reservas confirmadas ({financial.confirmedReservations})
           </span>
         </div>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-4">
-          <div className="rounded-[3px] border border-[#D9B77D]/20 bg-[#050E17]/80 p-3.5">
-            <p className="text-[10px] uppercase tracking-[0.14em] text-[#C8C1B4]">
-              Ingresos proyectados
-            </p>
-            <p className="mt-1 font-display text-lg font-semibold text-[#E7CCA0]">
+        <div className="mt-4 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+            <p className="text-xs font-medium text-[#64748B]">Ingresos proyectados</p>
+            <p className="mt-1 text-xl font-bold text-[#059669]">
               {formatCop(financial.revenueCop)}
             </p>
           </div>
-          <div className="rounded-[3px] border border-[#7AB8E8]/25 bg-[#050E17]/80 p-3.5">
-            <p className="text-[10px] uppercase tracking-[0.14em] text-[#C8C1B4]">
-              − Costos operativos
-            </p>
-            <p className="mt-1 font-display text-lg font-semibold text-[#9DD0F5]">
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+            <p className="text-xs font-medium text-[#64748B]">− Costos operativos</p>
+            <p className="mt-1 text-xl font-bold text-[#0F172A]">
               {formatCop(financial.costCop)}
             </p>
           </div>
-          <div className="rounded-[3px] border border-[#48B882]/30 bg-[#050E17]/80 p-3.5">
-            <p className="text-[10px] uppercase tracking-[0.14em] text-[#C8C1B4]">
-              = Margen bruto
-            </p>
-            <p className="mt-1 font-display text-lg font-semibold text-[#7AE0AE]">
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
+            <p className="text-xs font-medium text-[#064E3B]">= Margen bruto</p>
+            <p className="mt-1 text-xl font-bold text-[#064E3B]">
               {formatCop(financial.grossMarginCop)}
             </p>
           </div>
-          <div className="rounded-[3px] border border-[#48B882]/30 bg-[#050E17]/80 p-3.5">
-            <p className="text-[10px] uppercase tracking-[0.14em] text-[#C8C1B4]">
-              Margen porcentual
-            </p>
-            <p className="mt-1 font-display text-lg font-semibold text-[#7AE0AE]">
+          <div className="rounded-xl border border-teal-200 bg-teal-50/50 p-4">
+            <p className="text-xs font-medium text-[#0D9488]">Margen porcentual</p>
+            <p className="mt-1 text-xl font-bold text-[#0D9488]">
               {formatPercent(financial.grossMarginPercent)}
             </p>
           </div>
         </div>
       </section>
 
-      {/* Gráfica comparativa México vs Perú */}
-      <section className="rounded-[4px] border border-[#D9B77D]/20 bg-[#0B1C2C]/85 p-5">
-        <h3 className="mb-4 font-display text-base font-semibold text-[#F5F0E6]">
+      <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
+        <h3 className="mb-4 text-base font-bold text-[#0F172A]">
           Comparación financiera: México Mágico vs. Perú Ancestral
         </h3>
         <FinancialGroupedBarChart destinations={financial.byDestination} />
       </section>
 
-      {/* Desglose de costos por paquete desde operational-costs.json */}
       <div className="grid gap-5 lg:grid-cols-2">
         {packages.map((pkg) => (
           <section
             key={pkg.id}
-            className="rounded-[4px] border border-[#D9B77D]/20 bg-[#0B1C2C]/85 p-5"
+            className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs"
           >
             <div className="mb-3 flex items-center justify-between gap-2">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D9B77D]">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#059669]">
                   Estructura unitaria · {pkg.id}
                 </p>
-                <h3 className="font-display text-sm font-semibold text-[#F5F0E6]">
-                  {pkg.name}
-                </h3>
+                <h3 className="text-sm font-bold text-[#0F172A]">{pkg.name}</h3>
               </div>
-              <span className="text-xs font-semibold text-[#7AE0AE]">
+              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
                 Margen/pax: {formatCop(pkg.unitGrossMarginCop)}
               </span>
             </div>
 
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#D9B77D]/15 text-[10px] uppercase tracking-[0.12em] text-[#C8C1B4]">
+              <thead className="border-b border-[#E2E8F0] text-[11px] font-semibold uppercase tracking-wide text-[#64748B]">
                 <tr>
-                  <th className="py-2">Rubro operativo</th>
-                  <th className="py-2 text-right">Costo / pasajero</th>
+                  <th className="py-2.5">Rubro operativo</th>
+                  <th className="py-2.5 text-right">Costo / pasajero</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#D9B77D]/10">
+              <tbody className="divide-y divide-[#E2E8F0]">
                 {pkg.costBreakdown.map((item) => (
                   <tr key={item.id}>
-                    <td className="py-2 text-[#F5F0E6]">{item.label}</td>
-                    <td className="py-2 text-right font-mono text-[#C8C1B4]">
+                    <td className="py-2.5 text-[#334155]">{item.label}</td>
+                    <td className="py-2.5 text-right font-mono text-[#475569]">
                       {formatCop(item.amountPerPassengerCop)}
                     </td>
                   </tr>
                 ))}
-                <tr className="font-semibold text-[#F5F0E6]">
-                  <td className="pt-2.5">Total costo operativo unitario</td>
-                  <td className="pt-2.5 text-right font-mono text-[#9DD0F5]">
+                <tr className="font-semibold text-[#0F172A]">
+                  <td className="pt-3 pb-1">Total costo operativo unitario</td>
+                  <td className="pt-3 pb-1 text-right font-mono text-[#0F172A]">
                     {formatCop(pkg.unitCostCop)}
                   </td>
                 </tr>
-                <tr className="font-semibold text-[#F5F0E6]">
+                <tr className="font-semibold text-[#059669]">
                   <td className="py-1">Precio de venta unitario</td>
-                  <td className="py-1 text-right font-mono text-[#E7CCA0]">
+                  <td className="py-1 text-right font-mono text-[#059669]">
                     {formatCop(pkg.pricePerPassengerCop)}
                   </td>
                 </tr>

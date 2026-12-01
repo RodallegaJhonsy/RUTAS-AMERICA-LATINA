@@ -12,8 +12,8 @@ interface StarScaleProps {
 
 function StarScale({ label, value, onChange }: StarScaleProps): ReactElement {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-[#D9B77D]/15 bg-[#050E17]/75 px-3 py-2.5">
-      <span className="text-xs text-[#F5F0E6]">{label}</span>
+    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5">
+      <span className="text-xs font-medium text-[#0F172A]">{label}</span>
       <div className="flex items-center gap-1" role="radiogroup" aria-label={label}>
         {[1, 2, 3, 4, 5].map((score) => (
           <button
@@ -23,14 +23,14 @@ function StarScale({ label, value, onChange }: StarScaleProps): ReactElement {
             aria-checked={value === score}
             aria-label={`${score} de 5`}
             onClick={() => onChange(score)}
-            className={`inline-flex h-7 w-7 items-center justify-center rounded-[2px] border text-xs transition-colors cursor-pointer ${
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border text-xs transition-colors cursor-pointer ${
               score <= value
-                ? 'border-[#D9B77D] bg-[#D9B77D]/20 text-[#E7CCA0]'
-                : 'border-[#D9B77D]/20 bg-[#081522] text-[#C8C1B4]/50 hover:border-[#D9B77D]/50'
+                ? 'border-emerald-300 bg-emerald-50 text-[#059669]'
+                : 'border-[#E2E8F0] bg-white text-[#CBD5E1] hover:border-emerald-200 hover:text-[#059669]'
             }`}
           >
             <Star
-              className="h-3.5 w-3.5"
+              className="h-4 w-4"
               fill={score <= value ? 'currentColor' : 'none'}
               aria-hidden="true"
             />
@@ -63,7 +63,7 @@ export function SitSurveysModule(): ReactElement {
     [snapshot],
   );
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: { preventDefault: () => void }) => {
     e.preventDefault();
     if (submitting) return;
     setSubmitting(true);
@@ -105,64 +105,54 @@ export function SitSurveysModule(): ReactElement {
 
   return (
     <div className="space-y-6">
-      {/* Indicadores en vivo de encuestas */}
-      <div className="grid gap-4 sm:grid-cols-4">
-        <div className="rounded-[4px] border border-[#D9B77D]/20 bg-[#0B1C2C]/85 p-4">
-          <p className="text-[10px] uppercase tracking-[0.14em] text-[#C8C1B4]">
-            Satisfacción promedio
-          </p>
-          <p className="mt-1 font-display text-2xl font-semibold text-[#E7CCA0]">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-xs">
+          <p className="text-xs font-medium text-[#64748B]">Satisfacción promedio</p>
+          <p className="mt-1 text-2xl font-bold text-[#059669]">
             {formatScore(summary.averageSatisfaction)}
           </p>
         </div>
-        <div className="rounded-[4px] border border-[#D9B77D]/20 bg-[#0B1C2C]/85 p-4">
-          <p className="text-[10px] uppercase tracking-[0.14em] text-[#C8C1B4]">
-            Índice de satisfacción
-          </p>
-          <p className="mt-1 font-display text-2xl font-semibold text-[#F5F0E6]">
+        <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-xs">
+          <p className="text-xs font-medium text-[#64748B]">Índice de satisfacción</p>
+          <p className="mt-1 text-2xl font-bold text-[#0F172A]">
             {formatPercent(summary.satisfactionIndexPercent)}
           </p>
         </div>
-        <div className="rounded-[4px] border border-[#48B882]/30 bg-[#0B1C2C]/85 p-4">
-          <p className="text-[10px] uppercase tracking-[0.14em] text-[#C8C1B4]">
-            Tasa de recomendación
-          </p>
-          <p className="mt-1 font-display text-2xl font-semibold text-[#7AE0AE]">
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 shadow-xs">
+          <p className="text-xs font-medium text-[#064E3B]">Tasa de recomendación</p>
+          <p className="mt-1 text-2xl font-bold text-[#16A34A]">
             {formatPercent(summary.recommendationRatePercent)}
           </p>
         </div>
-        <div className="rounded-[4px] border border-[#D9B77D]/20 bg-[#0B1C2C]/85 p-4">
-          <p className="text-[10px] uppercase tracking-[0.14em] text-[#C8C1B4]">
-            Encuestas registradas
-          </p>
-          <p className="mt-1 font-display text-2xl font-semibold text-[#F5F0E6]">
+        <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-xs">
+          <p className="text-xs font-medium text-[#64748B]">Encuestas registradas</p>
+          <p className="mt-1 text-2xl font-bold text-[#0F172A]">
             {summary.totalResponses}{' '}
-            <span className="text-xs font-normal text-[#C8C1B4]">
+            <span className="text-xs font-normal text-[#64748B]">
               ({summary.seedResponses} base · {summary.visitorResponses} nuevas)
             </span>
           </p>
         </div>
       </div>
 
-      {/* Formulario interactivo */}
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 rounded-[4px] border border-[#D9B77D]/25 bg-[#0B1C2C]/90 p-5"
+        className="space-y-4 rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D9B77D]">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#059669]">
               Instrumento de evaluación del estudio académico
             </p>
-            <h3 className="font-display text-base font-semibold text-[#F5F0E6]">
+            <h2 className="mt-0.5 text-base font-bold text-[#0F172A]">
               Registrar nueva encuesta de satisfacción (anónima)
-            </h3>
+            </h2>
           </div>
           <select
             aria-label="Destino evaluado"
             value={destinationId}
             onChange={(e) => setDestinationId(e.target.value)}
-            className="rounded-[3px] border border-[#D9B77D]/30 bg-[#050E17] px-3 py-1.5 text-xs text-[#F5F0E6]"
+            className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-medium text-[#0F172A]"
           >
             <option value="DEST-MX">México Mágico</option>
             <option value="DEST-PE">Perú Ancestral</option>
@@ -170,7 +160,7 @@ export function SitSurveysModule(): ReactElement {
           </select>
         </div>
 
-        <div className="grid gap-2.5 md:grid-cols-2">
+        <div className="grid gap-3 md:grid-cols-2">
           <StarScale
             label="1. Claridad de la información del paquete"
             value={q1}
@@ -199,9 +189,9 @@ export function SitSurveysModule(): ReactElement {
           onChange={setOverall}
         />
 
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[3px] border border-[#D9B77D]/15 bg-[#050E17]/75 px-3 py-2.5">
-          <span className="inline-flex items-center gap-1.5 text-xs text-[#F5F0E6]">
-            <ThumbsUp className="h-3.5 w-3.5 text-[#D9B77D]" aria-hidden="true" />
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5">
+          <span className="inline-flex items-center gap-2 text-xs font-medium text-[#0F172A]">
+            <ThumbsUp className="h-4 w-4 text-[#059669]" aria-hidden="true" />
             ¿Recomendaría Rutas de América Latina?
           </span>
           <div className="inline-flex gap-2">
@@ -211,12 +201,12 @@ export function SitSurveysModule(): ReactElement {
                 type="button"
                 onClick={() => setRecommend(choice)}
                 aria-pressed={recommend === choice}
-                className={`rounded-[3px] border px-4 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`rounded-lg border px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   recommend === choice
                     ? choice === 'SI'
-                      ? 'border-[#48B882] bg-[#48B882]/20 text-[#7AE0AE]'
-                      : 'border-[#E57373] bg-[#E57373]/20 text-[#F29D9D]'
-                    : 'border-[#D9B77D]/20 bg-[#081522] text-[#C8C1B4]'
+                      ? 'border-[#059669] bg-[#059669] text-white'
+                      : 'border-[#DC2626] bg-[#DC2626] text-white'
+                    : 'border-[#E2E8F0] bg-white text-[#475569] hover:bg-[#F1F5F9]'
                 }`}
               >
                 {choice === 'SI' ? 'Sí' : 'No'}
@@ -231,22 +221,22 @@ export function SitSurveysModule(): ReactElement {
           placeholder="Comentario o sugerencia de mejora (opcional, sin datos personales reales)"
           value={comment}
           onChange={(e) => setComment(e.target.value)}
-          className="w-full rounded-[3px] border border-[#D9B77D]/25 bg-[#050E17] p-3 text-xs text-[#F5F0E6] placeholder:text-[#C8C1B4]/50"
+          className="w-full rounded-xl border border-[#E2E8F0] bg-white p-3 text-xs text-[#0F172A] placeholder:text-[#94A3B8]"
         />
 
         {feedback && (
           <div
             role="alert"
-            className={`flex items-center gap-2 rounded-[3px] border px-3 py-2 text-xs ${
+            className={`flex items-center gap-2.5 rounded-xl border px-4 py-3 text-xs font-medium ${
               feedback.type === 'ok'
-                ? 'border-[#48B882]/45 bg-[#48B882]/12 text-[#7AE0AE]'
-                : 'border-[#E57373]/45 bg-[#E57373]/12 text-[#F29D9D]'
+                ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                : 'border-red-200 bg-red-50 text-red-700'
             }`}
           >
             {feedback.type === 'ok' ? (
-              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#16A34A]" aria-hidden="true" />
             ) : (
-              <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <AlertTriangle className="h-4 w-4 shrink-0 text-[#DC2626]" aria-hidden="true" />
             )}
             <span>{feedback.text}</span>
           </div>
@@ -256,53 +246,54 @@ export function SitSurveysModule(): ReactElement {
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-[3px] bg-[#D9B77D] px-5 py-2 text-xs font-semibold text-[#081522] hover:bg-[#E7CCA0] disabled:opacity-50 cursor-pointer"
+            className="rounded-xl bg-[#059669] px-5 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-[#047857] disabled:opacity-50 cursor-pointer"
           >
             Registrar encuesta en el SIT
           </button>
         </div>
       </form>
 
-      {/* Historial */}
-      <section className="rounded-[4px] border border-[#D9B77D]/20 bg-[#0B1C2C]/85 p-5">
-        <h3 className="font-display text-sm font-semibold text-[#F5F0E6]">
+      <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
+        <h3 className="text-sm font-bold text-[#0F172A]">
           Registros de encuestas ({snapshot.surveys.length})
         </h3>
-        <p className="mt-1 text-[11px] text-[#C8C1B4]">
+        <p className="mt-1 text-xs text-[#64748B]">
           Los 10 registros semilla (C-01 a C-10) conservan únicamente las calificaciones
           generales y recomendación del estudio original sin inventar respuestas Q1–Q4.
         </p>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[540px] text-left text-xs">
-            <thead className="border-b border-[#D9B77D]/20 text-[10px] uppercase tracking-[0.12em] text-[#C8C1B4]">
+            <thead className="border-b border-[#E2E8F0] text-[11px] font-semibold uppercase tracking-wide text-[#64748B]">
               <tr>
-                <th className="py-2 pr-3">Código</th>
-                <th className="py-2 pr-3">Origen</th>
-                <th className="py-2 pr-3">Satisfacción</th>
-                <th className="py-2 pr-3">Recomienda</th>
-                <th className="py-2">Comentario</th>
+                <th className="py-2.5 pr-3">Código</th>
+                <th className="py-2.5 pr-3">Origen</th>
+                <th className="py-2.5 pr-3">Satisfacción</th>
+                <th className="py-2.5 pr-3">Recomienda</th>
+                <th className="py-2.5">Comentario</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#D9B77D]/10">
+            <tbody className="divide-y divide-[#E2E8F0]">
               {snapshot.surveys.map((s) => (
-                <tr key={s.id}>
-                  <td className="py-2 pr-3 font-mono text-[#D9B77D]">{s.code}</td>
-                  <td className="py-2 pr-3 text-[#C8C1B4]">{s.origin}</td>
-                  <td className="py-2 pr-3 font-semibold text-[#F5F0E6]">
+                <tr key={s.id} className="hover:bg-[#F8FAFC]">
+                  <td className="py-2.5 pr-3 font-mono font-semibold text-[#059669]">
+                    {s.code}
+                  </td>
+                  <td className="py-2.5 pr-3 text-[#64748B]">{s.origin}</td>
+                  <td className="py-2.5 pr-3 font-semibold text-[#0F172A]">
                     {s.overallSatisfaction} / 5
                   </td>
-                  <td className="py-2 pr-3">
+                  <td className="py-2.5 pr-3">
                     <span
-                      className={
+                      className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                         s.wouldRecommend === 'SI'
-                          ? 'font-semibold text-[#7AE0AE]'
-                          : 'font-semibold text-[#F29D9D]'
-                      }
+                          ? 'bg-emerald-50 text-emerald-700'
+                          : 'bg-red-50 text-red-700'
+                      }`}
                     >
                       {s.wouldRecommend}
                     </span>
                   </td>
-                  <td className="py-2 text-[#C8C1B4]">
+                  <td className="py-2.5 text-[#475569]">
                     {s.improvementComment ?? '—'}
                   </td>
                 </tr>

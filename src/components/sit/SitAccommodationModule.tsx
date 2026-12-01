@@ -49,8 +49,7 @@ export function SitAccommodationModule(): ReactElement {
 
   return (
     <div className="space-y-6">
-      {/* Resumen superior por destino */}
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-5 md:grid-cols-2">
         {occupancy.byDestination.map((dest) => {
           const destRooms = snapshot.rooms.filter(
             (r) => r.destinationId === dest.destinationId,
@@ -62,19 +61,19 @@ export function SitAccommodationModule(): ReactElement {
           return (
             <section
               key={dest.destinationId}
-              className="space-y-4 rounded-[4px] border border-[#D9B77D]/20 bg-[#0B1C2C]/85 p-5"
+              className="space-y-4 rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D9B77D]">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#059669]">
                     {dest.countryCode === 'MX' ? 'México' : 'Perú'} ·{' '}
                     {formatPercent(dest.occupancyRatePercent)} ocupación
                   </p>
-                  <h3 className="font-display text-base font-semibold text-[#F5F0E6]">
+                  <h2 className="mt-0.5 text-base font-bold text-[#0F172A]">
                     {hotel?.name ?? dest.destinationName}
-                  </h3>
+                  </h2>
                 </div>
-                <span className="rounded-[2px] border border-[#D9B77D]/30 bg-[#050E17] px-2 py-0.5 text-xs text-[#E7CCA0]">
+                <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 text-xs font-semibold text-[#334155]">
                   {dest.occupiedRooms}/{dest.totalRooms} ocupadas
                 </span>
               </div>
@@ -91,35 +90,35 @@ export function SitAccommodationModule(): ReactElement {
                       type="button"
                       onClick={() => setSelectedRoomId(room.id)}
                       aria-pressed={isSelected}
-                      className={`flex flex-col gap-1.5 rounded-[4px] border p-3.5 text-left transition-all cursor-pointer ${
+                      className={`flex flex-col gap-1.5 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
                         isSelected
-                          ? 'border-[#D9B77D] bg-[#142C44] ring-1 ring-[#D9B77D]/40'
+                          ? 'border-[#059669] bg-emerald-50/40 ring-2 ring-[#059669]/20'
                           : isOccupied
-                            ? 'border-[#D48C54]/40 bg-[#1B222C]/90 hover:border-[#D9B77D]/60'
-                            : 'border-[#48B882]/40 bg-[#0A2226]/75 hover:border-[#48B882]'
+                            ? 'border-amber-200 bg-amber-50/40 hover:border-amber-300'
+                            : 'border-emerald-200 bg-emerald-50/40 hover:border-emerald-400'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-xs font-semibold text-[#F5F0E6]">
+                        <span className="font-mono text-xs font-bold text-[#0F172A]">
                           {room.id}
                         </span>
                         <BedDouble
                           className={`h-4 w-4 ${
-                            isOccupied ? 'text-[#E2B15B]' : 'text-[#48B882]'
+                            isOccupied ? 'text-[#D97706]' : 'text-[#16A34A]'
                           }`}
                           aria-hidden="true"
                         />
                       </div>
                       <span
-                        className={`text-[11px] font-semibold uppercase tracking-[0.1em] ${
-                          isOccupied ? 'text-[#F1CA7E]' : 'text-[#7AE0AE]'
+                        className={`text-xs font-semibold ${
+                          isOccupied ? 'text-amber-700' : 'text-emerald-700'
                         }`}
                       >
                         {isOccupied
                           ? `Ocupada (${blockingRes?.code})`
                           : 'Disponible'}
                       </span>
-                      <span className="text-[11px] text-[#C8C1B4]">
+                      <span className="text-[11px] text-[#64748B]">
                         {room.roomType} · Cap. {room.capacity} pax
                       </span>
                     </button>
@@ -133,19 +132,19 @@ export function SitAccommodationModule(): ReactElement {
 
       {/* Inspector de habitación seleccionada */}
       {selectedRoom && (
-        <section className="rounded-[4px] border border-[#D9B77D]/25 bg-[#0B1C2C]/90 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D9B77D]/15 pb-3">
+        <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3.5">
             <div className="flex items-center gap-2">
-              <Building2 className="h-4 w-4 text-[#D9B77D]" aria-hidden="true" />
-              <h3 className="font-display text-base font-semibold text-[#F5F0E6]">
-                Detalle de unidad habitacional: {selectedRoom.id} ({selectedRoom.code})
+              <Building2 className="h-4 w-4 text-[#059669]" aria-hidden="true" />
+              <h3 className="text-base font-bold text-[#0F172A]">
+                Detalle de habitación: {selectedRoom.id} ({selectedRoom.code})
               </h3>
             </div>
             <span
-              className={`inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-0.5 text-[11px] font-semibold uppercase ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-xs font-semibold ${
                 selectedReservation
-                  ? 'border-[#E2B15B]/45 bg-[#E2B15B]/15 text-[#F1CA7E]'
-                  : 'border-[#48B882]/45 bg-[#48B882]/15 text-[#7AE0AE]'
+                  ? 'border-amber-200 bg-amber-50 text-amber-700'
+                  : 'border-emerald-200 bg-emerald-50 text-emerald-700'
               }`}
             >
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -155,28 +154,28 @@ export function SitAccommodationModule(): ReactElement {
 
           <dl className="mt-4 grid gap-4 text-xs sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <dt className="text-[#C8C1B4]">Hotel simulado</dt>
-              <dd className="mt-0.5 font-semibold text-[#F5F0E6]">
+              <dt className="text-[#64748B]">Hotel simulado</dt>
+              <dd className="mt-0.5 font-semibold text-[#0F172A]">
                 {selectedHotel?.name ?? selectedRoom.hotelId}
               </dd>
             </div>
             <div>
-              <dt className="text-[#C8C1B4]">Tipo y capacidad</dt>
-              <dd className="mt-0.5 font-semibold text-[#F5F0E6]">
+              <dt className="text-[#64748B]">Tipo y capacidad</dt>
+              <dd className="mt-0.5 font-semibold text-[#0F172A]">
                 Habitación {selectedRoom.roomType} · Máx. {selectedRoom.capacity} pax
               </dd>
             </div>
             <div>
-              <dt className="text-[#C8C1B4]">Reserva asociada</dt>
-              <dd className="mt-0.5 font-mono text-[#E7CCA0]">
+              <dt className="text-[#64748B]">Reserva asociada</dt>
+              <dd className="mt-0.5 font-mono font-semibold text-[#059669]">
                 {selectedReservation
                   ? `${selectedReservation.code} (${selectedReservation.status})`
                   : 'Sin reserva activa'}
               </dd>
             </div>
             <div>
-              <dt className="text-[#C8C1B4]">Periodo</dt>
-              <dd className="mt-0.5 text-[#F5F0E6]">
+              <dt className="text-[#64748B]">Periodo</dt>
+              <dd className="mt-0.5 text-[#0F172A]">
                 {selectedReservation
                   ? selectedReservation.periodLabel
                   : 'Libre para nueva asignación'}
@@ -185,12 +184,12 @@ export function SitAccommodationModule(): ReactElement {
           </dl>
 
           {selectedPassengers.length > 0 && (
-            <div className="mt-4 rounded-[3px] border border-[#D9B77D]/15 bg-[#050E17]/75 p-3 text-xs">
-              <p className="inline-flex items-center gap-1.5 font-semibold text-[#D9B77D]">
-                <Users className="h-3.5 w-3.5" aria-hidden="true" />
+            <div className="mt-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-xs">
+              <p className="inline-flex items-center gap-1.5 font-semibold text-[#064E3B]">
+                <Users className="h-3.5 w-3.5 text-[#059669]" aria-hidden="true" />
                 Pasajeros asignados ({selectedPassengers.length})
               </p>
-              <p className="mt-1 text-[#C8C1B4]">
+              <p className="mt-1 text-[#475569]">
                 {selectedPassengers.map((p) => p.displayLabel).join(' · ')}
               </p>
             </div>

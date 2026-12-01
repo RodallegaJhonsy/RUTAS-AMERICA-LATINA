@@ -30,14 +30,12 @@ export function SitReservationsModule(): ReactElement {
   const [statusFilter, setStatusFilter] = useState<'ALL' | ReservationStatus>('ALL');
   const [showNewForm, setShowNewForm] = useState(false);
 
-  // Formulario de nueva reserva simulada
   const [newPkgId, setNewPkgId] = useState('MX-MAGICO');
   const [newPax, setNewPax] = useState(2);
   const [newCustomerLabel, setNewCustomerLabel] = useState('');
   const [newStatus, setNewStatus] = useState<'PENDIENTE' | 'CONFIRMADA'>('PENDIENTE');
   const [newNotes, setNewNotes] = useState('');
 
-  // Estados de interacción y diálogos
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'error'; text: string } | null>(null);
   const [cancelTarget, setCancelTarget] = useState<Reservation | null>(null);
   const [voucherTarget, setVoucherTarget] = useState<Reservation | null>(null);
@@ -132,12 +130,12 @@ export function SitReservationsModule(): ReactElement {
 
   return (
     <div className="space-y-5">
-      {/* Barra de herramientas */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-[#D9B77D]/20 bg-[#0B1C2C]/85 p-4">
-        <div className="flex flex-wrap items-center gap-2">
+      {/* Barra de búsqueda, filtros y acciones */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-xs">
+        <div className="flex flex-wrap items-center gap-2.5">
           <div className="relative">
             <Search
-              className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[#C8C1B4]"
+              className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#94A3B8]"
               aria-hidden="true"
             />
             <input
@@ -146,7 +144,7 @@ export function SitReservationsModule(): ReactElement {
               placeholder="Buscar código, cliente o hab…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-52 rounded-[3px] border border-[#D9B77D]/25 bg-[#050E17] py-1.5 pl-8 pr-3 text-xs text-[#F5F0E6] placeholder:text-[#C8C1B4]/50"
+              className="w-56 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] py-2 pl-9 pr-3 text-xs text-[#0F172A] placeholder:text-[#94A3B8]"
             />
           </div>
 
@@ -154,7 +152,7 @@ export function SitReservationsModule(): ReactElement {
             aria-label="Filtrar reservas por destino"
             value={countryFilter}
             onChange={(e) => setCountryFilter(e.target.value as 'ALL' | CountryCode)}
-            className="rounded-[3px] border border-[#D9B77D]/25 bg-[#050E17] px-2.5 py-1.5 text-xs text-[#F5F0E6]"
+            className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-medium text-[#0F172A]"
           >
             <option value="ALL">Todos los destinos</option>
             <option value="MX">México</option>
@@ -167,7 +165,7 @@ export function SitReservationsModule(): ReactElement {
             onChange={(e) =>
               setStatusFilter(e.target.value as 'ALL' | ReservationStatus)
             }
-            className="rounded-[3px] border border-[#D9B77D]/25 bg-[#050E17] px-2.5 py-1.5 text-xs text-[#F5F0E6]"
+            className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-medium text-[#0F172A]"
           >
             <option value="ALL">Todos los estados</option>
             <option value="CONFIRMADA">Confirmada</option>
@@ -180,15 +178,15 @@ export function SitReservationsModule(): ReactElement {
           <button
             type="button"
             onClick={handleDownloadCsv}
-            className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#D9B77D]/30 bg-[#081522] px-3 py-1.5 text-xs text-[#F5F0E6] hover:border-[#D9B77D] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-medium text-[#334155] hover:bg-[#F8FAFC] hover:text-[#0F172A] cursor-pointer"
           >
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <Download className="h-3.5 w-3.5 text-[#059669]" aria-hidden="true" />
             Exportar CSV
           </button>
           <button
             type="button"
             onClick={() => setShowNewForm((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 rounded-[3px] bg-[#D9B77D] px-3.5 py-1.5 text-xs font-semibold text-[#081522] hover:bg-[#E7CCA0] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#059669] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#047857] cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             {showNewForm ? 'Cerrar formulario' : 'Nueva reserva simulada'}
@@ -198,23 +196,23 @@ export function SitReservationsModule(): ReactElement {
 
       {/* Formulario inline de nueva reserva */}
       {showNewForm && (
-        <section className="space-y-4 rounded-[4px] border border-[#D9B77D]/35 bg-[#0D2134] p-5">
-          <div className="flex items-center justify-between">
-            <h3 className="font-display text-base font-semibold text-[#F5F0E6]">
+        <section className="space-y-4 rounded-xl border border-emerald-200 bg-white p-5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-sm font-semibold text-[#0F172A]">
               Registrar nueva reserva simulada (sin datos personales reales)
-            </h3>
-            <span className="text-[11px] text-[#D9B77D]">
+            </h2>
+            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700">
               Validación anti-sobreventa activa
             </span>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
             <label className="space-y-1 text-xs">
-              <span className="text-[#C8C1B4]">Paquete</span>
+              <span className="font-medium text-[#334155]">Paquete</span>
               <select
                 value={newPkgId}
                 onChange={(e) => setNewPkgId(e.target.value)}
-                className="w-full rounded-[3px] border border-[#D9B77D]/25 bg-[#050E17] px-2.5 py-2 text-xs text-[#F5F0E6]"
+                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#0F172A]"
               >
                 {snapshot.packages.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -225,37 +223,37 @@ export function SitReservationsModule(): ReactElement {
             </label>
 
             <label className="space-y-1 text-xs">
-              <span className="text-[#C8C1B4]">Pasajeros</span>
+              <span className="font-medium text-[#334155]">Pasajeros</span>
               <input
                 type="number"
                 min={1}
                 max={8}
                 value={newPax}
                 onChange={(e) => setNewPax(Number.parseInt(e.target.value, 10) || 1)}
-                className="w-full rounded-[3px] border border-[#D9B77D]/25 bg-[#050E17] px-2.5 py-2 text-xs text-[#F5F0E6]"
+                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#0F172A]"
               />
             </label>
 
             <label className="space-y-1 text-xs">
-              <span className="text-[#C8C1B4]">Cliente ficticio</span>
+              <span className="font-medium text-[#334155]">Cliente ficticio</span>
               <input
                 type="text"
                 maxLength={80}
                 placeholder="Ej. Cliente simulado 07"
                 value={newCustomerLabel}
                 onChange={(e) => setNewCustomerLabel(e.target.value)}
-                className="w-full rounded-[3px] border border-[#D9B77D]/25 bg-[#050E17] px-2.5 py-2 text-xs text-[#F5F0E6]"
+                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#0F172A]"
               />
             </label>
 
             <label className="space-y-1 text-xs">
-              <span className="text-[#C8C1B4]">Estado inicial</span>
+              <span className="font-medium text-[#334155]">Estado inicial</span>
               <select
                 value={newStatus}
                 onChange={(e) =>
                   setNewStatus(e.target.value as 'PENDIENTE' | 'CONFIRMADA')
                 }
-                className="w-full rounded-[3px] border border-[#D9B77D]/25 bg-[#050E17] px-2.5 py-2 text-xs text-[#F5F0E6]"
+                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#0F172A]"
               >
                 <option value="PENDIENTE">Pendiente</option>
                 <option value="CONFIRMADA">Confirmada</option>
@@ -270,12 +268,12 @@ export function SitReservationsModule(): ReactElement {
               placeholder="Notas operativas de la simulación (opcional)"
               value={newNotes}
               onChange={(e) => setNewNotes(e.target.value)}
-              className="flex-1 rounded-[3px] border border-[#D9B77D]/25 bg-[#050E17] px-3 py-2 text-xs text-[#F5F0E6]"
+              className="flex-1 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#0F172A]"
             />
             <button
               type="button"
               onClick={handleCreate}
-              className="rounded-[3px] bg-[#48B882] px-4 py-2 text-xs font-semibold text-[#050E17] hover:bg-[#62CC98] cursor-pointer"
+              className="rounded-lg bg-[#059669] px-4 py-2 text-xs font-semibold text-white hover:bg-[#047857] cursor-pointer"
             >
               Guardar reserva simulada
             </button>
@@ -286,85 +284,87 @@ export function SitReservationsModule(): ReactElement {
       {feedback && (
         <div
           role="alert"
-          className={`flex items-center gap-2 rounded-[4px] border px-4 py-3 text-xs ${
+          className={`flex items-center gap-2.5 rounded-xl border px-4 py-3 text-xs font-medium ${
             feedback.type === 'ok'
-              ? 'border-[#48B882]/45 bg-[#48B882]/12 text-[#7AE0AE]'
-              : 'border-[#E57373]/45 bg-[#E57373]/12 text-[#F29D9D]'
+              ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+              : 'border-red-200 bg-red-50 text-red-700'
           }`}
         >
           {feedback.type === 'ok' ? (
-            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#16A34A]" aria-hidden="true" />
           ) : (
-            <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <AlertTriangle className="h-4 w-4 shrink-0 text-[#DC2626]" aria-hidden="true" />
           )}
           <span>{feedback.text}</span>
         </div>
       )}
 
-      {/* Tabla de reservas */}
-      <div className="overflow-x-auto rounded-[4px] border border-[#D9B77D]/20 bg-[#0B1C2C]/85">
-        <table className="w-full min-w-[820px] text-left text-xs">
-          <thead className="border-b border-[#D9B77D]/20 bg-[#050E17]/70 text-[11px] uppercase tracking-[0.12em] text-[#C8C1B4]">
+      {/* Tabla moderna de reservas */}
+      <div className="overflow-x-auto rounded-xl border border-[#E2E8F0] bg-white shadow-xs">
+        <table className="w-full min-w-[840px] text-left text-xs">
+          <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-wide text-[#64748B]">
             <tr>
-              <th className="px-4 py-3">Código</th>
-              <th className="px-4 py-3">Cliente ficticio</th>
-              <th className="px-4 py-3">Destino / Paquete</th>
-              <th className="px-4 py-3">Pax</th>
-              <th className="px-4 py-3">Habitaciones</th>
-              <th className="px-4 py-3">Importe COP</th>
-              <th className="px-4 py-3">Estado</th>
-              <th className="px-4 py-3 text-right">Acciones</th>
+              <th className="px-4 py-3.5">Código</th>
+              <th className="px-4 py-3.5">Cliente ficticio</th>
+              <th className="px-4 py-3.5">Destino / Paquete</th>
+              <th className="px-4 py-3.5">Pax</th>
+              <th className="px-4 py-3.5">Habitaciones</th>
+              <th className="px-4 py-3.5">Importe COP</th>
+              <th className="px-4 py-3.5">Estado</th>
+              <th className="px-4 py-3.5 text-right">Acciones</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#D9B77D]/10">
+          <tbody className="divide-y divide-[#E2E8F0]">
             {filteredReservations.map((res) => {
               const customer = customerMap.get(res.customerId);
               const dest = destMap.get(res.destinationId);
               const statusMeta = getReservationStatusMeta(res.status);
 
               return (
-                <tr key={res.id} className="hover:bg-[#142C44]/40">
-                  <td className="px-4 py-3 font-mono font-semibold text-[#D9B77D]">
+                <tr key={res.id} className="transition-colors hover:bg-[#F8FAFC]">
+                  <td className="px-4 py-3.5 font-mono font-semibold text-[#059669]">
                     {res.code}
-                    <span className="ml-1.5 text-[10px] font-normal text-[#C8C1B4]">
+                    <span className="ml-1.5 font-sans text-[10px] font-medium text-[#94A3B8]">
                       ({res.origin})
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-[#F5F0E6]">
+                  <td className="px-4 py-3.5 font-medium text-[#0F172A]">
                     {customer?.displayLabel ?? res.customerId}
                   </td>
-                  <td className="px-4 py-3">
-                    <span className="font-medium text-[#F5F0E6]">
+                  <td className="px-4 py-3.5">
+                    <span className="font-semibold text-[#0F172A]">
                       {dest?.country ?? res.destinationId}
                     </span>
-                    <span className="block text-[11px] text-[#C8C1B4]">
+                    <span className="block text-[11px] text-[#64748B]">
                       {res.packageId}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-[#F5F0E6]">{res.passengerCount}</td>
-                  <td className="px-4 py-3 font-mono text-[11px] text-[#E7CCA0]">
+                  <td className="px-4 py-3.5 font-medium text-[#0F172A]">
+                    {res.passengerCount}
+                  </td>
+                  <td className="px-4 py-3.5 font-mono text-xs text-[#475569]">
                     {res.assignedRoomIds.length > 0
                       ? res.assignedRoomIds.join(', ')
                       : 'Liberadas'}
                   </td>
-                  <td className="px-4 py-3 font-semibold text-[#F5F0E6]">
+                  <td className="px-4 py-3.5 font-semibold text-[#0F172A]">
                     {formatCop(res.totalPriceCop)}
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3.5">
                     <span
-                      className={`inline-flex items-center gap-1.5 rounded-[2px] border px-2 py-0.5 text-[10px] font-semibold uppercase ${statusMeta.badgeClass}`}
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${statusMeta.badgeClass}`}
                     >
                       <span className={`h-1.5 w-1.5 rounded-full ${statusMeta.dotClass}`} />
                       {statusMeta.label}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-right">
+                  <td className="px-4 py-3.5 text-right">
                     <div className="inline-flex items-center gap-1.5">
                       {res.status === 'PENDIENTE' && (
                         <button
                           type="button"
                           onClick={() => handleConfirm(res.id)}
-                          className="rounded-[2px] border border-[#48B882]/45 bg-[#48B882]/15 px-2 py-1 text-[11px] font-medium text-[#7AE0AE] hover:bg-[#48B882]/25 cursor-pointer"
+                          className="rounded-lg bg-[#059669] px-2.5 py-1.5 text-xs font-medium text-white hover:bg-[#047857] cursor-pointer"
                         >
                           Confirmar
                         </button>
@@ -373,7 +373,7 @@ export function SitReservationsModule(): ReactElement {
                         <button
                           type="button"
                           onClick={() => setCancelTarget(res)}
-                          className="rounded-[2px] border border-[#E57373]/40 bg-[#E57373]/10 px-2 py-1 text-[11px] font-medium text-[#F29D9D] hover:bg-[#E57373]/25 cursor-pointer"
+                          className="rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-medium text-red-700 hover:bg-red-100 cursor-pointer"
                         >
                           Cancelar
                         </button>
@@ -382,9 +382,9 @@ export function SitReservationsModule(): ReactElement {
                         type="button"
                         onClick={() => setVoucherTarget(res)}
                         title="Ver comprobante imprimible"
-                        className="inline-flex items-center gap-1 rounded-[2px] border border-[#D9B77D]/30 bg-[#081522] px-2 py-1 text-[11px] text-[#F5F0E6] hover:border-[#D9B77D] cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-medium text-[#334155] hover:bg-[#F8FAFC] hover:text-[#0F172A] cursor-pointer"
                       >
-                        <Printer className="h-3 w-3" aria-hidden="true" />
+                        <Printer className="h-3.5 w-3.5 text-[#059669]" aria-hidden="true" />
                         Comprobante
                       </button>
                     </div>
@@ -394,7 +394,7 @@ export function SitReservationsModule(): ReactElement {
             })}
             {filteredReservations.length === 0 && (
               <tr>
-                <td colSpan={8} className="px-4 py-8 text-center text-xs text-[#C8C1B4]">
+                <td colSpan={8} className="px-4 py-10 text-center text-sm text-[#64748B]">
                   No hay reservas que coincidan con los filtros actuales.
                 </td>
               </tr>
@@ -409,18 +409,18 @@ export function SitReservationsModule(): ReactElement {
           role="dialog"
           aria-modal="true"
           aria-labelledby="cancel-dialog-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-[2px]"
         >
-          <div className="w-full max-w-md space-y-4 rounded-[4px] border border-[#E57373]/45 bg-[#081522] p-6 shadow-2xl">
-            <div className="flex items-center gap-2 text-[#F29D9D]">
+          <div className="w-full max-w-md space-y-4 rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xl">
+            <div className="flex items-center gap-2.5 text-[#DC2626]">
               <XCircle className="h-5 w-5" aria-hidden="true" />
-              <h3 id="cancel-dialog-title" className="font-display text-base font-semibold">
+              <h3 id="cancel-dialog-title" className="text-base font-bold text-[#0F172A]">
                 Confirmar cancelación de reserva {cancelTarget.code}
               </h3>
             </div>
-            <p className="text-xs leading-relaxed text-[#C8C1B4]">
+            <p className="text-xs leading-relaxed text-[#475569]">
               Al cancelar esta reserva se liberarán de inmediato las habitaciones{' '}
-              <strong className="text-[#F5F0E6]">
+              <strong className="text-[#0F172A]">
                 {cancelTarget.assignedRoomIds.join(', ') || 'asignadas'}
               </strong>{' '}
               y se recalcularán los indicadores financieros y de ocupación del Dashboard.
@@ -429,14 +429,14 @@ export function SitReservationsModule(): ReactElement {
               <button
                 type="button"
                 onClick={() => setCancelTarget(null)}
-                className="rounded-[3px] border border-[#D9B77D]/30 px-3.5 py-1.5 text-xs text-[#C8C1B4] hover:text-[#F5F0E6] cursor-pointer"
+                className="rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-medium text-[#475569] hover:bg-[#F8FAFC] cursor-pointer"
               >
                 Mantener reserva
               </button>
               <button
                 type="button"
                 onClick={handleCancelConfirmed}
-                className="rounded-[3px] bg-[#E57373] px-3.5 py-1.5 text-xs font-semibold text-[#050E17] hover:bg-[#EE8E8E] cursor-pointer"
+                className="rounded-lg bg-[#DC2626] px-4 py-2 text-xs font-semibold text-white hover:bg-red-700 cursor-pointer"
               >
                 Sí, cancelar y liberar cupo
               </button>
@@ -451,66 +451,66 @@ export function SitReservationsModule(): ReactElement {
           role="dialog"
           aria-modal="true"
           aria-labelledby="voucher-dialog-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-[2px]"
         >
-          <div className="w-full max-w-xl space-y-4 rounded-[4px] border border-[#D9B77D]/45 bg-[#081522] p-6 shadow-2xl">
-            <div className="flex items-start justify-between gap-3 border-b border-[#D9B77D]/20 pb-3">
+          <div className="w-full max-w-xl space-y-4 rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xl">
+            <div className="flex items-start justify-between gap-3 border-b border-[#E2E8F0] pb-4">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#D9B77D]">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#059669]">
                   {snapshot.agency.name} · {snapshot.agency.slogan}
                 </p>
-                <h3 id="voucher-dialog-title" className="font-display text-lg font-semibold text-[#F5F0E6]">
+                <h3 id="voucher-dialog-title" className="mt-0.5 text-lg font-bold text-[#0F172A]">
                   Comprobante de Reserva Simulada · {voucherTarget.code}
                 </h3>
               </div>
-              <span className="rounded-[2px] border border-[#D9B77D]/40 px-2 py-0.5 text-[10px] font-semibold uppercase text-[#D9B77D]">
+              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
                 {voucherTarget.status}
               </span>
             </div>
 
-            <dl className="grid gap-2 text-xs sm:grid-cols-2">
+            <dl className="grid gap-3 text-xs sm:grid-cols-2">
               <div>
-                <dt className="text-[#C8C1B4]">Paquete</dt>
-                <dd className="font-semibold text-[#F5F0E6]">
+                <dt className="text-[#64748B]">Paquete</dt>
+                <dd className="mt-0.5 font-semibold text-[#0F172A]">
                   {pkgMap.get(voucherTarget.packageId)?.name ?? voucherTarget.packageId}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#C8C1B4]">Cliente ficticio</dt>
-                <dd className="font-semibold text-[#F5F0E6]">
+                <dt className="text-[#64748B]">Cliente ficticio</dt>
+                <dd className="mt-0.5 font-semibold text-[#0F172A]">
                   {customerMap.get(voucherTarget.customerId)?.displayLabel ??
                     voucherTarget.customerId}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#C8C1B4]">Pasajeros</dt>
-                <dd className="text-[#F5F0E6]">
+                <dt className="text-[#64748B]">Pasajeros</dt>
+                <dd className="mt-0.5 font-medium text-[#0F172A]">
                   {voucherTarget.passengerCount} ({voucherTarget.passengerIds.join(', ')})
                 </dd>
               </div>
               <div>
-                <dt className="text-[#C8C1B4]">Habitaciones asignadas</dt>
-                <dd className="text-[#F5F0E6]">
+                <dt className="text-[#64748B]">Habitaciones asignadas</dt>
+                <dd className="mt-0.5 font-mono text-[#0F172A]">
                   {voucherTarget.assignedRoomIds.join(', ') || 'Liberadas'}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#C8C1B4]">Salida / Periodo</dt>
-                <dd className="text-[#F5F0E6]">
+                <dt className="text-[#64748B]">Salida / Periodo</dt>
+                <dd className="mt-0.5 text-[#0F172A]">
                   {voucherTarget.startDate
                     ? formatIsoDateShort(voucherTarget.startDate)
                     : voucherTarget.periodLabel}
                 </dd>
               </div>
               <div>
-                <dt className="text-[#C8C1B4]">Importe total simulado</dt>
-                <dd className="font-display text-base font-semibold text-[#E7CCA0]">
+                <dt className="text-[#64748B]">Importe total simulado</dt>
+                <dd className="mt-0.5 text-base font-bold text-[#059669]">
                   {formatCop(voucherTarget.totalPriceCop)}
                 </dd>
               </div>
             </dl>
 
-            <p className="rounded-[3px] border border-[#D9B77D]/25 bg-[#050E17] p-3 text-[11px] text-[#C8C1B4]">
+            <p className="rounded-xl bg-[#F8FAFC] p-3 text-xs text-[#64748B]">
               {snapshot.agency.academicSimulationDisclaimer}
             </p>
 
@@ -518,14 +518,14 @@ export function SitReservationsModule(): ReactElement {
               <button
                 type="button"
                 onClick={() => setVoucherTarget(null)}
-                className="rounded-[3px] border border-[#D9B77D]/30 px-3.5 py-1.5 text-xs text-[#C8C1B4] hover:text-[#F5F0E6] cursor-pointer"
+                className="rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-medium text-[#475569] hover:bg-[#F8FAFC] cursor-pointer"
               >
                 Cerrar
               </button>
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 rounded-[3px] bg-[#D9B77D] px-3.5 py-1.5 text-xs font-semibold text-[#081522] hover:bg-[#E7CCA0] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#059669] px-4 py-2 text-xs font-semibold text-white hover:bg-[#047857] cursor-pointer"
               >
                 <Printer className="h-3.5 w-3.5" aria-hidden="true" />
                 Imprimir comprobante

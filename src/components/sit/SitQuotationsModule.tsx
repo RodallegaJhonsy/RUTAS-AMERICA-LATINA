@@ -4,6 +4,8 @@ import {
   ArrowRight,
   BedDouble,
   CheckCircle2,
+  Minus,
+  Plus,
   Printer,
   Users,
 } from 'lucide-react';
@@ -109,7 +111,10 @@ export function SitQuotationsModule({
     });
   };
 
-  const handleConvert = (quotationId: string, status: 'PENDIENTE' | 'CONFIRMADA') => {
+  const handleConvert = (
+    quotationId: string,
+    status: 'PENDIENTE' | 'CONFIRMADA',
+  ) => {
     setFeedback(null);
     const res = convertQuotationToReservation(quotationId, {
       status,
@@ -128,259 +133,315 @@ export function SitQuotationsModule({
 
   return (
     <div className="space-y-6">
-      {/* Paso 1: Selección de destino */}
-      <section className="space-y-3">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D9B77D]">
-          Paso 1 · Selección del paquete turístico
-        </p>
-        <div className="grid gap-4 md:grid-cols-2">
-          {packages.map((pkg) => {
-            const media = DESTINATION_MEDIA[pkg.countryCode];
-            const isSelected = pkg.id === selectedPkg.id;
-            return (
-              <button
-                key={pkg.id}
-                type="button"
-                onClick={() => {
-                  setSelectedPackageId(pkg.id);
-                  setFeedback(null);
-                }}
-                aria-pressed={isSelected}
-                className={`flex overflow-hidden rounded-[4px] border text-left transition-all cursor-pointer ${
-                  isSelected
-                    ? 'border-[#D9B77D] bg-[#142C44]'
-                    : 'border-[#D9B77D]/20 bg-[#0B1C2C]/80 hover:border-[#D9B77D]/50'
-                }`}
-              >
-                <img
-                  src={media.hero}
-                  alt={media.alt}
-                  className="h-32 w-32 shrink-0 object-cover sm:w-36"
-                />
-                <div className="flex flex-1 flex-col justify-between p-3.5">
-                  <div>
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D9B77D]">
-                      {pkg.durationDays} días / {pkg.durationNights} noches
-                    </span>
-                    <h3 className="mt-0.5 font-display text-sm font-semibold text-[#F5F0E6]">
-                      {pkg.name}
-                    </h3>
-                  </div>
-                  <div className="flex items-center justify-between pt-2">
-                    <span className="font-display text-base font-semibold text-[#E7CCA0]">
-                      {formatCop(pkg.pricePerPassengerCop)}
-                    </span>
-                    <span className="text-[11px] text-[#C8C1B4]">
-                      {pkg.availableRooms}/{pkg.totalRooms} hab. libres (base)
-                    </span>
-                  </div>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Pasos 2 y 3: Configuración y Resumen en vivo */}
-      <div className="grid gap-5 lg:grid-cols-12">
-        <section className="space-y-4 rounded-[4px] border border-[#D9B77D]/20 bg-[#0B1C2C]/85 p-5 lg:col-span-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D9B77D]">
-            Paso 2 · Configuración de la cotización
-          </p>
-
-          <div className="space-y-2">
-            <label
-              htmlFor="sit-quote-pax"
-              className="block text-xs font-medium text-[#F5F0E6]"
+      {/* Indicador de pasos */}
+      <ol className="grid grid-cols-2 gap-2 rounded-xl border border-[#E2E8F0] bg-white p-3 text-xs shadow-xs sm:grid-cols-4">
+        {[
+          { num: 1, label: 'Destino', active: true },
+          { num: 2, label: 'Configuración', active: true },
+          { num: 3, label: 'Resumen tarifario', active: true },
+          { num: 4, label: 'Reserva simulada', active: Boolean(latestQuotation) },
+        ].map((step) => (
+          <li
+            key={step.num}
+            className="flex items-center gap-2 rounded-lg px-2 py-1"
+          >
+            <span
+              className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
+                step.active
+                  ? 'bg-[#059669] text-white'
+                  : 'bg-[#F1F5F9] text-[#64748B]'
+              }`}
             >
-              Cantidad de pasajeros (1 a {selectedPkg.maxPassengersPerDeparture})
-            </label>
-            <div className="flex items-center gap-3">
-              <input
-                id="sit-quote-pax"
-                type="number"
-                min={1}
-                max={selectedPkg.maxPassengersPerDeparture}
-                value={passengerCount}
-                onChange={(e) => {
-                  const val = Number.parseInt(e.target.value, 10);
-                  setPassengerCount(Number.isFinite(val) ? Math.max(1, val) : 1);
-                }}
-                className="w-28 rounded-[3px] border border-[#D9B77D]/30 bg-[#050E17] px-3 py-2 text-sm text-[#F5F0E6]"
-              />
-              <span className="text-xs text-[#C8C1B4]">
-                Requiere <strong className="text-[#F5F0E6]">{roomsRequired}</strong>{' '}
-                habitación(es) doble(s)
-              </span>
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <p className="text-xs font-medium text-[#F5F0E6]">
-              Salida turística de la simulación
-            </p>
-            <div className="grid gap-2 sm:grid-cols-2">
-              <button
-                type="button"
-                onClick={() => setPeriodMode('BASE')}
-                className={`rounded-[3px] border px-3 py-2 text-left text-xs transition-colors cursor-pointer ${
-                  periodMode === 'BASE'
-                    ? 'border-[#D9B77D] bg-[#142C44] text-[#F5F0E6]'
-                    : 'border-[#D9B77D]/20 bg-[#050E17] text-[#C8C1B4]'
-                }`}
-              >
-                <p className="font-semibold">Salida base del estudio</p>
-                <p className="mt-0.5 text-[11px] opacity-80">
-                  Respeta las 3 habitaciones ya ocupadas en semilla
-                </p>
-              </button>
-              <button
-                type="button"
-                onClick={() => setPeriodMode('DEMO')}
-                className={`rounded-[3px] border px-3 py-2 text-left text-xs transition-colors cursor-pointer ${
-                  periodMode === 'DEMO'
-                    ? 'border-[#D9B77D] bg-[#142C44] text-[#F5F0E6]'
-                    : 'border-[#D9B77D]/20 bg-[#050E17] text-[#C8C1B4]'
-                }`}
-              >
-                <p className="font-semibold">Salida demostrativa adicional</p>
-                <p className="mt-0.5 text-[11px] opacity-80">
-                  Escenario separado (4 habitaciones libres)
-                </p>
-              </button>
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <label
-              htmlFor="sit-quote-notes"
-              className="block text-xs font-medium text-[#F5F0E6]"
+              {step.num}
+            </span>
+            <span
+              className={`font-medium ${
+                step.active ? 'text-[#0F172A]' : 'text-[#64748B]'
+              }`}
             >
-              Notas de la simulación (opcional, sin datos personales reales)
-            </label>
-            <input
-              id="sit-quote-notes"
-              type="text"
-              maxLength={240}
-              placeholder="Ej. Consulta demostrativa de grupo universitario"
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              className="w-full rounded-[3px] border border-[#D9B77D]/25 bg-[#050E17] px-3 py-2 text-xs text-[#F5F0E6] placeholder:text-[#C8C1B4]/50"
-            />
-          </div>
+              {step.label}
+            </span>
+          </li>
+        ))}
+      </ol>
 
-          {!hasCapacity && (
-            <div className="flex items-start gap-2 rounded-[3px] border border-[#E57373]/40 bg-[#E57373]/10 p-3 text-xs text-[#F29D9D]">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>
-                Sin cupo suficiente en esta salida ({availableRoomsForPeriod.length}{' '}
-                habitación(es) / {availableCapacityPax} cupo(s) disponibles). Reduce los
-                pasajeros, cancela una reserva existente o selecciona la salida demostrativa
-                adicional.
-              </span>
+      {/* Layout moderno de 2 columnas: izquierda pasos 1-2, derecha resumen sticky */}
+      <div className="grid items-start gap-6 lg:grid-cols-12">
+        <div className="space-y-5 lg:col-span-7">
+          {/* Paso 1: Destino */}
+          <section className="space-y-3 rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
+            <h2 className="text-sm font-semibold text-[#0F172A]">
+              1. Selecciona el paquete turístico
+            </h2>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {packages.map((pkg) => {
+                const media = DESTINATION_MEDIA[pkg.countryCode];
+                const isSelected = pkg.id === selectedPkg.id;
+                return (
+                  <button
+                    key={pkg.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedPackageId(pkg.id);
+                      setFeedback(null);
+                    }}
+                    aria-pressed={isSelected}
+                    className={`overflow-hidden rounded-xl border text-left transition-all cursor-pointer ${
+                      isSelected
+                        ? 'border-[#059669] bg-emerald-50/40 ring-2 ring-[#059669]/20'
+                        : 'border-[#E2E8F0] bg-white hover:border-emerald-300'
+                    }`}
+                  >
+                    <div className="relative h-28 w-full overflow-hidden">
+                      <img
+                        src={media.hero}
+                        alt={media.alt}
+                        className="h-full w-full object-cover"
+                      />
+                      <span className="absolute left-2.5 top-2.5 rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-semibold text-[#064E3B]">
+                        {pkg.durationDays}d / {pkg.durationNights}n
+                      </span>
+                    </div>
+                    <div className="p-3.5">
+                      <h3 className="text-sm font-semibold text-[#0F172A]">
+                        {pkg.name}
+                      </h3>
+                      <div className="mt-2 flex items-center justify-between">
+                        <span className="text-sm font-bold text-[#059669]">
+                          {formatCop(pkg.pricePerPassengerCop)}
+                        </span>
+                        <span className="text-[11px] font-medium text-[#64748B]">
+                          {pkg.availableRooms}/{pkg.totalRooms} hab. libres
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
-          )}
-        </section>
+          </section>
 
-        {/* Paso 3: Resumen */}
-        <section className="flex flex-col justify-between space-y-4 rounded-[4px] border border-[#D9B77D]/25 bg-[#0B1C2C]/90 p-5 lg:col-span-6">
-          <div className="space-y-3">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D9B77D]">
-              Paso 3 · Resumen tarifario (simulación académica)
-            </p>
-            <dl className="space-y-2 text-xs">
-              <div className="flex justify-between gap-2 border-b border-[#D9B77D]/12 pb-2">
-                <dt className="text-[#C8C1B4]">Paquete</dt>
-                <dd className="font-semibold text-[#F5F0E6]">{selectedPkg.name}</dd>
-              </div>
-              <div className="flex justify-between gap-2 border-b border-[#D9B77D]/12 pb-2">
-                <dt className="text-[#C8C1B4]">Duración</dt>
-                <dd className="text-[#F5F0E6]">
-                  {selectedPkg.durationDays} días / {selectedPkg.durationNights} noches
-                </dd>
-              </div>
-              <div className="flex justify-between gap-2 border-b border-[#D9B77D]/12 pb-2">
-                <dt className="text-[#C8C1B4]">Tarifa por pasajero</dt>
-                <dd className="text-[#F5F0E6]">
-                  {formatCop(selectedPkg.pricePerPassengerCop)}
-                </dd>
-              </div>
-              <div className="flex justify-between gap-2 border-b border-[#D9B77D]/12 pb-2">
-                <dt className="text-[#C8C1B4]">Pasajeros / Habitaciones</dt>
-                <dd className="inline-flex items-center gap-2 text-[#F5F0E6]">
-                  <Users className="h-3.5 w-3.5 text-[#D9B77D]" aria-hidden="true" />
-                  {passengerCount} pax ·{' '}
-                  <BedDouble className="h-3.5 w-3.5 text-[#D9B77D]" aria-hidden="true" />
-                  {roomsRequired} hab. doble(s)
-                </dd>
-              </div>
-              <div className="flex justify-between gap-2 border-b border-[#D9B77D]/12 pb-2">
-                <dt className="text-[#C8C1B4]">Disponibilidad en salida</dt>
-                <dd
-                  className={
-                    hasCapacity
-                      ? 'font-semibold text-[#7AE0AE]'
-                      : 'font-semibold text-[#F29D9D]'
-                  }
+          {/* Paso 2: Configuración */}
+          <section className="space-y-4 rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
+            <h2 className="text-sm font-semibold text-[#0F172A]">
+              2. Configura viajeros y salida
+            </h2>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+              <div>
+                <label
+                  htmlFor="sit-quote-pax"
+                  className="block text-sm font-semibold text-[#0F172A]"
                 >
-                  {availableRoomsForPeriod.length} hab. ({availableCapacityPax} pax)
-                </dd>
+                  Cantidad de pasajeros
+                </label>
+                <p className="text-xs text-[#64748B]">
+                  Requiere <strong>{roomsRequired}</strong> habitación(es) doble(s) ·
+                  Máx. {selectedPkg.maxPassengersPerDeparture} pax
+                </p>
               </div>
-              <div className="flex items-baseline justify-between gap-2 pt-2">
-                <dt className="text-sm font-semibold text-[#F5F0E6]">
-                  Total estimado (COP)
-                </dt>
-                <dd className="font-display text-2xl font-semibold text-[#E7CCA0]">
-                  {formatCop(previewTotalCop)}
-                </dd>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Disminuir pasajeros"
+                  onClick={() => setPassengerCount((p) => Math.max(1, p - 1))}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-[#F1F5F9] cursor-pointer"
+                >
+                  <Minus className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <input
+                  id="sit-quote-pax"
+                  type="number"
+                  min={1}
+                  max={selectedPkg.maxPassengersPerDeparture}
+                  value={passengerCount}
+                  onChange={(e) => {
+                    const val = Number.parseInt(e.target.value, 10);
+                    setPassengerCount(Number.isFinite(val) ? Math.max(1, val) : 1);
+                  }}
+                  className="h-9 w-16 rounded-lg border border-[#E2E8F0] bg-white text-center text-sm font-semibold text-[#0F172A]"
+                />
+                <button
+                  type="button"
+                  aria-label="Aumentar pasajeros"
+                  onClick={() =>
+                    setPassengerCount((p) =>
+                      Math.min(selectedPkg.maxPassengersPerDeparture, p + 1),
+                    )
+                  }
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-[#F1F5F9] cursor-pointer"
+                >
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                </button>
               </div>
-            </dl>
+            </div>
 
-            <p className="text-[11px] text-[#C8C1B4]">
-              Excluye vuelos internacionales, gastos personales y servicios no descritos.
-              Simulación académica sin pagos reales.
+            <div className="space-y-2">
+              <p className="text-xs font-semibold text-[#0F172A]">
+                Salida turística de la simulación
+              </p>
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => setPeriodMode('BASE')}
+                  className={`rounded-xl border p-3 text-left text-xs transition-colors cursor-pointer ${
+                    periodMode === 'BASE'
+                      ? 'border-[#059669] bg-emerald-50/50 text-[#0F172A]'
+                      : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-emerald-300'
+                  }`}
+                >
+                  <p className="font-semibold">Salida base del estudio</p>
+                  <p className="mt-0.5 text-[11px] text-[#64748B]">
+                    Respeta las 3 habitaciones ya ocupadas en semilla
+                  </p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPeriodMode('DEMO')}
+                  className={`rounded-xl border p-3 text-left text-xs transition-colors cursor-pointer ${
+                    periodMode === 'DEMO'
+                      ? 'border-[#059669] bg-emerald-50/50 text-[#0F172A]'
+                      : 'border-[#E2E8F0] bg-white text-[#475569] hover:border-emerald-300'
+                  }`}
+                >
+                  <p className="font-semibold">Salida demostrativa adicional</p>
+                  <p className="mt-0.5 text-[11px] text-[#64748B]">
+                    Escenario independiente (4 habitaciones libres)
+                  </p>
+                </button>
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor="sit-quote-notes"
+                className="block text-xs font-semibold text-[#0F172A]"
+              >
+                Notas de la simulación (opcional, sin datos personales reales)
+              </label>
+              <input
+                id="sit-quote-notes"
+                type="text"
+                maxLength={240}
+                placeholder="Ej. Consulta demostrativa de grupo universitario"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#0F172A] placeholder:text-[#94A3B8]"
+              />
+            </div>
+
+            {!hasCapacity && (
+              <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-700">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>
+                  Sin cupo suficiente en esta salida ({availableRoomsForPeriod.length}{' '}
+                  habitación(es) / {availableCapacityPax} cupo(s) disponibles). Reduce los
+                  pasajeros, cancela una reserva existente o elige la salida demostrativa
+                  adicional.
+                </span>
+              </div>
+            )}
+          </section>
+        </div>
+
+        {/* Columna derecha sticky: Paso 3 Resumen */}
+        <aside className="space-y-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-sm lg:sticky lg:top-20 lg:col-span-5">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#059669]">
+              Resumen de cotización
             </p>
+            <h2 className="mt-0.5 text-base font-bold text-[#0F172A]">
+              {selectedPkg.name}
+            </h2>
+          </div>
+
+          <dl className="space-y-2.5 border-y border-[#E2E8F0] py-4 text-xs">
+            <div className="flex justify-between gap-2">
+              <dt className="text-[#64748B]">Duración</dt>
+              <dd className="font-medium text-[#0F172A]">
+                {selectedPkg.durationDays} días / {selectedPkg.durationNights} noches
+              </dd>
+            </div>
+            <div className="flex justify-between gap-2">
+              <dt className="text-[#64748B]">Tarifa por pasajero</dt>
+              <dd className="font-medium text-[#0F172A]">
+                {formatCop(selectedPkg.pricePerPassengerCop)}
+              </dd>
+            </div>
+            <div className="flex justify-between gap-2">
+              <dt className="text-[#64748B]">Viajeros / Habitaciones</dt>
+              <dd className="inline-flex items-center gap-2 font-medium text-[#0F172A]">
+                <Users className="h-3.5 w-3.5 text-[#059669]" aria-hidden="true" />
+                {passengerCount} pax ·{' '}
+                <BedDouble className="h-3.5 w-3.5 text-[#059669]" aria-hidden="true" />
+                {roomsRequired} hab.
+              </dd>
+            </div>
+            <div className="flex justify-between gap-2">
+              <dt className="text-[#64748B]">Disponibilidad en salida</dt>
+              <dd
+                className={`font-semibold ${
+                  hasCapacity ? 'text-[#16A34A]' : 'text-[#DC2626]'
+                }`}
+              >
+                {availableRoomsForPeriod.length} hab. ({availableCapacityPax} pax)
+              </dd>
+            </div>
+          </dl>
+
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="text-sm font-semibold text-[#0F172A]">
+              Total estimado
+            </span>
+            <span className="text-2xl font-bold text-[#059669]">
+              {formatCop(previewTotalCop)}
+            </span>
           </div>
 
           <button
             type="button"
             onClick={handleGenerateQuotation}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-[3px] bg-[#D9B77D] px-4 py-2.5 text-xs font-semibold text-[#081522] transition-colors hover:bg-[#E7CCA0] cursor-pointer"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#059669] px-4 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#047857] cursor-pointer"
           >
             Generar cotización simulada
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
-        </section>
+
+          <p className="text-[11px] leading-relaxed text-[#64748B]">
+            Excluye vuelos internacionales, gastos personales y servicios no descritos.
+            Simulación académica sin pagos reales.
+          </p>
+        </aside>
       </div>
 
       {/* Feedback */}
       {feedback && (
         <div
           role="alert"
-          className={`flex items-center gap-2 rounded-[4px] border px-4 py-3 text-xs ${
+          className={`flex items-center gap-2.5 rounded-xl border px-4 py-3 text-xs font-medium ${
             feedback.type === 'ok'
-              ? 'border-[#48B882]/45 bg-[#48B882]/12 text-[#7AE0AE]'
-              : 'border-[#E57373]/45 bg-[#E57373]/12 text-[#F29D9D]'
+              ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+              : 'border-red-200 bg-red-50 text-red-700'
           }`}
         >
           {feedback.type === 'ok' ? (
-            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#16A34A]" aria-hidden="true" />
           ) : (
-            <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <AlertTriangle className="h-4 w-4 shrink-0 text-[#DC2626]" aria-hidden="true" />
           )}
           <span>{feedback.text}</span>
         </div>
       )}
 
-      {/* Paso 4: Resultado reciente y conversión a reserva */}
+      {/* Paso 4: Resultado reciente y conversión */}
       {latestQuotation && (
-        <section className="space-y-4 rounded-[4px] border border-[#48B882]/35 bg-[#0A2026]/80 p-5">
+        <section className="space-y-4 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7AE0AE]">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#059669]">
                 Paso 4 · Cotización generada ({latestQuotation.code})
               </p>
-              <h3 className="font-display text-lg font-semibold text-[#F5F0E6]">
+              <h3 className="mt-0.5 text-lg font-bold text-[#0F172A]">
                 {formatCop(latestQuotation.totalPriceCop)} ·{' '}
                 {latestQuotation.passengerCount} pasajero(s) ·{' '}
                 {latestQuotation.roomsRequired} habitación(es)
@@ -389,9 +450,9 @@ export function SitQuotationsModule({
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#D9B77D]/35 bg-[#081522] px-3 py-1.5 text-xs text-[#F5F0E6] hover:border-[#D9B77D] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] hover:bg-[#F8FAFC] cursor-pointer"
             >
-              <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+              <Printer className="h-3.5 w-3.5 text-[#059669]" aria-hidden="true" />
               Imprimir cotización
             </button>
           </div>
@@ -403,19 +464,19 @@ export function SitQuotationsModule({
               placeholder="Etiqueta de cliente ficticio (ej. Viajero Demo 07)"
               value={customerLabel}
               onChange={(e) => setCustomerLabel(e.target.value)}
-              className="rounded-[3px] border border-[#D9B77D]/25 bg-[#050E17] px-3 py-2 text-xs text-[#F5F0E6] placeholder:text-[#C8C1B4]/50 sm:col-span-1"
+              className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#0F172A] placeholder:text-[#94A3B8]"
             />
             <button
               type="button"
               onClick={() => handleConvert(latestQuotation.id, 'PENDIENTE')}
-              className="inline-flex items-center justify-center gap-1.5 rounded-[3px] border border-[#E2B15B]/45 bg-[#E2B15B]/15 px-3 py-2 text-xs font-semibold text-[#F1CA7E] hover:bg-[#E2B15B]/25 cursor-pointer"
+              className="inline-flex items-center justify-center rounded-lg border border-amber-300 bg-white px-3.5 py-2 text-xs font-semibold text-amber-700 hover:bg-amber-50 cursor-pointer"
             >
               Convertir en reserva pendiente
             </button>
             <button
               type="button"
               onClick={() => handleConvert(latestQuotation.id, 'CONFIRMADA')}
-              className="inline-flex items-center justify-center gap-1.5 rounded-[3px] bg-[#48B882] px-3 py-2 text-xs font-semibold text-[#050E17] hover:bg-[#62CC98] cursor-pointer"
+              className="inline-flex items-center justify-center rounded-lg bg-[#059669] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#047857] cursor-pointer"
             >
               Confirmar reserva simulada
             </button>
@@ -424,57 +485,63 @@ export function SitQuotationsModule({
       )}
 
       {/* Historial de cotizaciones */}
-      <section className="rounded-[4px] border border-[#D9B77D]/20 bg-[#0B1C2C]/85 p-5">
-        <h3 className="font-display text-base font-semibold text-[#F5F0E6]">
+      <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
+        <h3 className="text-sm font-semibold text-[#0F172A]">
           Cotizaciones registradas en la sesión ({snapshot.quotations.length})
         </h3>
         {snapshot.quotations.length === 0 ? (
-          <p className="mt-3 text-xs text-[#C8C1B4]">
+          <p className="mt-3 text-xs text-[#64748B]">
             Aún no hay cotizaciones generadas. Configura los parámetros arriba y pulsa
             «Generar cotización simulada».
           </p>
         ) : (
           <div className="mt-3 overflow-x-auto">
             <table className="w-full min-w-[600px] text-left text-xs">
-              <thead className="border-b border-[#D9B77D]/20 text-[11px] uppercase tracking-[0.12em] text-[#C8C1B4]">
+              <thead className="border-b border-[#E2E8F0] text-[11px] font-semibold uppercase tracking-wide text-[#64748B]">
                 <tr>
-                  <th className="py-2 pr-3">Código</th>
-                  <th className="py-2 pr-3">Paquete</th>
-                  <th className="py-2 pr-3">Pasajeros</th>
-                  <th className="py-2 pr-3">Hab.</th>
-                  <th className="py-2 pr-3">Total COP</th>
-                  <th className="py-2 pr-3">Estado</th>
-                  <th className="py-2 text-right">Acción</th>
+                  <th className="py-2.5 pr-3">Código</th>
+                  <th className="py-2.5 pr-3">Paquete</th>
+                  <th className="py-2.5 pr-3">Pasajeros</th>
+                  <th className="py-2.5 pr-3">Hab.</th>
+                  <th className="py-2.5 pr-3">Total COP</th>
+                  <th className="py-2.5 pr-3">Estado</th>
+                  <th className="py-2.5 text-right">Acción</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#D9B77D]/10">
+              <tbody className="divide-y divide-[#E2E8F0]">
                 {snapshot.quotations.map((q) => {
                   const statusMeta = getQuotationStatusMeta(q.status);
                   return (
-                    <tr key={q.id} className="text-[#F5F0E6]">
-                      <td className="py-2.5 pr-3 font-mono text-[#D9B77D]">{q.code}</td>
-                      <td className="py-2.5 pr-3">{q.packageId}</td>
-                      <td className="py-2.5 pr-3">{q.passengerCount}</td>
-                      <td className="py-2.5 pr-3">{q.roomsRequired}</td>
-                      <td className="py-2.5 pr-3 font-medium">{formatCop(q.totalPriceCop)}</td>
-                      <td className="py-2.5 pr-3">
+                    <tr key={q.id} className="hover:bg-[#F8FAFC]">
+                      <td className="py-3 pr-3 font-mono font-semibold text-[#059669]">
+                        {q.code}
+                      </td>
+                      <td className="py-3 pr-3 font-medium text-[#0F172A]">
+                        {q.packageId}
+                      </td>
+                      <td className="py-3 pr-3 text-[#475569]">{q.passengerCount}</td>
+                      <td className="py-3 pr-3 text-[#475569]">{q.roomsRequired}</td>
+                      <td className="py-3 pr-3 font-semibold text-[#0F172A]">
+                        {formatCop(q.totalPriceCop)}
+                      </td>
+                      <td className="py-3 pr-3">
                         <span
-                          className={`inline-flex rounded-[2px] border px-2 py-0.5 text-[10px] font-semibold uppercase ${statusMeta.badgeClass}`}
+                          className={`inline-flex rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${statusMeta.badgeClass}`}
                         >
                           {statusMeta.label}
                         </span>
                       </td>
-                      <td className="py-2.5 text-right">
+                      <td className="py-3 text-right">
                         {q.status === 'VIGENTE' ? (
                           <button
                             type="button"
                             onClick={() => handleConvert(q.id, 'CONFIRMADA')}
-                            className="rounded-[2px] border border-[#48B882]/45 bg-[#48B882]/15 px-2.5 py-1 text-[11px] font-medium text-[#7AE0AE] hover:bg-[#48B882]/25 cursor-pointer"
+                            className="rounded-lg bg-[#059669] px-3 py-1 text-xs font-medium text-white hover:bg-[#047857] cursor-pointer"
                           >
                             Reservar
                           </button>
                         ) : (
-                          <span className="text-[11px] text-[#C8C1B4]">
+                          <span className="font-mono text-xs text-[#64748B]">
                             {q.convertedReservationId ?? '—'}
                           </span>
                         )}

@@ -9,6 +9,7 @@ import {
   Plane,
   Play,
   RotateCcw,
+  ShieldCheck,
   User,
 } from 'lucide-react';
 import { useSitStore } from '@/stores/sitStore';
@@ -167,8 +168,7 @@ export function SitFlowModule(): ReactElement {
     const sampleMargin = (unitPrice - unitCost) * samplePax;
     const availRooms = pkgSummary?.availableRooms ?? 0;
     const totalRooms = pkgSummary?.totalRooms ?? 4;
-    const nextRoomCode =
-      demoDestination === 'MX' ? 'HAB-MX-04' : 'HAB-PE-04';
+    const nextRoomCode = demoDestination === 'MX' ? 'HAB-MX-04' : 'HAB-PE-04';
 
     return [
       {
@@ -210,8 +210,8 @@ export function SitFlowModule(): ReactElement {
         stepNumber: 6,
         stageIndex: 3,
         title: '6. Representación de solicitud de reserva',
-        detail: `El SIT prepara la estructura de reserva (sin modificar registros reales hasta confirmación explícita del usuario).`,
-        liveDataLabel: `Reservas actuales registradas: ${financial.totalReservations} (${financial.confirmedReservations} confirmadas)`,
+        detail: `El SIT prepara la estructura de reserva (sin modificar registros reales hasta confirmación explícita).`,
+        liveDataLabel: `Reservas registradas: ${financial.totalReservations} (${financial.confirmedReservations} confirmadas)`,
       },
       {
         stepNumber: 7,
@@ -271,29 +271,26 @@ export function SitFlowModule(): ReactElement {
 
   return (
     <div className="space-y-6">
-      {/* Encabezado y controles de simulación */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-[#D9B77D]/20 bg-[#0B1C2C]/80 p-5">
+      {/* Barra superior de control */}
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
         <div className="space-y-1">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D9B77D]">
-            Arquitectura interactiva del SIT
-          </p>
-          <h2 className="font-display text-xl font-semibold text-[#F5F0E6]">
-            Flujo de información turística en tiempo real
+          <h2 className="text-base font-semibold text-[#0F172A]">
+            Cadena de procesamiento del Sistema de Información Turístico
           </h2>
-          <p className="max-w-2xl text-xs leading-relaxed text-[#C8C1B4]">
-            Selecciona cualquier nodo para inspeccionar sus entradas, procesos y salidas, o ejecuta la demostración guiada con datos reales de la simulación (sin alterar los registros guardados).
+          <p className="max-w-2xl text-xs leading-relaxed text-[#64748B]">
+            Haz clic en cada etapa para inspeccionar entradas, procesamiento y salidas, o ejecuta la simulación guiada con los datos vivos del sistema (solo lectura).
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-[3px] border border-[#D9B77D]/25 bg-[#050E17] p-0.5 text-xs">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-0.5 text-xs">
             <button
               type="button"
               onClick={() => setDemoDestination('MX')}
-              className={`rounded-[2px] px-2.5 py-1 transition-colors cursor-pointer ${
+              className={`rounded-md px-3 py-1.5 font-medium transition-colors cursor-pointer ${
                 demoDestination === 'MX'
-                  ? 'bg-[#D9B77D] font-semibold text-[#081522]'
-                  : 'text-[#C8C1B4] hover:text-[#F5F0E6]'
+                  ? 'bg-[#059669] text-white shadow-xs'
+                  : 'text-[#64748B] hover:text-[#0F172A]'
               }`}
             >
               Ejemplo México
@@ -301,10 +298,10 @@ export function SitFlowModule(): ReactElement {
             <button
               type="button"
               onClick={() => setDemoDestination('PE')}
-              className={`rounded-[2px] px-2.5 py-1 transition-colors cursor-pointer ${
+              className={`rounded-md px-3 py-1.5 font-medium transition-colors cursor-pointer ${
                 demoDestination === 'PE'
-                  ? 'bg-[#D9B77D] font-semibold text-[#081522]'
-                  : 'text-[#C8C1B4] hover:text-[#F5F0E6]'
+                  ? 'bg-[#0D9488] text-white shadow-xs'
+                  : 'text-[#64748B] hover:text-[#0F172A]'
               }`}
             >
               Ejemplo Perú
@@ -314,7 +311,7 @@ export function SitFlowModule(): ReactElement {
           <button
             type="button"
             onClick={handleStartOrToggleSim}
-            className="inline-flex items-center gap-2 rounded-[3px] bg-[#D9B77D] px-3.5 py-2 text-xs font-semibold text-[#081522] transition-colors hover:bg-[#E7CCA0] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#059669] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[#047857] cursor-pointer"
           >
             {simRunning ? (
               <>
@@ -336,7 +333,7 @@ export function SitFlowModule(): ReactElement {
               type="button"
               onClick={handleResetSim}
               aria-label="Reiniciar visualización del flujo"
-              className="inline-flex items-center gap-1.5 rounded-[3px] border border-[#D9B77D]/30 bg-[#081522] px-3 py-2 text-xs text-[#C8C1B4] hover:border-[#D9B77D] hover:text-[#F5F0E6] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-medium text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A] cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Reiniciar
@@ -345,35 +342,35 @@ export function SitFlowModule(): ReactElement {
         </div>
       </div>
 
-      {/* Barra de estado de la simulación guiada */}
+      {/* Estado en vivo de la simulación */}
       {currentSimStep && (
         <div
           role="status"
           aria-live="polite"
-          className="rounded-[4px] border border-[#48B882]/40 bg-[#0A2226]/85 p-4"
+          className="rounded-xl border border-emerald-200 bg-emerald-50/80 p-4 shadow-xs"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#48B882] animate-pulse" />
-              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7AE0AE]">
+              <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#059669] animate-pulse" />
+              <span className="text-xs font-semibold uppercase tracking-wide text-[#064E3B]">
                 Demostración visual · Paso {currentSimStep.stepNumber} de{' '}
                 {simulationSteps.length}
               </span>
             </div>
-            <span className="rounded-[3px] border border-[#D9B77D]/30 bg-[#050E17]/80 px-2.5 py-0.5 text-[11px] text-[#D9B77D]">
+            <span className="rounded-full border border-emerald-200 bg-white px-2.5 py-0.5 text-[11px] font-medium text-emerald-700">
               Solo lectura (no modifica reservas)
             </span>
           </div>
-          <p className="mt-2 text-sm font-semibold text-[#F5F0E6]">
+          <p className="mt-2 text-sm font-semibold text-[#0F172A]">
             {currentSimStep.title}
           </p>
-          <p className="mt-0.5 text-xs text-[#C8C1B4]">{currentSimStep.detail}</p>
-          <p className="mt-2 font-mono text-xs text-[#E7CCA0]">
+          <p className="mt-0.5 text-xs text-[#475569]">{currentSimStep.detail}</p>
+          <p className="mt-2 font-mono text-xs font-medium text-[#064E3B]">
             {currentSimStep.liveDataLabel}
           </p>
-          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[#142C44]">
+          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-emerald-200/70">
             <div
-              className="h-full rounded-full bg-[#48B882] transition-all duration-300"
+              className="h-full rounded-full bg-[#059669] transition-all duration-300"
               style={{
                 width: `${Math.round(((simStepIndex + 1) / simulationSteps.length) * 100)}%`,
               }}
@@ -382,8 +379,8 @@ export function SitFlowModule(): ReactElement {
         </div>
       )}
 
-      {/* Diagrama interactivo de 7 nodos */}
-      <div className="rounded-[4px] border border-[#D9B77D]/20 bg-[#050E17]/85 p-5">
+      {/* Diagrama de 7 nodos interactivos */}
+      <div className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-7">
           {FLOW_STAGES.map((stage, idx) => {
             const Icon = stage.icon;
@@ -399,36 +396,36 @@ export function SitFlowModule(): ReactElement {
                 type="button"
                 onClick={() => setSelectedStageIndex(idx)}
                 aria-pressed={isSelected}
-                className={`group relative flex flex-col items-start gap-2 rounded-[4px] border p-3.5 text-left transition-all cursor-pointer ${
+                className={`group relative flex flex-col items-start gap-2.5 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
                   isActiveInSim
-                    ? 'border-[#48B882] bg-[#102E33] shadow-[0_0_20px_rgba(72,184,130,0.22)]'
+                    ? 'border-[#059669] bg-emerald-50 ring-2 ring-[#059669]/25'
                     : isSelected
-                      ? 'border-[#D9B77D] bg-[#142C44]'
+                      ? 'border-[#059669] bg-[#F8FAFC] shadow-xs'
                       : isCompletedInSim
-                        ? 'border-[#48B882]/45 bg-[#0C2029]'
-                        : 'border-[#D9B77D]/20 bg-[#0B1826] hover:border-[#D9B77D]/55'
+                        ? 'border-emerald-200 bg-emerald-50/40'
+                        : 'border-[#E2E8F0] bg-white hover:border-emerald-300 hover:bg-[#F8FAFC]'
                 }`}
               >
                 <div className="flex w-full items-center justify-between">
                   <span
-                    className={`inline-flex h-8 w-8 items-center justify-center rounded-[3px] border ${
-                      isActiveInSim
-                        ? 'border-[#48B882] bg-[#48B882]/20 text-[#7AE0AE]'
-                        : isSelected
-                          ? 'border-[#D9B77D] bg-[#D9B77D]/15 text-[#D9B77D]'
-                          : 'border-[#D9B77D]/25 bg-[#081522] text-[#C8C1B4]'
+                    className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border ${
+                      isActiveInSim || isSelected
+                        ? 'border-emerald-200 bg-[#059669] text-white'
+                        : isCompletedInSim
+                          ? 'border-emerald-200 bg-emerald-100 text-[#059669]'
+                          : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B]'
                     }`}
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <span className="font-mono text-[10px] text-[#C8C1B4]">
+                  <span className="font-mono text-[11px] font-semibold text-[#94A3B8]">
                     0{stage.order}
                   </span>
                 </div>
-                <span className="text-xs font-semibold leading-snug text-[#F5F0E6]">
+                <span className="text-xs font-semibold leading-snug text-[#0F172A]">
                   {stage.shortLabel}
                 </span>
-                <span className="text-[10px] text-[#C8C1B4]">
+                <span className="text-[11px] font-medium text-[#64748B]">
                   {isActiveInSim
                     ? 'Procesando…'
                     : isCompletedInSim
@@ -442,62 +439,68 @@ export function SitFlowModule(): ReactElement {
       </div>
 
       {/* Panel contextual del nodo seleccionado */}
-      <div className="grid gap-4 lg:grid-cols-3">
-        <div className="space-y-3 rounded-[4px] border border-[#D9B77D]/25 bg-[#0B1C2C]/85 p-5 lg:col-span-2">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#D9B77D]">
-            <span>Etapa 0{activeStage.order}</span>
-            <span>·</span>
-            <span>{activeStage.title}</span>
+      <div className="grid gap-5 lg:grid-cols-3">
+        <div className="space-y-4 rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs lg:col-span-2">
+          <div className="flex items-center gap-2">
+            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-[#059669]">
+              Etapa 0{activeStage.order}
+            </span>
+            <h3 className="text-base font-semibold text-[#0F172A]">
+              {activeStage.title}
+            </h3>
           </div>
-          <p className="text-sm leading-relaxed text-[#F5F0E6]">
+          <p className="text-sm leading-relaxed text-[#475569]">
             {activeStage.role}
           </p>
 
-          <div className="grid gap-3 pt-2 sm:grid-cols-3">
-            <div className="rounded-[3px] border border-[#D9B77D]/15 bg-[#050E17]/75 p-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7AB8E8]">
+          <div className="grid gap-3 pt-1 sm:grid-cols-3">
+            <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-[#0D9488]">
                 Información que recibe
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#C8C1B4]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
                 {activeStage.receives}
               </p>
             </div>
-            <div className="rounded-[3px] border border-[#D9B77D]/15 bg-[#050E17]/75 p-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D9B77D]">
+            <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-[#059669]">
                 Procesamiento en el SIT
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#C8C1B4]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
                 {activeStage.processes}
               </p>
             </div>
-            <div className="rounded-[3px] border border-[#D9B77D]/15 bg-[#050E17]/75 p-3">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#48B882]">
+            <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-[#064E3B]">
                 Información que transmite
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#C8C1B4]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
                 {activeStage.transmits}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="space-y-3 rounded-[4px] border border-[#D9B77D]/25 bg-[#0B1C2C]/85 p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D9B77D]">
-            Aplicación al estudio ({demoDestination === 'MX' ? 'México' : 'Perú'})
-          </p>
-          <p className="text-xs leading-relaxed text-[#F5F0E6]">
-            {demoDestination === 'MX'
-              ? activeStage.exampleMx
-              : activeStage.examplePe}
-          </p>
-          <div className="rounded-[3px] border border-[#D9B77D]/20 bg-[#050E17]/80 p-3 text-[11px] text-[#C8C1B4]">
-            <p className="font-semibold text-[#F5F0E6]">
-              Protección de datos y privacidad
+        <div className="flex flex-col justify-between gap-4 rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
+          <div className="space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#059669]">
+              Aplicación al estudio ({demoDestination === 'MX' ? 'México' : 'Perú'})
             </p>
-            <p className="mt-1">
+            <p className="text-sm leading-relaxed text-[#0F172A]">
+              {demoDestination === 'MX'
+                ? activeStage.exampleMx
+                : activeStage.examplePe}
+            </p>
+          </div>
+          <div className="rounded-lg border border-emerald-100 bg-emerald-50/60 p-3.5 text-xs text-[#475569]">
+            <p className="inline-flex items-center gap-1.5 font-semibold text-[#064E3B]">
+              <ShieldCheck className="h-4 w-4 text-[#059669]" aria-hidden="true" />
+              Privacidad por diseño
+            </p>
+            <p className="mt-1 leading-relaxed">
               El SIT opera con códigos ficticios y almacenamiento local aislado
-              (`rutas-america-latina:sit:v1`). No procesa pagos ni recopila datos
-              personales reales.
+              (<code className="text-[#064E3B]">rutas-america-latina:sit:v1</code>). Sin
+              pagos ni datos personales reales.
             </p>
           </div>
         </div>

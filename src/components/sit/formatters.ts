@@ -18,7 +18,7 @@ export function formatCopCompact(amount: number): string {
   const abs = Math.abs(amount);
   if (abs >= 1_000_000) {
     const millions = amount / 1_000_000;
-    return `COP ${NUMBER_FORMATTER.format(Math.round(millions * 10) / 10)} M`;
+    return `$ ${NUMBER_FORMATTER.format(Math.round(millions * 10) / 10)} M`;
   }
   return formatCop(amount);
 }
@@ -58,13 +58,13 @@ export const DESTINATION_MEDIA: Record<
     hero: '/media/mexico/chichen-itza/hero.jpg',
     secondary: '/media/mexico/ciudad-de-mexico/hero.jpg',
     alt: 'Templo de Kukulcán en Chichén Itzá, México Mágico',
-    accent: '#D48C54',
+    accent: '#059669',
   },
   PE: {
     hero: '/media/peru/machu-picchu/hero.jpg',
     secondary: '/media/peru/cusco/hero.jpg',
     alt: 'Ciudadela inca de Machu Picchu, Perú Ancestral',
-    accent: '#D9B77D',
+    accent: '#0D9488',
   },
 };
 
@@ -77,20 +77,20 @@ export function getReservationStatusMeta(status: ReservationStatus): {
     case 'CONFIRMADA':
       return {
         label: 'Confirmada',
-        badgeClass: 'border-[#48B882]/40 bg-[#48B882]/15 text-[#7AE0AE]',
-        dotClass: 'bg-[#48B882]',
+        badgeClass: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+        dotClass: 'bg-[#16A34A]',
       };
     case 'PENDIENTE':
       return {
         label: 'Pendiente',
-        badgeClass: 'border-[#E2B15B]/45 bg-[#E2B15B]/15 text-[#F1CA7E]',
-        dotClass: 'bg-[#E2B15B]',
+        badgeClass: 'border-amber-200 bg-amber-50 text-amber-700',
+        dotClass: 'bg-[#D97706]',
       };
     case 'CANCELADA':
       return {
         label: 'Cancelada',
-        badgeClass: 'border-[#E57373]/40 bg-[#E57373]/15 text-[#F29D9D]',
-        dotClass: 'bg-[#E57373]',
+        badgeClass: 'border-red-200 bg-red-50 text-red-700',
+        dotClass: 'bg-[#DC2626]',
       };
   }
 }
@@ -103,17 +103,17 @@ export function getQuotationStatusMeta(status: QuotationStatus): {
     case 'VIGENTE':
       return {
         label: 'Vigente',
-        badgeClass: 'border-[#7AB8E8]/40 bg-[#7AB8E8]/15 text-[#9DD0F5]',
+        badgeClass: 'border-teal-200 bg-teal-50 text-teal-700',
       };
     case 'CONVERTIDA':
       return {
         label: 'Convertida',
-        badgeClass: 'border-[#48B882]/40 bg-[#48B882]/15 text-[#7AE0AE]',
+        badgeClass: 'border-emerald-200 bg-emerald-50 text-emerald-700',
       };
     case 'ANULADA':
       return {
         label: 'Anulada',
-        badgeClass: 'border-[#E57373]/40 bg-[#E57373]/15 text-[#F29D9D]',
+        badgeClass: 'border-red-200 bg-red-50 text-red-700',
       };
   }
 }

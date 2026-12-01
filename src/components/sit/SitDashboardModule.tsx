@@ -24,7 +24,7 @@ interface KpiCardProps {
   value: string;
   subtitle: string;
   icon: typeof CircleDollarSign;
-  accent?: 'gold' | 'green' | 'blue' | 'amber';
+  tone?: 'primary' | 'secondary' | 'neutral' | 'success';
 }
 
 function KpiCard({
@@ -32,34 +32,32 @@ function KpiCard({
   value,
   subtitle,
   icon: Icon,
-  accent = 'gold',
+  tone = 'primary',
 }: KpiCardProps): ReactElement {
-  const accentColor =
-    accent === 'green'
-      ? 'text-[#48B882] border-[#48B882]/25 bg-[#48B882]/10'
-      : accent === 'blue'
-        ? 'text-[#7AB8E8] border-[#7AB8E8]/25 bg-[#7AB8E8]/10'
-        : accent === 'amber'
-          ? 'text-[#E2B15B] border-[#E2B15B]/25 bg-[#E2B15B]/10'
-          : 'text-[#D9B77D] border-[#D9B77D]/25 bg-[#D9B77D]/10';
+  const iconTone =
+    tone === 'secondary'
+      ? 'bg-teal-50 text-[#0D9488] border-teal-100'
+      : tone === 'success'
+        ? 'bg-emerald-50 text-[#16A34A] border-emerald-100'
+        : tone === 'neutral'
+          ? 'bg-slate-100 text-[#475569] border-slate-200'
+          : 'bg-emerald-50 text-[#059669] border-emerald-100';
 
   return (
-    <article className="flex flex-col justify-between gap-3 rounded-[4px] border border-[#D9B77D]/18 bg-[#0B1C2C]/85 p-4 transition-colors hover:border-[#D9B77D]/40">
+    <article className="flex flex-col justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs transition-shadow hover:shadow-sm">
       <div className="flex items-start justify-between gap-2">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C8C1B4]">
-          {title}
-        </p>
+        <p className="text-xs font-medium text-[#64748B]">{title}</p>
         <span
-          className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] border ${accentColor}`}
+          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${iconTone}`}
         >
-          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+          <Icon className="h-4 w-4" aria-hidden="true" />
         </span>
       </div>
       <div>
-        <p className="font-display text-xl font-semibold text-[#F5F0E6] sm:text-2xl">
+        <p className="text-2xl font-bold tracking-tight text-[#0F172A]">
           {value}
         </p>
-        <p className="mt-1 text-[11px] text-[#C8C1B4]">{subtitle}</p>
+        <p className="mt-1 text-xs text-[#64748B]">{subtitle}</p>
       </div>
     </article>
   );
@@ -104,7 +102,6 @@ export function SitDashboardModule(): ReactElement {
     };
   }, [indicators.occupancy, countryFilter]);
 
-  // Indicadores financieros filtrados por destino (manteniendo consolidado visible)
   const scopedFinancial = useMemo(() => {
     const revenueCop = filteredFinancialDestinations.reduce(
       (s, d) => s + d.revenueCop,
@@ -165,7 +162,7 @@ export function SitDashboardModule(): ReactElement {
       displayValue: `${d.confirmedPassengers} confirmados${
         d.pendingPassengers > 0 ? ` (+${d.pendingPassengers} pend.)` : ''
       }`,
-      color: d.countryCode === 'MX' ? '#D48C54' : '#D9B77D',
+      color: d.countryCode === 'MX' ? '#059669' : '#0D9488',
     }));
   }, [filteredFinancialDestinations]);
 
@@ -175,19 +172,19 @@ export function SitDashboardModule(): ReactElement {
         id: 'CONFIRMADA',
         label: 'Confirmadas',
         value: scopedFinancial.confirmedReservations,
-        color: '#48B882',
+        color: '#16A34A',
       },
       {
         id: 'PENDIENTE',
         label: 'Pendientes',
         value: scopedFinancial.pendingReservations,
-        color: '#E2B15B',
+        color: '#D97706',
       },
       {
         id: 'CANCELADA',
         label: 'Canceladas',
         value: scopedFinancial.cancelledReservations,
-        color: '#E57373',
+        color: '#DC2626',
       },
     ];
     const filtered =
@@ -211,23 +208,23 @@ export function SitDashboardModule(): ReactElement {
 
   return (
     <div className="space-y-6">
-      {/* Barra de filtros del Dashboard */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-[#D9B77D]/20 bg-[#0B1C2C]/85 px-4 py-3">
-        <div className="flex items-center gap-2 text-xs text-[#C8C1B4]">
-          <Filter className="h-4 w-4 text-[#D9B77D]" aria-hidden="true" />
-          <span className="font-semibold text-[#F5F0E6]">{scopeLabel}</span>
+      {/* Barra de filtros */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 shadow-xs">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
+          <Filter className="h-4 w-4 text-[#059669]" aria-hidden="true" />
+          <span className="font-semibold text-[#0F172A]">{scopeLabel}</span>
           {countryFilter !== 'ALL' && (
-            <span className="text-[11px] text-[#D9B77D]">
-              · Consolidado global: {formatCop(indicators.financial.revenueCop)}
+            <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 text-[11px] font-medium text-[#475569]">
+              Consolidado global: {formatCop(indicators.financial.revenueCop)}
             </span>
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2.5 text-xs">
           <div
             role="group"
             aria-label="Filtrar por destino"
-            className="inline-flex rounded-[3px] border border-[#D9B77D]/25 bg-[#050E17] p-0.5"
+            className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-0.5"
           >
             {(
               [
@@ -240,10 +237,10 @@ export function SitDashboardModule(): ReactElement {
                 key={code}
                 type="button"
                 onClick={() => setCountryFilter(code)}
-                className={`rounded-[2px] px-2.5 py-1 transition-colors cursor-pointer ${
+                className={`rounded-md px-3 py-1.5 font-medium transition-colors cursor-pointer ${
                   countryFilter === code
-                    ? 'bg-[#D9B77D] font-semibold text-[#081522]'
-                    : 'text-[#C8C1B4] hover:text-[#F5F0E6]'
+                    ? 'bg-[#059669] text-white shadow-xs'
+                    : 'text-[#64748B] hover:text-[#0F172A]'
                 }`}
               >
                 {label}
@@ -257,7 +254,7 @@ export function SitDashboardModule(): ReactElement {
             onChange={(e) =>
               setStatusFilter(e.target.value as 'ALL' | ReservationStatus)
             }
-            className="rounded-[3px] border border-[#D9B77D]/25 bg-[#050E17] px-2.5 py-1.5 text-xs text-[#F5F0E6]"
+            className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#0F172A]"
           >
             <option value="ALL">Todos los estados</option>
             <option value="CONFIRMADA">Solo confirmadas</option>
@@ -267,28 +264,28 @@ export function SitDashboardModule(): ReactElement {
         </div>
       </div>
 
-      {/* Fila 1: KPIs financieros */}
+      {/* KPIs Financieros */}
       <section aria-label="Indicadores financieros" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
           title="Ingresos proyectados"
           value={formatCop(scopedFinancial.revenueCop)}
           subtitle={`${scopedFinancial.confirmedReservations} reserva(s) confirmada(s)`}
           icon={CircleDollarSign}
-          accent="gold"
+          tone="primary"
         />
         <KpiCard
           title="Costos operativos"
           value={formatCop(scopedFinancial.costCop)}
           subtitle="Calculados desde operational-costs.json"
           icon={TrendingUp}
-          accent="blue"
+          tone="neutral"
         />
         <KpiCard
           title="Margen bruto"
           value={formatCop(scopedFinancial.grossMarginCop)}
           subtitle="Ingresos confirmados − costos operativos"
           icon={Percent}
-          accent="green"
+          tone="secondary"
         />
         <KpiCard
           title="Margen porcentual"
@@ -299,103 +296,101 @@ export function SitDashboardModule(): ReactElement {
               : 'Sin ingresos pendientes por confirmar'
           }
           icon={Percent}
-          accent="green"
+          tone="success"
         />
       </section>
 
-      {/* Fila 2: KPIs operativos y de calidad */}
+      {/* KPIs Operativos y de Satisfacción */}
       <section aria-label="Indicadores operativos y de satisfacción" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
           title="Reservas y pasajeros"
           value={`${scopedFinancial.confirmedReservations} / ${scopedFinancial.confirmedPassengers} pax`}
           subtitle={`Total: ${scopedFinancial.totalReservations} (${scopedFinancial.pendingReservations} pend. · ${scopedFinancial.cancelledReservations} canc.)`}
           icon={CalendarCheck2}
-          accent="blue"
+          tone="secondary"
         />
         <KpiCard
           title="Ocupación hotelera"
           value={formatPercent(filteredOccupancy.occupancyRatePercent)}
           subtitle={`${filteredOccupancy.occupiedRooms} ocupadas · ${filteredOccupancy.availableRooms} disponibles de ${filteredOccupancy.totalRooms}`}
           icon={BedDouble}
-          accent="gold"
+          tone="primary"
         />
         <KpiCard
           title="Satisfacción general"
           value={formatScore(indicators.surveys.averageSatisfaction)}
           subtitle={`Índice ${formatPercent(indicators.surveys.satisfactionIndexPercent)} · ${indicators.surveys.totalResponses} encuestas`}
           icon={Star}
-          accent="amber"
+          tone="primary"
         />
         <KpiCard
           title="Recomendación"
           value={formatPercent(indicators.surveys.recommendationRatePercent)}
           subtitle={`${indicators.surveys.recommendationCount} de ${indicators.surveys.totalResponses} recomendarían la agencia`}
           icon={ThumbsUp}
-          accent="green"
+          tone="success"
         />
       </section>
 
-      {/* Fila 3: Gráficas principales */}
+      {/* Gráficas principales */}
       <div className="grid gap-5 lg:grid-cols-12">
-        <section className="rounded-[4px] border border-[#D9B77D]/20 bg-[#0B1C2C]/85 p-5 lg:col-span-7">
+        <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs lg:col-span-7">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D9B77D]">
-                Comparación financiera
+              <h2 className="text-base font-semibold text-[#0F172A]">
+                Comparación financiera por destino
+              </h2>
+              <p className="text-xs text-[#64748B]">
+                Ingresos, costos operativos y margen bruto (COP)
               </p>
-              <h3 className="font-display text-base font-semibold text-[#F5F0E6]">
-                Ingresos, costos y margen bruto por destino
-              </h3>
             </div>
-            <span className="text-[11px] text-[#C8C1B4]">Moneda: COP</span>
+            <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 text-xs font-medium text-[#475569]">
+              Moneda: COP
+            </span>
           </div>
           <FinancialGroupedBarChart destinations={filteredFinancialDestinations} />
         </section>
 
-        <section className="rounded-[4px] border border-[#D9B77D]/20 bg-[#0B1C2C]/85 p-5 lg:col-span-5">
+        <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs lg:col-span-5">
           <div className="mb-4">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D9B77D]">
-              Inventario hotelero
-            </p>
-            <h3 className="font-display text-base font-semibold text-[#F5F0E6]">
+            <h2 className="text-base font-semibold text-[#0F172A]">
               Ocupación de habitaciones dobles
-            </h3>
+            </h2>
+            <p className="text-xs text-[#64748B]">
+              Inventario hotelero simulado en tiempo real
+            </p>
           </div>
           <OccupancyDonutChart occupancy={filteredOccupancy} />
-          <p className="mt-4 text-[11px] text-[#C8C1B4]">
+          <p className="mt-5 rounded-lg bg-[#F8FAFC] p-3 text-xs text-[#64748B]">
             Las reservas confirmadas y pendientes bloquean sus habitaciones asignadas; las cancelaciones las liberan de inmediato.
           </p>
         </section>
       </div>
 
-      {/* Fila 4: Distribución de pasajeros y estado de reservas */}
+      {/* Distribución de pasajeros y estado de reservas */}
       <div className="grid gap-5 md:grid-cols-2">
-        <section className="rounded-[4px] border border-[#D9B77D]/20 bg-[#0B1C2C]/85 p-5">
+        <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D9B77D]">
-                Demanda por circuito
-              </p>
-              <h3 className="font-display text-base font-semibold text-[#F5F0E6]">
+              <h2 className="text-base font-semibold text-[#0F172A]">
                 Distribución de pasajeros
-              </h3>
+              </h2>
+              <p className="text-xs text-[#64748B]">Demanda confirmada por circuito</p>
             </div>
-            <Users className="h-4 w-4 text-[#D9B77D]" aria-hidden="true" />
+            <Users className="h-4 w-4 text-[#059669]" aria-hidden="true" />
           </div>
           <HorizontalMetricBars items={passengerDistributionItems} />
         </section>
 
-        <section className="rounded-[4px] border border-[#D9B77D]/20 bg-[#0B1C2C]/85 p-5">
+        <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D9B77D]">
-                Operación de reservas
-              </p>
-              <h3 className="font-display text-base font-semibold text-[#F5F0E6]">
+              <h2 className="text-base font-semibold text-[#0F172A]">
                 Reservas por estado
-              </h3>
+              </h2>
+              <p className="text-xs text-[#64748B]">Seguimiento operativo</p>
             </div>
-            <span className="text-[11px] text-[#C8C1B4]">
+            <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 text-xs font-medium text-[#475569]">
               {scopedFinancial.totalReservations} total
             </span>
           </div>

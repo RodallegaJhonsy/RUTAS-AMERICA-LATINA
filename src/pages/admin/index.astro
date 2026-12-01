@@ -8,28 +8,7 @@ import { SitCenterApp } from '@/components/sit/SitCenterApp';
     Saltar al contenido principal
   </a>
 
-  <div class="flex min-h-dvh flex-col bg-[#081522] text-[#F5F0E6]">
-    <header class="border-b border-[#D9B77D]/20 bg-[#050E17]">
-      <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <a href="/">
-          <img
-            src="/brand/logo-compact.svg"
-            alt="Rutas de América Latina"
-            width="140"
-            height="36"
-          />
-        </a>
-        <a
-          href="/"
-          class="rounded-[3px] border border-[#D9B77D]/40 px-3 py-1.5 text-xs uppercase tracking-[0.14em] text-[#F5F0E6] hover:border-[#D9B77D]"
-        >
-          Volver al planeta
-        </a>
-      </div>
-    </header>
-
-    <main id="contenido-admin" class="flex flex-1">
-      <SitCenterApp client:load initialModule="configuracion" />
-    </main>
-  </div>
+  <main id="contenido-admin" class="sit-theme min-h-dvh w-full bg-[#F8FAFC] text-[#0F172A]">
+    <SitCenterApp client:load initialModule="configuracion" />
+  </main>
 </BaseLayout>

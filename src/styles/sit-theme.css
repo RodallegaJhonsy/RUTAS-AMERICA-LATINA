@@ -1,0 +1,39 @@
+/* Tokens visuales exclusivos del Centro SIT — Sistema TravelTech moderno
+ * Aislado bajo .sit-theme para no alterar las experiencias cinematográficas oscuras.
+ */
+
+.sit-theme {
+  color-scheme: light;
+  --sit-primary: #059669;
+  --sit-primary-hover: #047857;
+  --sit-deep: #064e3b;
+  --sit-secondary: #0d9488;
+  --sit-bg: #f8fafc;
+  --sit-surface: #ffffff;
+  --sit-surface-subtle: #f1f5f9;
+  --sit-text: #0f172a;
+  --sit-text-muted: #64748b;
+  --sit-border: #e2e8f0;
+  --sit-success: #16a34a;
+  --sit-warning: #d97706;
+  --sit-error: #dc2626;
+  --sit-shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  --sit-shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+
+  background-color: var(--sit-bg);
+  color: var(--sit-text);
+  font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.sit-theme h1,
+.sit-theme h2,
+.sit-theme h3,
+.sit-theme .font-display {
+  font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.sit-theme :focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 2px;
+}

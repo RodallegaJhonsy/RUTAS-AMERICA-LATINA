@@ -82,7 +82,19 @@ Todos los componentes consumen exclusivamente `useSitStore` (`src/stores/sitStor
 
 ---
 
-## 8. Limitaciones y pendientes
+## 8. Rediseño UI/UX TravelTech (Corrección Fase 3)
+
+Tras la revisión manual de la Fase 3 se aplicó un rediseño integral del frontend del Centro SIT conservando intacta toda la lógica de la Fase 2 y las experiencias cinematográficas oscuras:
+
+- **Sistema visual TravelTech aislado (`.sit-theme` en `src/styles/sit-theme.css`)**: fondo `#F8FAFC`, superficies `#FFFFFF`, bordes `#E2E8F0`, texto `#0F172A` / `#64748B`, acentos esmeralda (`#059669`, `#047857`, `#064E3B`) y teal (`#0D9488`), tipografía Inter limpia y estados semánticos (`#16A34A`, `#D97706`, `#DC2626`). Se eliminó el azul oscuro y amarillo del Centro SIT.
+- **Navegación lateral agrupada y adaptable (`SitCenterApp.tsx`)**: módulos organizados en *General*, *Operaciones turísticas*, *Análisis* y *Sistema*, con soporte para contraer en escritorio y drawer en móvil.
+- **Corrección obligatoria de Paquetes (`SitPackagesModule.tsx`)**: estado de expansión independiente por tarjeta (`Record<string, boolean>`), ambos paquetes visibles y desplegados simultáneamente en dos columnas equilibradas en escritorio (vertical en móvil), sin alturas fijas ni espacios vacíos.
+- **Simulador de cotizaciones (`SitQuotationsModule.tsx`)**: indicador de 4 pasos, tarjetas fotográficas, controles `−`/`+` de pasajeros y resumen tarifario lateral fijo (`sticky`) en escritorio.
+- **Validación post-rediseño**: `npm run test:unit` (27/27), `tsc --noEmit` (0 errores), `astro check` (82 archivos, 0 errores, 0 advertencias, 0 sugerencias), `astro build` (20 páginas estáticas) y `tests/e2e/sit-center.spec.ts` (1/1 aprobado, incluyendo verificación de expansión simultánea e independiente de México y Perú).
+
+---
+
+## 9. Limitaciones y pendientes
 
 - **Persistencia local por navegador**: el estado del SIT (`rutas-america-latina:sit:v1`) y la votación de cierre (`rutas-america-latina:vote:v1`) residen localmente y no se sincronizan entre dispositivos (acorde con el despliegue estático gratuito en Vercel Hobby).
 - **Pendiente visual aplazado conservado**: **`COR-FINAL-001`** (áreas negras en panorámicas horizontales/parciales) permanece registrado en [pendientes-pulido-final.md](pendientes-pulido-final.md) para el sprint de pulido visual final.
