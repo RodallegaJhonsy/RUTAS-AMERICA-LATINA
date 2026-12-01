@@ -12,7 +12,9 @@ import type {
   OperationalCostItemSchema,
   OriginSchema,
   PassengerSchema,
+  PreTripChecklistSchema,
   ProviderCategorySchema,
+  ProviderConfirmationStatusSchema,
   ProviderSchema,
   QuotationSchema,
   QuotationStatusSchema,
@@ -22,6 +24,8 @@ import type {
   RoomSchema,
   RoomStatusSchema,
   RoomTypeSchema,
+  SimulatedPaymentSchema,
+  SimulatedPaymentStatusSchema,
   SitDestinationSchema,
   SitSettingsSchema,
   SitStateSnapshotSchema,
@@ -39,6 +43,12 @@ export type RoomStatus = z.infer<typeof RoomStatusSchema>;
 export type QuotationStatus = z.infer<typeof QuotationStatusSchema>;
 export type ReservationStatus = z.infer<typeof ReservationStatusSchema>;
 export type RecommendationChoice = z.infer<typeof RecommendationChoiceSchema>;
+export type ProviderConfirmationStatus = z.infer<
+  typeof ProviderConfirmationStatusSchema
+>;
+export type SimulatedPaymentStatus = z.infer<typeof SimulatedPaymentStatusSchema>;
+export type SimulatedPayment = z.infer<typeof SimulatedPaymentSchema>;
+export type PreTripChecklist = z.infer<typeof PreTripChecklistSchema>;
 
 export type Agency = z.infer<typeof AgencySchema>;
 export type SitSettings = z.infer<typeof SitSettingsSchema>;
@@ -175,6 +185,8 @@ export interface SurveySummary {
   averageSatisfaction: number;
   satisfactionIndexPercent: number;
   recommendationCount: number;
+  maybeRecommendationCount: number;
+  noRecommendationCount: number;
   recommendationRatePercent: number;
   detailedAverages: {
     q1Information: number | null;

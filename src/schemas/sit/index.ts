@@ -28,7 +28,36 @@ export const RoomTypeSchema = z.enum(['DOBLE']);
 export const RoomStatusSchema = z.enum(['ACTIVA', 'MANTENIMIENTO']);
 export const QuotationStatusSchema = z.enum(['VIGENTE', 'CONVERTIDA', 'ANULADA']);
 export const ReservationStatusSchema = z.enum(['PENDIENTE', 'CONFIRMADA', 'CANCELADA']);
-export const RecommendationChoiceSchema = z.enum(['SI', 'NO']);
+export const RecommendationChoiceSchema = z.enum(['SI', 'NO', 'TAL_VEZ']);
+export const ProviderConfirmationStatusSchema = z.enum([
+  'PENDIENTE',
+  'CONFIRMADO',
+  'NO_APLICA',
+]);
+export const SimulatedPaymentStatusSchema = z.enum([
+  'NO_REGISTRADO',
+  'ANTICIPO_SIMULADO',
+  'PAGADO_SIMULADO',
+]);
+
+export const SimulatedPaymentSchema = z.object({
+  amountCop: z.number().int().nonnegative(),
+  dateLabel: z.string().min(1).max(40),
+  status: SimulatedPaymentStatusSchema,
+  reference: z.string().min(1).max(60),
+  notes: z.string().max(300).nullable(),
+});
+
+export const PreTripChecklistSchema = z.object({
+  itineraryAccepted: z.boolean(),
+  providersConfirmed: z.boolean(),
+  accommodationVerified: z.boolean(),
+  logisticsConfirmed: z.boolean(),
+  entryRequirementsReviewed: z.boolean(),
+  emergencyContactsShared: z.boolean(),
+  cancellationPolicyInformed: z.boolean(),
+  personalDataProtected: z.boolean(),
+});
 
 const IsoDateOnlySchema = z
   .string()
@@ -213,6 +242,9 @@ export const ReservationSchema = z.object({
   status: ReservationStatusSchema,
   origin: OriginSchema,
   notes: z.string().nullable(),
+  providerConfirmationStatus: ProviderConfirmationStatusSchema.optional(),
+  simulatedPayment: SimulatedPaymentSchema.nullable().optional(),
+  preTripChecklist: PreTripChecklistSchema.optional(),
   isAcademicSimulation: z.literal(true),
   createdAt: z.string().min(1),
   updatedAt: z.string().min(1),
@@ -316,6 +348,9 @@ export const CreateReservationInputSchema = z
 export const UpdateReservationInputSchema = z.object({
   notes: z.string().max(500).nullable().optional(),
   periodLabel: z.string().min(1).max(160).optional(),
+  providerConfirmationStatus: ProviderConfirmationStatusSchema.optional(),
+  simulatedPayment: SimulatedPaymentSchema.nullable().optional(),
+  preTripChecklist: PreTripChecklistSchema.optional(),
 });
 
 export const CreateSurveyInputSchema = z.object({

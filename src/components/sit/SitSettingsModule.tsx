@@ -209,6 +209,39 @@ export function SitSettingsModule(): ReactElement {
         </div>
       )}
 
+      {/* Protección de datos y alcance académico */}
+      <section className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
+        <h3 className="text-base font-bold text-[#0F172A]">
+          Protección de datos y alcance académico
+        </h3>
+        <div className="mt-3 grid gap-3 text-xs text-[#475569] sm:grid-cols-2 lg:grid-cols-3">
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+            <p className="font-semibold text-[#0F172A]">Minimización y datos ficticios</p>
+            <p className="mt-1 leading-relaxed">
+              No se solicitan, almacenan ni publican documentos de identidad, teléfonos,
+              direcciones, correos ni datos bancarios reales. Todos los viajeros usan
+              códigos ficticios.
+            </p>
+          </div>
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+            <p className="font-semibold text-[#0F172A]">Almacenamiento local sin sincronización</p>
+            <p className="mt-1 leading-relaxed">
+              Los cambios se guardan únicamente en el navegador local mediante{' '}
+              <code>localStorage</code>. No existe sincronización entre dispositivos ni
+              servidores externos.
+            </p>
+          </div>
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+            <p className="font-semibold text-[#0F172A]">Demostración académica (sin pagos ni autenticación real)</p>
+            <p className="mt-1 leading-relaxed">
+              La ruta <code>/admin</code> y el Centro SIT son vistas de demostración sin
+              control de acceso criptográfico real y no procesan pagos ni reservas
+              comerciales.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Zona de restablecimiento */}
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-red-200 bg-red-50/50 p-5">
         <div className="max-w-2xl space-y-1">

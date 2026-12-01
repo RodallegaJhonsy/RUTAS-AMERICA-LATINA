@@ -6,12 +6,31 @@ import type {
   CountryCode,
   CreateReservationInput,
   Origin,
+  PreTripChecklist,
   Reservation,
   ReservationStatus,
   ServiceResult,
   SitStateSnapshot,
   UpdateReservationInput,
 } from '@/types/sit';
+
+export const DEFAULT_PRE_TRIP_CHECKLIST: Readonly<PreTripChecklist> = Object.freeze({
+  itineraryAccepted: false,
+  providersConfirmed: false,
+  accommodationVerified: false,
+  logisticsConfirmed: false,
+  entryRequirementsReviewed: false,
+  emergencyContactsShared: false,
+  cancellationPolicyInformed: false,
+  personalDataProtected: false,
+});
+
+export function getPreTripChecklist(reservation: Reservation): PreTripChecklist {
+  return {
+    ...DEFAULT_PRE_TRIP_CHECKLIST,
+    ...(reservation.preTripChecklist ?? {}),
+  };
+}
 import { selectRoomsForBooking } from './accommodationService';
 import {
   buildFictitiousPassengers,
@@ -392,6 +411,18 @@ export function updateReservation(
     notes:
       parsed.data.notes !== undefined ? parsed.data.notes : existing.notes,
     periodLabel: parsed.data.periodLabel ?? existing.periodLabel,
+    providerConfirmationStatus:
+      parsed.data.providerConfirmationStatus !== undefined
+        ? parsed.data.providerConfirmationStatus
+        : existing.providerConfirmationStatus,
+    simulatedPayment:
+      parsed.data.simulatedPayment !== undefined
+        ? parsed.data.simulatedPayment
+        : existing.simulatedPayment,
+    preTripChecklist:
+      parsed.data.preTripChecklist !== undefined
+        ? parsed.data.preTripChecklist
+        : existing.preTripChecklist,
     updatedAt: now,
   };
 

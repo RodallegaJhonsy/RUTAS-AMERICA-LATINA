@@ -4,6 +4,7 @@ test.describe('Fase 3 — Centro SIT, Dashboard, Simulador y Sala de Cierre', ()
   test('flujo integral del SIT: KPIs iniciales, flujo, cotización, reserva, persistencia, cancelación, encuesta, cierre y restablecimiento', async ({
     page,
   }) => {
+    test.setTimeout(60_000);
     const consoleErrors: string[] = [];
     page.on('pageerror', (err) => consoleErrors.push(err.message));
 
@@ -30,7 +31,7 @@ test.describe('Fase 3 — Centro SIT, Dashboard, Simulador y Sala de Cierre', ()
     await expect(page.getByText(/45\.900\.000/)).toBeVisible();
     await expect(page.getByText(/16\.500\.000/)).toBeVisible();
     await expect(page.getByText(/75 %/).first()).toBeVisible();
-    await expect(page.getByText(/4,6 \/ 5/)).toBeVisible();
+    await expect(page.getByText('4,6 / 5', { exact: true })).toBeVisible();
     await expect(page.getByText(/100 %/).first()).toBeVisible();
 
     // 3b. Paquetes — Ambos itinerarios visibles simultáneamente e independientes
@@ -61,22 +62,38 @@ test.describe('Fase 3 — Centro SIT, Dashboard, Simulador y Sala de Cierre', ()
 
     // 5. En Reservas debe aparecer R-007 y persistir al recargar
     await expect(page.getByText('R-007')).toBeVisible();
-    await page.reload();
+    await page.reload({ waitUntil: 'networkidle' });
     await page.getByRole('button', { name: 'Resumen', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Resumen', level: 1 })).toBeVisible();
     // 62.400.000 + 9.600.000 = 72.000.000
     await expect(page.getByText(/72\.000\.000/)).toBeVisible();
 
-    // 6. Cancelar R-007 libera habitación y devuelve ingresos a 62.400.000
+    // 6. Control operativo Anexo B (Checklist) y cancelación de R-007
     await page.getByRole('button', { name: 'Reservas', exact: true }).click();
     const r007Row = page.locator('tr', { hasText: 'R-007' });
+    await r007Row.getByRole('button', { name: 'Checklist' }).click();
+    await expect(
+      page.getByText(/Lista de verificación previa al viaje \(Anexo B\)/i),
+    ).toBeVisible();
+    await page.getByLabel(/1\. Itinerario enviado y aceptado/i).check();
+    await expect(page.getByText(/1\/8 \(13 %\)/)).toBeVisible();
+    await page.getByRole('button', { name: /Cerrar control operativo/i }).click();
+
     await r007Row.getByRole('button', { name: 'Cancelar' }).click();
     await page
       .getByRole('button', { name: /Sí, cancelar y liberar cupo/i })
       .click();
     await expect(page.getByText(/Reserva R-007 cancelada/i)).toBeVisible();
 
-    // 7. Registrar nueva encuesta y verificar incremento
+    // 6b. Módulo de Promoción y Marketing
+    await page.getByRole('button', { name: 'Promoción y Marketing', exact: true }).click();
+    await expect(page.getByText(/Dos destinos, miles de historias/i).first()).toBeVisible();
+    await expect(page.getByText(/470\.000/).first()).toBeVisible();
+    await expect(page.getByText('Sin datos').first()).toBeVisible();
+
+    // 7. Registrar nueva encuesta con opción «Tal vez» y verificar incremento
     await page.getByRole('button', { name: 'Encuestas', exact: true }).click();
+    await page.getByRole('button', { name: 'Tal vez', exact: true }).click();
     await page
       .getByRole('button', { name: /Registrar encuesta en el SIT/i })
       .click();

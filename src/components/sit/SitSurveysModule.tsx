@@ -162,40 +162,51 @@ export function SitSurveysModule(): ReactElement {
 
         <div className="grid gap-3 md:grid-cols-2">
           <StarScale
-            label="1. Claridad de la información del paquete"
+            label="1. ¿Cómo califica la información recibida antes del viaje? (1 Muy mala · 5 Excelente)"
             value={q1}
             onChange={setQ1}
           />
           <StarScale
-            label="2. Facilidad del proceso de cotización y reserva"
+            label="2. ¿Cómo califica la atención del personal? (1 Muy mala · 5 Excelente)"
             value={q2}
             onChange={setQ2}
           />
           <StarScale
-            label="3. Atención y acompañamiento simulado"
+            label="3. ¿Qué tan clara fue la información sobre el precio y lo incluido? (1 Nada clara · 5 Muy clara)"
             value={q3}
             onChange={setQ3}
           />
           <StarScale
-            label="4. Calidad del itinerario propuesto"
+            label="4. ¿Cómo califica la organización del itinerario? (1 Muy mala · 5 Excelente)"
             value={q4}
             onChange={setQ4}
           />
         </div>
 
         <StarScale
-          label="5. Satisfacción general con la experiencia (obligatorio, escala 1 a 5)"
+          label="Valoración general de satisfacción (escala 1 a 5, usada en el índice global)"
           value={overall}
           onChange={setOverall}
         />
 
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5">
-          <span className="inline-flex items-center gap-2 text-xs font-medium text-[#0F172A]">
-            <ThumbsUp className="h-4 w-4 text-[#059669]" aria-hidden="true" />
-            ¿Recomendaría Rutas de América Latina?
-          </span>
-          <div className="inline-flex gap-2">
-            {(['SI', 'NO'] as const).map((choice) => (
+          <div>
+            <span className="inline-flex items-center gap-2 text-xs font-medium text-[#0F172A]">
+              <ThumbsUp className="h-4 w-4 text-[#059669]" aria-hidden="true" />
+              5. ¿Recomendaría la agencia?
+            </span>
+            <p className="mt-0.5 text-[11px] text-[#64748B]">
+              «Tal vez» se registra por separado y no suma como «Sí» en la tasa afirmativa.
+            </p>
+          </div>
+          <div className="inline-flex flex-wrap gap-2">
+            {(
+              [
+                ['SI', 'Sí'],
+                ['TAL_VEZ', 'Tal vez'],
+                ['NO', 'No'],
+              ] as const
+            ).map(([choice, label]) => (
               <button
                 key={choice}
                 type="button"
@@ -205,24 +216,31 @@ export function SitSurveysModule(): ReactElement {
                   recommend === choice
                     ? choice === 'SI'
                       ? 'border-[#059669] bg-[#059669] text-white'
-                      : 'border-[#DC2626] bg-[#DC2626] text-white'
+                      : choice === 'TAL_VEZ'
+                        ? 'border-[#D97706] bg-[#D97706] text-white'
+                        : 'border-[#DC2626] bg-[#DC2626] text-white'
                     : 'border-[#E2E8F0] bg-white text-[#475569] hover:bg-[#F1F5F9]'
                 }`}
               >
-                {choice === 'SI' ? 'Sí' : 'No'}
+                {label}
               </button>
             ))}
           </div>
         </div>
 
-        <textarea
-          rows={2}
-          maxLength={600}
-          placeholder="Comentario o sugerencia de mejora (opcional, sin datos personales reales)"
-          value={comment}
-          onChange={(e) => setComment(e.target.value)}
-          className="w-full rounded-xl border border-[#E2E8F0] bg-white p-3 text-xs text-[#0F172A] placeholder:text-[#94A3B8]"
-        />
+        <label className="block space-y-1.5 text-xs">
+          <span className="font-medium text-[#0F172A]">
+            6. ¿Qué aspecto debemos mejorar? (respuesta abierta, sin datos personales reales)
+          </span>
+          <textarea
+            rows={2}
+            maxLength={600}
+            placeholder="Escribe una sugerencia de mejora operativa o informativa (opcional)…"
+            value={comment}
+            onChange={(e) => setComment(e.target.value)}
+            className="w-full rounded-xl border border-[#E2E8F0] bg-white p-3 text-xs text-[#0F172A] placeholder:text-[#94A3B8]"
+          />
+        </label>
 
         {feedback && (
           <div
@@ -287,10 +305,12 @@ export function SitSurveysModule(): ReactElement {
                       className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                         s.wouldRecommend === 'SI'
                           ? 'bg-emerald-50 text-emerald-700'
-                          : 'bg-red-50 text-red-700'
+                          : s.wouldRecommend === 'TAL_VEZ'
+                            ? 'bg-amber-50 text-amber-700'
+                            : 'bg-red-50 text-red-700'
                       }`}
                     >
-                      {s.wouldRecommend}
+                      {s.wouldRecommend === 'TAL_VEZ' ? 'Tal vez' : s.wouldRecommend}
                     </span>
                   </td>
                   <td className="py-2.5 text-[#475569]">

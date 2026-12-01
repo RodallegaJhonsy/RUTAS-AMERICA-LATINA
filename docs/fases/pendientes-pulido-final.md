@@ -1,9 +1,39 @@
-# Pendientes de Pulido Visual Final
+# Pendientes de Pulido Final e Inmersión
 
-Este registro centraliza las correcciones visuales aplazadas explícitamente para la etapa final de pulido, con el fin de no desviar el foco de las fases funcionales y académicas (Fase 2 en adelante).
+Este registro organiza los pendientes posteriores a la **Fase 4 (Auditoría de Cumplimiento Académico)**, separados por categoría para facilitar la planificación del sprint final.
 
-## Registro de pendientes
+---
+
+## 1. Correcciones funcionales
 
 | Código | Módulo / Alcance | Descripción | Estado | Notas |
 | --- | --- | --- | --- | --- |
-| **COR-FINAL-001** | Visor panorámico (`PanoramaViewer` / estaciones con panorámicas horizontales y parciales) | Algunas panorámicas horizontales y parciales presentan áreas negras demasiado grandes y poco contenido visible. | **APLAZADO (Pulido final)** | Revisar límites de cámara, campo de visión (FOV), encuadre inicial, metadatos de proyección (`panoData`) y posibles recursos alternativos verificados. **No deformar panorámicas para rellenar espacios negros.** |
+| **COR-FUNC-001** | `SitMarketingModule.tsx` (`REQ-A06`) | Incorporar archivos originales de folletos comerciales de México y Perú si el equipo académico los entrega por separado. | **Opcional / dependiente de insumo** | Actualmente cubierto mediante fichas promocionales ampliables e imprimibles con datos oficiales y fotografías verificadas. |
+
+---
+
+## 2. Mejoras inmersivas (Siguiente sprint)
+
+| Código | Módulo / Alcance | Descripción | Estado | Notas |
+| --- | --- | --- | --- | --- |
+| **COR-FINAL-001** | Visor panorámico (`PanoramaViewer` / panorámicas horizontales y parciales) | Algunas panorámicas horizontales y parciales presentan áreas negras demasiado grandes y poco contenido visible. | **APLAZADO (Pulido final)** | Revisar límites de cámara, FOV, encuadre inicial, `panoData` y posibles recursos alternativos verificados. **No deformar panorámicas para rellenar espacios negros.** |
+| **INM-001** | Experiencias de México y Perú | Enriquecer transiciones atmosféricas ligeras (neblina andina, luz cálida al amanecer en Machu Picchu, oleaje sutil en Cancún) respetando `prefers-reduced-motion`. | **Pendiente (Sprint inmersión)** | Evaluar impacto en rendimiento y perfiles gráficos Bajo/Medio/Alto. |
+| **INM-002** | Audio ambiental y regional | Ampliar paisajes sonoros verificados (libres de derechos) por estación y controlar volumen/silencio sin reproducción automática. | **Pendiente (Sprint inmersión)** | Registrar todo audio nuevo en `docs/recursos/registro-recursos.csv`. |
+| **INM-003** | Guion de exposición oral y preguntas del docente | Elaborar guion de presentación académica y banco de preguntas para la sustentación (secciones 12–13 omitidas en el documento original). | **Pendiente (Cierre final)** | Aprobado en Fase 0 para elaborarse al finalizar la aplicación. |
+
+---
+
+## 3. Optimización de recursos
+
+| Código | Módulo / Alcance | Descripción | Estado | Notas |
+| --- | --- | --- | --- | --- |
+| **OPT-001** | Code splitting de chunks Vite | Revisar advertencia de chunks > 500 kB (Three.js / MapLibre) mediante carga diferida adicional si aporta mejora real en tiempo de carga inicial. | **Pendiente (Pulido final)** | Mantener compatibilidad con compilación estática Astro. |
+| **OPT-002** | Auditoría de pesos multimedia | Verificar compresión de fotografías locales y videos WebM para asegurar fluidez en red móvil y modo offline. | **Pendiente (Pulido final)** | Conservar calidad visual cinematográfica. |
+
+---
+
+## 4. Validaciones de despliegue (Vercel Hobby)
+
+| Código | Módulo / Alcance | Descripción | Estado | Notas |
+| --- | --- | --- | --- | --- |
+| **DEP-001** | Verificación final de despliegue estático | Validar `astro build` (`output: 'static'`), rutas limpias, cabeceras básicas, pruebas en móvil/tableta/escritorio y ausencia de errores de consola antes de publicar. | **Pendiente (Autorización usuario)** | No publicar sin autorización expresa del usuario. |

@@ -10,6 +10,7 @@ import {
   Flag,
   Globe,
   LayoutDashboard,
+  Megaphone,
   Menu,
   Package,
   PanelLeftClose,
@@ -25,6 +26,7 @@ import { SitAccommodationModule } from './SitAccommodationModule';
 import { SitDashboardModule } from './SitDashboardModule';
 import { SitFinanceModule } from './SitFinanceModule';
 import { SitFlowModule } from './SitFlowModule';
+import { SitMarketingModule } from './SitMarketingModule';
 import { SitPackagesModule } from './SitPackagesModule';
 import { SitPassengersModule } from './SitPassengersModule';
 import { SitProvidersModule } from './SitProvidersModule';
@@ -44,6 +46,7 @@ export type SitModuleId =
   | 'alojamiento'
   | 'proveedores'
   | 'finanzas'
+  | 'marketing'
   | 'encuestas'
   | 'reportes'
   | 'configuracion';
@@ -127,6 +130,12 @@ const NAV_GROUPS: NavGroup[] = [
         label: 'Finanzas',
         subtitle: 'Ingresos, costos operativos y margen bruto en COP',
         icon: Calculator,
+      },
+      {
+        id: 'marketing',
+        label: 'Promoción y Marketing',
+        subtitle: 'Campaña «Dos destinos, miles de historias», presupuesto y folletos',
+        icon: Megaphone,
       },
       {
         id: 'encuestas',
@@ -430,6 +439,14 @@ export function SitCenterApp({
             {activeModule === 'alojamiento' && <SitAccommodationModule />}
             {activeModule === 'proveedores' && <SitProvidersModule />}
             {activeModule === 'finanzas' && <SitFinanceModule />}
+            {activeModule === 'marketing' && (
+              <SitMarketingModule
+                onGoToQuotation={(pkgId) => {
+                  setQuotePackageId(pkgId);
+                  setActiveModule('cotizaciones');
+                }}
+              />
+            )}
             {activeModule === 'encuestas' && <SitSurveysModule />}
             {activeModule === 'reportes' && <SitReportsModule />}
             {activeModule === 'configuracion' && <SitSettingsModule />}

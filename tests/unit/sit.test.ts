@@ -522,4 +522,60 @@ describe('SIT — Sistema de Información Turístico (Fase 2)', () => {
     const csv = exportSurveysToCsv(added.data.state);
     expect(csv).toContain("'=HYPERLINK");
   });
+
+  it('17. registra opción "Tal vez" en encuestas sin contarla como recomendación afirmativa ("Sí")', () => {
+    const state = createInitialSitSnapshot();
+    const added = createSurvey(state, {
+      overallSatisfaction: 4,
+      wouldRecommend: 'TAL_VEZ',
+      origin: 'VISITOR',
+    });
+    expect(added.ok).toBe(true);
+    if (!added.ok) return;
+
+    const summary = getSurveySummary(added.data.state);
+    expect(summary.totalResponses).toBe(11);
+    expect(summary.recommendationCount).toBe(10);
+    expect(summary.maybeRecommendationCount).toBe(1);
+    expect(summary.noRecommendationCount).toBe(0);
+    // 10 / 11 = 90.91 % (Tal vez no suma como Sí)
+    expect(summary.recommendationRatePercent).toBe(90.91);
+  });
+
+  it('18. actualiza y persiste control operativo Anexo A y checklist previa al viaje Anexo B', () => {
+    const store = useSitStore.getState();
+    const updated = store.updateReservation(
+      'R-001',
+      {
+        providerConfirmationStatus: 'CONFIRMADO',
+        simulatedPayment: {
+          amountCop: 2_880_000,
+          dateLabel: '2026-04-10',
+          status: 'ANTICIPO_SIMULADO',
+          reference: 'SIM-PAG-R-001',
+          notes: 'Anticipo de demostración académica',
+        },
+        preTripChecklist: {
+          itineraryAccepted: true,
+          providersConfirmed: true,
+          accommodationVerified: false,
+          logisticsConfirmed: false,
+          entryRequirementsReviewed: false,
+          emergencyContactsShared: false,
+          cancellationPolicyInformed: false,
+          personalDataProtected: true,
+        },
+      },
+      memoryStorage,
+    );
+    expect(updated.ok).toBe(true);
+
+    const reloaded = loadSitState(memoryStorage);
+    const r001 = reloaded.state.reservations.find((r) => r.id === 'R-001');
+    expect(r001?.providerConfirmationStatus).toBe('CONFIRMADO');
+    expect(r001?.simulatedPayment?.status).toBe('ANTICIPO_SIMULADO');
+    expect(r001?.preTripChecklist?.itineraryAccepted).toBe(true);
+    expect(r001?.preTripChecklist?.personalDataProtected).toBe(true);
+    expect(r001?.preTripChecklist?.accommodationVerified).toBe(false);
+  });
 });

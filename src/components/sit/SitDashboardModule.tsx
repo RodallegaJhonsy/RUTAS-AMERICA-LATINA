@@ -397,6 +397,57 @@ export function SitDashboardModule(): ReactElement {
           <HorizontalMetricBars items={reservationStatusItems} />
         </section>
       </div>
+
+      {/* Interpretación operativa y toma de decisiones basada en reglas deterministas */}
+      <section
+        aria-label="Análisis operativo y decisiones sugeridas"
+        className="rounded-xl border border-[#E2E8F0] bg-white p-5 shadow-xs"
+      >
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-base font-semibold text-[#0F172A]">
+              Análisis operativo e interpretación de indicadores
+            </h2>
+            <p className="text-xs text-[#64748B]">
+              Conclusiones generadas dinámicamente a partir de los datos actuales del SIT (margen bruto ≠ utilidad neta)
+            </p>
+          </div>
+        </div>
+
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4 text-xs">
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+            <p className="font-semibold text-[#064E3B]">Disponibilidad y promoción</p>
+            <p className="mt-1 leading-relaxed text-[#475569]">
+              {filteredOccupancy.availableRooms > 0
+                ? `Quedan ${filteredOccupancy.availableRooms} habitación(es) doble(s) disponible(s) (${formatPercent(filteredOccupancy.occupancyRatePercent)} ocupación). Se recomienda enfocar la campaña en completar estos cupos.`
+                : 'El inventario de la salida base está al 100 %. Gestionar nuevas solicitudes en salidas demostrativas adicionales.'}
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+            <p className="font-semibold text-[#064E3B]">Rentabilidad por destino</p>
+            <p className="mt-1 leading-relaxed text-[#475569]">
+              Perú Ancestral presenta mayor margen bruto unitario (COP 1.600.000/pax) frente a México Mágico (COP 1.150.000/pax). El margen bruto no descuenta gastos fijos ni publicidad.
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+            <p className="font-semibold text-[#064E3B]">Calidad percibida</p>
+            <p className="mt-1 leading-relaxed text-[#475569]">
+              Satisfacción de {formatScore(indicators.surveys.averageSatisfaction)} ({formatPercent(indicators.surveys.satisfactionIndexPercent)}) con {formatPercent(indicators.surveys.recommendationRatePercent)} de recomendación afirmativa.
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5">
+            <p className="font-semibold text-[#064E3B]">Aspectos por mejorar</p>
+            <p className="mt-1 leading-relaxed text-[#475569]">
+              {snapshot.surveys.some((s) => Boolean(s.improvementComment))
+                ? `Se registran ${snapshot.surveys.filter((s) => Boolean(s.improvementComment)).length} comentario(s) de mejora de visitantes en el módulo de Encuestas.`
+                : 'No existen comentarios abiertos registrados todavía; las 10 encuestas base no incluyen causas cualitativas específicas.'}
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

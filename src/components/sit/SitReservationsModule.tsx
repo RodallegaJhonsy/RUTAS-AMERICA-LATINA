@@ -2,14 +2,22 @@ import { useMemo, useState, type ReactElement } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
+  ClipboardCheck,
   Download,
   Plus,
   Printer,
   Search,
   XCircle,
 } from 'lucide-react';
-import type { CountryCode, Reservation, ReservationStatus } from '@/types/sit';
-import { triggerBrowserDownload } from '@/services/sit';
+import type {
+  CountryCode,
+  PreTripChecklist,
+  ProviderConfirmationStatus,
+  Reservation,
+  ReservationStatus,
+  SimulatedPaymentStatus,
+} from '@/types/sit';
+import { getPreTripChecklist, triggerBrowserDownload } from '@/services/sit';
 import { useSitStore } from '@/stores/sitStore';
 import {
   formatCop,
@@ -18,11 +26,23 @@ import {
   getReservationStatusMeta,
 } from './formatters';
 
+const PRE_TRIP_ITEMS: Array<{ key: keyof PreTripChecklist; label: string }> = [
+  { key: 'itineraryAccepted', label: '1. Itinerario enviado y aceptado' },
+  { key: 'providersConfirmed', label: '2. Servicios confirmados por proveedores' },
+  { key: 'accommodationVerified', label: '3. Alojamiento y tipo de habitación verificados' },
+  { key: 'logisticsConfirmed', label: '4. Horarios, puntos de encuentro y traslados confirmados' },
+  { key: 'entryRequirementsReviewed', label: '5. Requisitos de ingreso y documentos revisados (simulación)' },
+  { key: 'emergencyContactsShared', label: '6. Contactos de emergencia compartidos (ficticios)' },
+  { key: 'cancellationPolicyInformed', label: '7. Condiciones de cambios y cancelaciones informadas' },
+  { key: 'personalDataProtected', label: '8. Datos personales protegidos' },
+];
+
 export function SitReservationsModule(): ReactElement {
   const snapshot = useSitStore((s) => s.snapshot);
   const createReservation = useSitStore((s) => s.createReservation);
   const confirmReservation = useSitStore((s) => s.confirmReservation);
   const cancelReservation = useSitStore((s) => s.cancelReservation);
+  const updateReservation = useSitStore((s) => s.updateReservation);
   const exportReservationsCsv = useSitStore((s) => s.exportReservationsCsv);
 
   const [search, setSearch] = useState('');
@@ -39,6 +59,15 @@ export function SitReservationsModule(): ReactElement {
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'error'; text: string } | null>(null);
   const [cancelTarget, setCancelTarget] = useState<Reservation | null>(null);
   const [voucherTarget, setVoucherTarget] = useState<Reservation | null>(null);
+  const [opsTargetId, setOpsTargetId] = useState<string | null>(null);
+
+  const opsTarget = useMemo(
+    () =>
+      opsTargetId
+        ? snapshot.reservations.find((r) => r.id === opsTargetId) ?? null
+        : null,
+    [snapshot.reservations, opsTargetId],
+  );
 
   const customerMap = useMemo(
     () => new Map(snapshot.customers.map((c) => [c.id, c])),
@@ -380,6 +409,15 @@ export function SitReservationsModule(): ReactElement {
                       )}
                       <button
                         type="button"
+                        onClick={() => setOpsTargetId(res.id)}
+                        title="Control operativo (Anexo A) y lista previa al viaje (Anexo B)"
+                        className="inline-flex items-center gap-1 rounded-lg border border-teal-200 bg-teal-50 px-2.5 py-1.5 text-xs font-medium text-teal-700 hover:bg-teal-100 cursor-pointer"
+                      >
+                        <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                        Checklist
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => setVoucherTarget(res)}
                         title="Ver comprobante imprimible"
                         className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-medium text-[#334155] hover:bg-[#F8FAFC] hover:text-[#0F172A] cursor-pointer"
@@ -444,6 +482,176 @@ export function SitReservationsModule(): ReactElement {
           </div>
         </div>
       )}
+
+      {/* Modal de Control Operativo (Anexo A) y Lista de Verificación Previa al Viaje (Anexo B) */}
+      {opsTarget && (() => {
+        const checklist = getPreTripChecklist(opsTarget);
+        const completedCount = PRE_TRIP_ITEMS.filter((item) => checklist[item.key]).length;
+        const progressPct = Math.round((completedCount / PRE_TRIP_ITEMS.length) * 100);
+        const providerStatus: ProviderConfirmationStatus =
+          opsTarget.providerConfirmationStatus ?? 'PENDIENTE';
+        const payment = opsTarget.simulatedPayment ?? null;
+
+        const handleToggleCheck = (key: keyof PreTripChecklist) => {
+          updateReservation(opsTarget.id, {
+            preTripChecklist: {
+              ...checklist,
+              [key]: !checklist[key],
+            },
+          });
+        };
+
+        const handleProviderChange = (nextStatus: ProviderConfirmationStatus) => {
+          updateReservation(opsTarget.id, {
+            providerConfirmationStatus: nextStatus,
+          });
+        };
+
+        const handlePaymentStatusChange = (nextStatus: SimulatedPaymentStatus) => {
+          if (nextStatus === 'NO_REGISTRADO') {
+            updateReservation(opsTarget.id, { simulatedPayment: null });
+            return;
+          }
+          const amountCop =
+            nextStatus === 'PAGADO_SIMULADO'
+              ? opsTarget.totalPriceCop
+              : Math.round(opsTarget.totalPriceCop * 0.3);
+          updateReservation(opsTarget.id, {
+            simulatedPayment: {
+              amountCop,
+              dateLabel: new Date().toISOString().slice(0, 10),
+              status: nextStatus,
+              reference: `SIM-PAG-${opsTarget.code}`,
+              notes: 'Registro académico simulado (sin transacción financiera real)',
+            },
+          });
+        };
+
+        return (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="ops-checklist-title"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-[2px]"
+          >
+            <div className="max-h-[90vh] w-full max-w-2xl space-y-5 overflow-y-auto rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xl">
+              <div className="flex items-start justify-between gap-3 border-b border-[#E2E8F0] pb-3.5">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#059669]">
+                    Anexos A y B · Control operativo de reserva
+                  </p>
+                  <h3 id="ops-checklist-title" className="mt-0.5 text-lg font-bold text-[#0F172A]">
+                    Reserva {opsTarget.code} — {opsTarget.packageId}
+                  </h3>
+                </div>
+                <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-200">
+                  {completedCount}/{PRE_TRIP_ITEMS.length} ({progressPct} %)
+                </span>
+              </div>
+
+              {/* Anexo A: Confirmación proveedor y anticipo simulado opcional */}
+              <div className="grid gap-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:grid-cols-2 text-xs">
+                <label className="space-y-1">
+                  <span className="font-semibold text-[#0F172A]">
+                    Confirmación del proveedor simulado
+                  </span>
+                  <select
+                    value={providerStatus}
+                    onChange={(e) =>
+                      handleProviderChange(e.target.value as ProviderConfirmationStatus)
+                    }
+                    className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#0F172A]"
+                  >
+                    <option value="PENDIENTE">Pendiente de confirmación</option>
+                    <option value="CONFIRMADO">Confirmado por proveedor simulado</option>
+                    <option value="NO_APLICA">No aplica</option>
+                  </select>
+                </label>
+
+                <label className="space-y-1">
+                  <span className="font-semibold text-[#0F172A]">
+                    Pago / anticipo simulado (opcional, sin pasarela)
+                  </span>
+                  <select
+                    value={payment?.status ?? 'NO_REGISTRADO'}
+                    onChange={(e) =>
+                      handlePaymentStatusChange(e.target.value as SimulatedPaymentStatus)
+                    }
+                    className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs text-[#0F172A]"
+                  >
+                    <option value="NO_REGISTRADO">No registrado (sin pago simulado)</option>
+                    <option value="ANTICIPO_SIMULADO">
+                      Anticipo simulado 30 % ({formatCop(Math.round(opsTarget.totalPriceCop * 0.3))})
+                    </option>
+                    <option value="PAGADO_SIMULADO">
+                      Pago total simulado ({formatCop(opsTarget.totalPriceCop)})
+                    </option>
+                  </select>
+                </label>
+
+                {payment && (
+                  <p className="sm:col-span-2 text-[11px] text-[#475569]">
+                    Ref. ficticia: <strong className="font-mono">{payment.reference}</strong> ·
+                    Importe simulado: <strong>{formatCop(payment.amountCop)}</strong> ·
+                    Fecha: {payment.dateLabel}. Sin tarjetas ni cobros reales.
+                  </p>
+                )}
+              </div>
+
+              {/* Anexo B: Lista de verificación previa al viaje */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between text-xs">
+                  <h4 className="font-bold text-[#0F172A]">
+                    Lista de verificación previa al viaje (Anexo B)
+                  </h4>
+                  <span className="text-[#64748B]">Persistencia local automática</span>
+                </div>
+
+                <div className="h-2 w-full overflow-hidden rounded-full bg-[#E2E8F0]">
+                  <div
+                    className="h-full rounded-full bg-[#059669] transition-all duration-300"
+                    style={{ width: `${progressPct}%` }}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  {PRE_TRIP_ITEMS.map((item) => (
+                    <label
+                      key={item.key}
+                      className="flex items-center gap-3 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-xs text-[#0F172A] hover:border-emerald-300 cursor-pointer"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checklist[item.key]}
+                        onChange={() => handleToggleCheck(item.key)}
+                        className="h-4 w-4 rounded border-[#CBD5E1] accent-[#059669]"
+                      />
+                      <span className={checklist[item.key] ? 'line-through text-[#64748B]' : 'font-medium'}>
+                        {item.label}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+
+                <p className="text-[11px] text-[#64748B]">
+                  Aviso: esta lista es un registro operativo académico; no verifica requisitos
+                  migratorios reales ni almacena contactos de emergencia personales.
+                </p>
+              </div>
+
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setOpsTargetId(null)}
+                  className="rounded-lg bg-[#059669] px-4 py-2 text-xs font-semibold text-white hover:bg-[#047857] cursor-pointer"
+                >
+                  Cerrar control operativo
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Modal de comprobante imprimible */}
       {voucherTarget && (

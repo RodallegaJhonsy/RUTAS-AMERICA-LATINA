@@ -132,6 +132,13 @@ export function getSurveySummary(state: SitStateSnapshot): SurveySummary {
   const recommendationCount = state.surveys.filter(
     (s) => s.wouldRecommend === 'SI',
   ).length;
+  const maybeRecommendationCount = state.surveys.filter(
+    (s) => s.wouldRecommend === 'TAL_VEZ',
+  ).length;
+  const noRecommendationCount = state.surveys.filter(
+    (s) => s.wouldRecommend === 'NO',
+  ).length;
+  // «Tal vez» no se contabiliza como «Sí» en la tasa de recomendación afirmativa
   const recommendationRatePercent =
     totalResponses > 0 ? roundTwo((recommendationCount / totalResponses) * 100) : 0;
 
@@ -173,6 +180,8 @@ export function getSurveySummary(state: SitStateSnapshot): SurveySummary {
     averageSatisfaction,
     satisfactionIndexPercent,
     recommendationCount,
+    maybeRecommendationCount,
+    noRecommendationCount,
     recommendationRatePercent,
     detailedAverages: {
       q1Information: averageNonNull(state.surveys.map((s) => s.q1Information)),
