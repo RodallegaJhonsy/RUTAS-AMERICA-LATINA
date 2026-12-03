@@ -124,13 +124,13 @@ export default function TerminalRoom({
       data-earth-rotation="0"
       className="relative h-dvh w-screen overflow-hidden bg-[#02060D] select-none"
     >
-      {/* Escenario WebGL a pantalla completa */}
+      {/* Escenario WebGL a pantalla completa (se desmonta al iniciar el vuelo 3D para evitar doble contexto WebGL) */}
       <div
         role="region"
         className="absolute inset-0 h-full w-full"
         aria-label="Planeta Tierra tridimensional interactivo"
       >
-        {mounted && webglAvailable ? (
+        {mounted && webglAvailable && !cabinActive ? (
           <Suspense fallback={<div className="h-full w-full bg-[#02060D]" />}>
             <EarthScene
               quality={quality}
